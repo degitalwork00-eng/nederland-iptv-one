@@ -1,9 +1,10 @@
 page,url,primary,seed,volume,kd,intent,related,questions,notes
-home,/,iptv totaal,IPTV 4K,720,31,Informational,,,
-home,/,iptv totaal,IPTV Streaming,170,38,Informational,,,
-home,/,iptv totaal,IPTV Pakketten,70,55,"Informational, Commercial",,,
-home,/,iptv totaal,belgische iptv,110,33,Informational,,,
-home,/,iptv totaal,iptv belgië,50,32,Informational,,,
+home,/,iptv nederland,iptv nederland,,,,iptv kopen,,Added 2026-12-02 (Claude): homepage focus back to iptv nederland; iptv totaal moved to /iptv-totaal/.
+home,/,iptv nederland,IPTV 4K,720,31,Informational,,,
+home,/,iptv nederland,IPTV Streaming,170,38,Informational,,,
+home,/,iptv nederland,IPTV Pakketten,70,55,"Informational, Commercial",,,
+home,/,iptv nederland,belgische iptv,110,33,Informational,,,
+home,/,iptv nederland,iptv belgië,50,32,Informational,,,
 beste,/beste-iptv-nederland/,beste iptv nederland,beste iptv nederland,880,19,Informational,beste iptv nederland tweakers; beste ip tv,,"Biggest cluster (~3,900 vol). Own comparison page, like /meilleur-iptv-france/."
 beste,/beste-iptv-nederland/,beste iptv nederland,Beste IPTV,1000,26,,,,
 beste,/beste-iptv-nederland/,beste iptv nederland,beste iptv aanbieder,320,17,"Informational, Commercial",,,
@@ -74,13 +75,13 @@ proef,/proefabonnement/,iptv proefabonnement,iptv test 24 uur,110,1,Informationa
 proef,/proefabonnement/,iptv proefabonnement,iptv proefperiode,110,5,Informational,,,
 proef,/proefabonnement/,iptv proefabonnement,iptv proef,90,2,Informational,,,
 proef,/proefabonnement/,iptv proefabonnement,iptv gratis proef,50,2,Informational,,,
-home,/,iptv totaal,iptv totaal,1300,11,Informational,iptv nederland; iptv kopen; iptvtotaal; ip tv totaal,,"FOCUS KEYWORD is 'iptv totaal' (Walid, 2026-12-02) — homepage targets it. Brand is NOT IPTV Totaal unless Walid chooses iptvtotaal.io — flag before building. 'belgische iptv' / 'iptv belgië' as zones-covered mention only (Belgium is not the target)."
-home,/,iptv totaal,totaal iptv,210,6,Commercial,,,
-home,/,iptv totaal,iptv-totaal,170,17,"Informational, Commercial",,,
-home,/,iptv totaal,iptv totaal review,140,13,Informational,,,
-home,/,iptv totaal,iptv totaal reviews,110,16,"Informational, Commercial",,,
-home,/,iptv totaal,iptv totaal app,110,15,Informational,,,
-home,/,iptv totaal,iptv totaal kijken,50,14,Commercial,,,
+iptv-totaal,/iptv-totaal/,iptv totaal,iptv totaal,1300,11,Informational,iptvtotaal; ip tv totaal,,"UPDATED 2026-12-02: own page /iptv-totaal/ (generic description of a complete package, never the brand); homepage targets iptv nederland. FOCUS KEYWORD is 'iptv totaal' (Walid, 2026-12-02) — homepage targets it. Brand is NOT IPTV Totaal unless Walid chooses iptvtotaal.io — flag before building. 'belgische iptv' / 'iptv belgië' as zones-covered mention only (Belgium is not the target)."
+iptv-totaal,/iptv-totaal/,iptv totaal,totaal iptv,210,6,Commercial,,,
+iptv-totaal,/iptv-totaal/,iptv totaal,iptv-totaal,170,17,"Informational, Commercial",,,
+iptv-totaal,/iptv-totaal/,iptv totaal,iptv totaal review,140,13,Informational,,,
+iptv-totaal,/iptv-totaal/,iptv totaal,iptv totaal reviews,110,16,"Informational, Commercial",,,
+iptv-totaal,/iptv-totaal/,iptv totaal,iptv totaal app,110,15,Informational,,,
+iptv-totaal,/iptv-totaal/,iptv totaal,iptv totaal kijken,50,14,Commercial,,,
 apparaten,/apparaten/,iptv box kopen,iptv box kopen,140,20,Transactional,Beste IPTV-box; tv kastje alle zenders; kastje voor alle tv zenders; tv kastje met alle zenders; iptv kastje kopen; ip tv kastje,,Box/kastje/receiver cluster.
 apparaten,/apparaten/,iptv box kopen,iptv box met abonnement,170,22,Informational,,,
 apparaten,/apparaten/,iptv box kopen,iptv met kastje,140,11,"Informational, Commercial",,,

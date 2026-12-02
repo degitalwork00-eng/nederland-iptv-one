@@ -609,7 +609,7 @@ def features(cards, alt=False):
 L12 = LONGEST
 L1 = SHORTEST
 
-# ================================================================ HOME  (seed: iptv nederland — owner chose generic use of "iptv totaal" only, 2026-12-02)
+# ================================================================ HOME  (seed: iptv nederland — one generic "iptv totaal" mention, linked to /iptv-totaal/, 2026-12-02)
 home_faq = [
     (f"Wat is {B}?",
      f"{B} is een IPTV-dienst voor Nederland: je kijkt {CH} zenders en {VOD} films en series via je internetverbinding, op je tv, Android box, smartphone of computer."),
@@ -636,7 +636,7 @@ home_body = (
               f"IPTV kopen zonder verrassingen: één pakket, vier looptijden en altijd zonder contract. De voordeligste keuze is {months_label(L12['months'])} voor {money(L12['price'])}, dat is {money(L12['price'] / L12['months'])} per maand.")
     + features([
         (f'''<span class="kicker">Alles in één</span><h2>Live tv, films en series in één abonnement</h2>
-<p>Zoek je IPTV totaal, dus live tv, sport, films en series in één abonnement? Met {B} kijk je {CH} zenders en {VOD} films en series op aanvraag, op het moment dat het jou uitkomt.</p>
+<p>Zoek je <a href="/iptv-totaal/">IPTV totaal</a>, dus live tv, sport, films en series in één abonnement? Met {B} kijk je {CH} zenders en {VOD} films en series op aanvraag, op het moment dat het jou uitkomt.</p>
 <ul class="list"><li>Live zenders en een grote bibliotheek met films en series</li><li>Op tv, smartphone, tablet en computer</li><li>Bij elk abonnement inbegrepen</li></ul>''',
          "family_popcorn", "Moeder en twee kinderen eten popcorn terwijl ze thuis een film kijken"),
         (f'''<span class="kicker">Sport</span><h2>Sport live op je tv</h2>
@@ -667,6 +667,55 @@ write("/", page("/", f"IPTV Nederland: {CH} zenders, 24 uur gratis testen | {B}"
                 ld=[{"@context": "https://schema.org", "@type": "Organization", "name": B, "url": BASE + "/"},
                     {"@context": "https://schema.org", "@type": "WebSite", "name": B, "url": BASE + "/", "inLanguage": LANG},
                     faq_ld(home_faq)]))
+
+# ================================================================ IPTV TOTAAL  (seed: iptv totaal — added 2026-12-02)
+# "iptv totaal" is used ONLY as a description of a complete package, never as a brand name; this site is not "IPTV Totaal".
+# Brand queries (iptv totaal review/reviews/app/kijken, totaal iptv, iptv-totaal, iptvtotaal, ip tv totaal) stay excluded.
+tot_cats = [("Nederlandse zenders", "Algemene en thematische zenders uit Nederland."),
+            ("Internationale zenders", "Zenders uit andere landen en in andere talen."),
+            ("Sport", "Voetbal, autosport en andere grote wedstrijden live."),
+            ("Films en series", f"{VOD} films en series op aanvraag, naast de film- en seriezenders.")]
+tot_cards = "".join(f'<div class="card cat"><h3>{a}</h3><p>{b}</p></div>' for a, b in tot_cats)
+tot_faq = [
+    ("Is IPTV totaal een merknaam?",
+     f"Nee. Hier bedoelen we er een compleet pakket mee: zenders, films en series in één abonnement. {B} is geen onderdeel van een dienst met die naam."),
+    ("Wat zit er in een compleet IPTV-pakket?",
+     "Live Nederlandse en internationale zenders, sport, films en series op aanvraag, een tv-gids en apps voor de gangbare apparaten. Vraag altijd vooraf wat er precies inzit."),
+    ("Wat kost een compleet IPTV-pakket?",
+     f"Bij {B} kost een maand {money(L1['price'])} en {months_label(L12['months'])} {money(L12['price'])}, dat is {money(L12['price'] / L12['months'])} per maand. Alle prijzen staan op de <a href=\"/tarieven/\">pagina tarieven</a>."),
+    ("Kan ik een totaal pakket eerst testen?",
+     f"Ja. Vraag via WhatsApp de gratis proef van 24&nbsp;uur aan, zonder creditcard: <a href=\"{WA_TRIAL}\" target=\"_blank\" rel=\"noopener\">proef aanvragen</a>."),
+]
+tot_body = (
+    hero("women_popcorn", "Twee vrouwen kijken samen tv met popcorn: IPTV totaal, alles in één abonnement",
+         "IPTV totaal: zenders, films en series in één abonnement",
+         f"Met IPTV totaal bedoelen we een compleet pakket: Nederlandse en internationale zenders, sport, films en series in één abonnement, op al je schermen. Bij {B} zijn dat {CH} zenders en {VOD} films en series.",
+         crumb="IPTV totaal")
+    + f'''<section class="sec alt"><div class="wrap prose">
+<span class="kicker">Uitleg</span><h2>Wat is IPTV totaal?</h2>
+<p>IPTV totaal is een omschrijving, geen merknaam: het staat voor een totaal IPTV-pakket. Dat is een abonnement waarin je live tv, sport, films en series samen krijgt, in plaats van losse pakketten of meerdere abonnementen naast elkaar.</p>
+<p>Een compleet pakket werkt via je internetverbinding en een IPTV-app op je tv, kastje, smartphone of computer. Je hebt dus geen schotel of kabelaansluiting nodig.</p>
+<p class="note">Let op: {B} gebruikt deze term alleen als omschrijving van een compleet pakket. We zijn geen onderdeel van een dienst met die naam.</p>
+</div></section>'''
+    + section(f'''<span class="kicker">Wat zit erin</span><h2>Een totaal pakket in vier delen</h2>
+<p class="lead">Dit hoort bij een compleet pakket zoals wij het bedoelen. Wil je zeker weten dat jouw zender erbij zit, vraag dan de zenderlijst op of test het tijdens de proef.</p>
+<div class="g4" style="margin-top:24px">{tot_cards}</div>''')
+    + split(f'''<span class="kicker">Checklist</span><h2>Waar let je op bij IPTV totaal?</h2>
+<p>Een pakket is pas echt totaal als het ook thuis goed werkt. Let daarom op:</p>
+<ul class="list"><li>Nederlandse én internationale zenders, niet alleen een groot aantal</li><li>Films en series op aanvraag bij hetzelfde abonnement</li><li>Een gratis proef, zodat je het pakket eerst op je eigen tv test</li><li>Geen contract en geen automatische verlenging</li></ul>
+<div class="btns"><a class="btn btn-g" href="{WA_LIST}" target="_blank" rel="noopener">Zenderlijst opvragen</a></div>''',
+            "family_popcorn", "Moeder en twee kinderen kijken thuis een film met popcorn", alt=True, img_first=True)
+    + pricing("Prijzen voor het complete pakket")
+    + trust(alt=True)
+    + steps(alt=False)
+    + trial()
+    + faq(tot_faq, alt=True)
+    + reviews()
+)
+write("/iptv-totaal/", page("/iptv-totaal/",
+      f"IPTV totaal: compleet IPTV-pakket in één abonnement | {B}",
+      "IPTV totaal: Nederlandse en internationale zenders, sport, films en series in één abonnement. Zo herken je een compleet pakket. 24 uur gratis testen.",
+      tot_body, ld=[crumbs_ld("/iptv-totaal/", "IPTV totaal"), faq_ld(tot_faq)], og_img="women_popcorn"))
 
 # ================================================================ BESTE  (seed: beste iptv nederland)
 best_faq = [
@@ -1225,7 +1274,7 @@ nf = nf.replace('<meta name="robots" content="index,follow">', '<meta name="robo
 open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write(nf)
 
 prio = {"/": "1.0", "/tarieven/": "0.9", "/beste-iptv-nederland/": "0.9", "/installatie/": "0.8", "/zenders/": "0.8",
-        "/proefabonnement/": "0.8", "/apparaten/": "0.7", "/faq/": "0.7"}
+        "/proefabonnement/": "0.8", "/iptv-totaal/": "0.8", "/apparaten/": "0.7", "/faq/": "0.7"}
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for pth in PAGES:
     sm.append(f"<url><loc>{BASE}{pth}</loc><lastmod>{TODAY}</lastmod><priority>{prio.get(pth, '0.3')}</priority></url>")

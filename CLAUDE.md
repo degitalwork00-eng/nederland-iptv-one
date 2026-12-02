@@ -12,7 +12,7 @@
 - After every push: wait ~60–90 s, check every page + sitemap.xml + robots.txt + favicon.ico + favicon.svg return 200 on `live_url`, confirm the change, use `?v=<commit>` cache-busting.
 
 ## Decisions by the owner
-- Homepage targets **iptv nederland**. "iptv totaal" is used once, generically only (IPTV Totaal is a competitor brand). Its brand variants (review, reviews, app, kijken, iptvtotaal, iptv-totaal, totaal iptv, ip tv totaal) are NOT targeted (decided 2026-12-02).
+- Homepage targets **iptv nederland**; its only "iptv totaal" mention links to /iptv-totaal/. **/iptv-totaal/** targets "iptv totaal" (~10 uses) strictly as a description of a complete package, never as a brand name, with a note that the site is not part of a service with that name (IPTV Totaal is a competitor brand). Brand variants (review, reviews, app, kijken, iptvtotaal, iptv-totaal, totaal iptv, ip tv totaal) are NOT targeted (decided 2026-12-02).
 - Prices: one tier (Premium), 1/3/6/12 months; multi-screen 12 months for 2/3/4 screens.
 - No contact page: WhatsApp buttons are the contact method. Footer button label is just "WhatsApp"; the number never appears as text.
 
