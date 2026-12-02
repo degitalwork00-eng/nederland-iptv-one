@@ -22,5 +22,6 @@
 - Do not claim 4K is included (not in the config) and do not name specific channels/leagues unless the owner confirms them.
 - Legal: never invent company details, registration numbers or emails. Missing = visible "[Nog aan te vullen door de eigenaar]".
 - Player links (official only): siptv.app, iboplayer.com, TiviMate on Google Play (ar.tvplayer.tv), videolan.org/vlc, getiptvsmarters.com/download, Smarters Player Lite on the App Store (id1628995509). Never iptvsmarters.com or Play Store copies of IPTV Smarters Pro.
-- Accessibility: all text ≥4.5:1 (orange #FF7F00 buttons take dark text #1a0f00; blue #21468B takes white; #25D366 takes #052e16). Headings never skip levels. Run axe (color-contrast, heading-order) before pushing.
+- Design (redesign 2026-12-02, must stay distinct from IPTV France One): warm dark base #0d0b0a, Dutch orange #FF6B00 as the only accent, NO French blue/red. Fonts Archivo (condensed) + DM Sans. Homepage hero = full-bleed Amsterdam canal photo + centred uppercase H1 + "scoreboard" stats bar. Subpage hero = text + photo in a frame with an offset orange block. Pricing = horizontal plan rows (longest first). Never reuse a photo id from the France site.
+- Accessibility: all text ≥4.5:1 (orange #FF6B00 behind text takes dark #1a0b00; small orange text on dark uses #FF8F45; #25D366 takes #052e16). Headings never skip levels. Run axe (color-contrast, heading-order) before pushing.
 - Escape with `html.escape(s, quote=False)` + `"`→`&quot;`; apostrophes stay real.
