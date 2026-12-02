@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = json.load(open(os.path.join(ROOT, "site-config.json"), encoding="utf-8"))
 
 B = C["brand"]
-# Canonical/sitemap domain. Until the custom domain is bought this is the Vercel URL (nederland-iptv-one.vercel.app).
+# Canonical/sitemap domain = "domain" in site-config.json (custom domain nederlandiptvone.online since 2026-12-02; apex is primary).
 DOMAIN = re.sub(r"^https?://", "", str(C["domain"])).strip("/")
 BASE = "https://" + DOMAIN
 CH = C["channels"]
