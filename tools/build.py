@@ -474,7 +474,10 @@ PLACEHOLDER = '<!-- REVIEW PLACEHOLDER %d: real customer review goes here -->\n<
 
 
 def reviews(h2="Ervaringen van klanten", items=(), alt=False):
-    # Never invent reviews, names or scores. Empty slots stay as placeholders.
+    # Never invent reviews, names or scores. Owner decision 2026-12-02: no empty placeholder sections —
+    # the reviews section is only shown once real customer reviews exist (add them to REVIEWS_HOME etc.).
+    if not items:
+        return ""
     cards = [review_card(r) for r in list(items)[:6]]
     while len(cards) < 3:
         cards.append(PLACEHOLDER % (len(cards) + 1))
@@ -624,9 +627,9 @@ home_faq = [
      "Samsung en LG Smart TV's, Android TV, Android boxen, Fire TV Stick, iPhone, iPad, Android-smartphones, Windows-pc's en Macs. In de <a href=\"/installatie/\">installatiegids</a> lees je per apparaat welke app je gebruikt."),
     ("Werkt het ook als IPTV België?",
      f"{B} is gemaakt voor kijkers in Nederland. Woon je in België en zoek je Belgische IPTV? Vraag dan eerst de gratis proef van 24&nbsp;uur aan, zodat je zelf ziet of de zenders die je wilt erbij zitten en of het beeld vloeiend is op je verbinding."),
-    ("Waar lees ik ervaringen van klanten?",
-     "In het blok „Ervaringen van klanten” op deze pagina. We publiceren daar alleen echte reviews van klanten."),
-]
+] + ([("Waar lees ik ervaringen van klanten?",
+       "In het blok „Ervaringen van klanten” op deze pagina. We publiceren daar alleen echte reviews van klanten.")]
+      if REVIEWS_HOME else [])  # only while the reviews block is actually on the page
 home_body = (
     hero("canal_dusk", "Amsterdamse grachtenpanden in de schemering met verlichte ramen, de avond om IPTV streaming te kijken",
          "IPTV Nederland: live tv, films en series op al je schermen",

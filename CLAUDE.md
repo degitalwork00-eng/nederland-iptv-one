@@ -18,7 +18,7 @@
 
 ## Hard rules
 - Keywords: one page per `url` in keywords.csv, related keywords only on their own page, ≥80% exact-match coverage, report unplaced keywords. Never target competitor brands (incl. Tweakers, Viaplay, Formule 1 as a league), typos, English keywords or "gratis" promises.
-- Reviews: never invent. Placeholder text "Plaats gereserveerd voor een geverifieerde klantreview". Real ones word for word, marked "Geverifieerde klantreview".
+- Reviews: never invent. No empty review sections (owner, 2026-12-02): `reviews()` renders nothing until real reviews are added; the homepage FAQ "Waar lees ik ervaringen van klanten?" only shows when REVIEWS_HOME has reviews. Real ones word for word, marked "Geverifieerde klantreview".
 - Do not claim 4K is included (not in the config) and do not name specific channels/leagues unless the owner confirms them.
 - Legal: never invent company details, registration numbers or emails. Missing = visible "[Nog aan te vullen door de eigenaar]".
 - Player links (official only): siptv.app, iboplayer.com, TiviMate on Google Play (ar.tvplayer.tv), videolan.org/vlc, getiptvsmarters.com/download, Smarters Player Lite on the App Store (id1628995509). Never iptvsmarters.com or Play Store copies of IPTV Smarters Pro.
