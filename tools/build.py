@@ -1208,10 +1208,10 @@ legal = {
 <p><b>Ondersteuning</b>: de klantenservice is bereikbaar via {WA_LINK}.</p>
 <p><b>Wijziging van de voorwaarden</b>: de aanbieder kan deze voorwaarden wijzigen; klanten worden vooraf geïnformeerd voordat wijzigingen ingaan.</p>'''),
     "/privacybeleid/": ("Privacybeleid", f'''<h2>Welke gegevens we verzamelen</h2><p>Deze site heeft geen formulieren. Als je ons een bericht stuurt via WhatsApp, gebruiken we je telefoonnummer en je berichten alleen om je aanvraag of bestelling af te handelen.</p>
-<h2>Cookies en externe diensten</h2><p>De site laat lettertypen laden via Google Fonts en foto's via Unsplash; die diensten ontvangen daarbij technische gegevens zoals je IP-adres. De site plaatst zelf geen trackingcookies.</p>
-<h2>Jouw rechten</h2><p>{TODO}</p>'''),
+<h2>Cookies en externe diensten</h2><p>De site laat lettertypen laden via Google Fonts en foto's via Unsplash; die diensten ontvangen daarbij technische gegevens zoals je IP-adres. De site plaatst zelf geen trackingcookies.</p>'''),
     "/restitutiebeleid/": ("Restitutiebeleid", f'''<h2>Eerst testen</h2><p>Vóór elke aankoop kun je een gratis proef van 24&nbsp;uur aanvragen, zonder creditcard.</p>
 <h2>Voorwaarden voor terugbetaling</h2><p>Binnen 1 maand na aankoop kun je je abonnement volledig terugbetaald krijgen. Tussen 1 en 2 maanden na aankoop krijg je 50% van het betaalde bedrag terug. Na 2 maanden is terugbetaling niet meer mogelijk.</p>
+<p>Wordt een abonnement opgeschort omdat de toegang is gedeeld of doorverkocht, dan is terugbetaling niet mogelijk. Deze regel gaat voor op de terugbetalingsregeling hierboven.</p>
 <h2>Terugbetaling aanvragen</h2><p>Stuur je verzoek via {WA_LINK}.</p>'''),
 }
 for path, (name, content) in legal.items():
