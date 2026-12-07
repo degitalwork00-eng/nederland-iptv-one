@@ -98,26 +98,26 @@ I = {
     "canal_dusk":     "1759720694996-5f6b3435fe5a",  # Amsterdam canal houses at dusk with illuminated windows
     "canal_night":    "1780424589017-f31af23cca62",  # illuminated canal houses reflected in water at night
     "stadium_night":  "1762013315117-1c8005ad2b41",  # football match in a packed stadium at night
-    "pitch_lights":   "1676746424139-77f8bd8922a8",  # football pitch at night with the floodlights on
+    "stadium_full":   "1473976345543-9ffc928e648d",  # packed stadium at night during a match, full stands
     "family_popcorn": "1665827491450-c6f329f2285c",  # woman and two children eating popcorn, watching a film at home
     "friends_match":  "1772724317636-d876f3986b7e",  # friends watching a football match on tv at home
     "friends_cheer":  "1772724317465-1b229eab9c07",  # friends excitedly watching a sports event at home
     "father_son":     "1758687125692-67b417688fb3",  # father and son watching tv with popcorn
     "women_popcorn":  "1758525862392-1b25015f3fe1",  # two women watching tv and eating popcorn
-    "living_sofa":    "1772475329856-7c7de908b44e",  # modern living room, large sectional sofa and tv
+    "couch_stream":   "1593619491895-26ff4bd9e8ff",  # man relaxed on the couch with a cup, TV on showing a streaming grid
     "living_tv":      "1694032007593-8ead82259b11",  # living room with a large flat screen tv
     "couch_tv":       "1721733258410-35e699661ad6",  # person on a couch in front of a flat screen tv
-    "tv_wall":        "1637277548022-ac48d8b94a09",  # flat screen tv mounted on a wall
+    "women_wall_tv":  "1692188071339-2825a8a997f1",  # two women on a couch watching a film on a wall-mounted TV
     "tv_brick":       "1613280194169-6bb2f32a6bfa",  # flat screen tv switched on near a brick wall
     "remote_point":   "1522869635100-9f4c5e86aa37",  # person pointing a remote at a tv
     "remote_wood":    "1586081467622-7acbbc73da3f",  # black remote control on a wooden table
-    "android_phone":  "1567136724610-e582484cfa69",  # person holding a black Android smartphone
-    "phone_bokeh":    "1571524437639-2f76745813d7",  # Android smartphone with bokeh lights
+    "iphone_youtube": "1585692614093-62dab82e9d08",  # hands holding an iPhone showing YouTube with video thumbnails
+    "phone_video":    "1758273706831-3df20dcfdafe",  # woman holding a smartphone horizontally, watching a video
     "men_phone":      "1551612084-0fdf19cb8f72",     # two men watching something on a smartphone
-    "laptop_night":   "1779444480588-77001f36871b",  # night-time desk with laptop, lamp and city lights
-    "router":         "1516044734145-07ca8eef8731",  # modem router with status lights
-    "ethernet":       "1783683783819-e6cb806bba69",  # ethernet cables plugged into a network device
-    "projector":      "1478720568477-152d9b164e26",  # projector switched on in the dark
+    "laptop_netflix": "1588672455574-c4d93ec7e525",  # laptop in the dark with a streaming logo on screen
+    "match_dark":     "1730933900185-6bf7eeefe23f",  # two people in a dark room watching a live football match on TV
+    "remote_film":    "1593784991188-c899ca07263b",  # hand holding a remote, TV on behind with a film on screen
+    "living_lights":  "1641232458416-feace752b346",  # cosy living room at night with fairy lights, TV on showing a film with subtitles
 }
 
 NAV = [
@@ -650,7 +650,7 @@ home_body = (
         (f'''<span class="kicker">Beeldkwaliteit</span><h2>IPTV 4K en HD: wat heb je nodig?</h2>
 <p>Of IPTV 4K bij jou thuis werkt, hangt af van drie dingen: een tv die 4K aankan, een snelle verbinding (reken op 25 Mbit/s per scherm) en het beeldformaat van de zender of film. Voor HD is 10 Mbit/s per scherm genoeg.</p>
 <p>Twijfel je? Test het tijdens de gratis proef van 24&nbsp;uur, op je eigen tv en je eigen verbinding.</p>''',
-         "living_sofa", "Moderne woonkamer met een grote hoekbank en een televisie, geschikt voor HD en 4K"),
+         "couch_stream", "Man ontspannen op de bank met een kop koffie, televisie aan met een streamingoverzicht"),
     ], alt=True)
     + trust(alt=False)
     + devices(alt_bg=True)
@@ -776,7 +776,7 @@ best_body = (
     + split('''<span class="kicker">Stabiliteit</span><h2>Welke IPTV is de beste voor jou?</h2>
 <p>De beste IPTV is niet de dienst met het hoogste aantal zenders, maar de dienst waarvan het beeld niet bevriest tijdens een belangrijke wedstrijd. Dat ontdek je alleen door te testen op de momenten dat jij echt tv kijkt.</p>
 <p>Wat is de beste IPTV in jouw situatie? Test 's avonds, op je eigen verbinding en je eigen apparaat. Daarvoor is de gratis proef van 24&nbsp;uur bedoeld.</p>''',
-            "router", "Modem-router met brandende statuslampjes, de basis van een stabiele IPTV-verbinding")
+            "match_dark", "Twee personen kijken in een donkere kamer naar een live voetbalwedstrijd op tv")
     + pricing("Ons aanbod, criterium voor criterium",
               "Een helder IPTV-abonnement: één pakket, vier looptijden, geen contract en geen automatische verlenging.", alt=True)
     + trial()
@@ -880,7 +880,7 @@ inst_body = (
 <li>Vul de gebruikersnaam, het wachtwoord en het serveradres in die je via WhatsApp kreeg.</li>
 <li>Wacht tot de lijst is geladen: je zenders, films en series verschijnen.</li></ol>
 <p class="note">Installeer IPTV Smarters Pro nooit via een kopie in Google Play: de officiële app staat daar niet. Op iPhone en iPad heet de officiële app Smarters Player Lite.</p>''',
-            "android_phone", "Persoon met een zwarte Android-smartphone die een IPTV app installeert", img_first=True)
+            "iphone_youtube", "Handen houden een iPhone vast met YouTube open en videovoorbeelden op het scherm", img_first=True)
     + split('''<span class="kicker">Android</span><h2>IPTV Android TV en Android box</h2>
 <p>Een Android IPTV app installeer je op een Android TV of Android box. TiviMate is geliefd om zijn overzichtelijke tv-gids en werkt fijn met de afstandsbediening; IPTV Smarters Pro is eenvoudiger om mee te beginnen.</p>
 <h3>TiviMate IPTV Player</h3>
@@ -896,7 +896,7 @@ inst_body = (
 <ol><li>Open de Samsung Apps-winkel en zoek Smart IPTV of IBO Player.</li><li>Start de app en noteer het MAC-adres op het scherm.</li><li>Voer op de officiële website van de app het MAC-adres en je M3U-link in.</li><li>Herstart de app: je zenders verschijnen.</li></ol>
 <h3>IPTV app LG</h3>
 <p>Op een LG Smart TV (webOS) werkt het hetzelfde: zoek je speler in de LG Content Store, installeer hem en voer je gegevens in.</p>''',
-            "tv_wall", "Flatscreen-tv aan de muur, klaar voor de app Smart IPTV", img_first=True)
+            "women_wall_tv", "Twee vrouwen op de bank kijken naar een film op een televisie aan de muur", img_first=True)
     + f'''<section class="sec alt"><div class="wrap prose">
 <span class="kicker">Inloggen</span><h2>M3U playlist en Xtream Codes</h2>
 <p>Na je bestelling of voor de proef ontvang je via WhatsApp je gegevens, op een van deze twee manieren:</p>
@@ -934,7 +934,7 @@ zen_faq = [
      "Stuur ons via WhatsApp de naam van de zender of competitie. We vertellen je eerlijk of die erbij zit, en je kunt het tijdens de proef zelf nakijken."),
 ]
 zen_body = (
-    hero("pitch_lights", "Verlicht voetbalveld bij avond, live te volgen via IPTV zenders",
+    hero("stadium_full", "Vol voetbalstadion bij avond tijdens een wedstrijd, volle tribunes",
          "IPTV zenders: welke zenders en categorieën krijg je?",
          f"{CH} zenders en {VOD} films en series, ingedeeld in duidelijke categorieën. Zo weet je wat je kunt verwachten voordat je bestelt.",
          crumb="Zenders")
@@ -943,7 +943,7 @@ zen_body = (
 <div class="g4" style="margin-top:24px">{cat_cards}</div>''')
     + split('''<span class="kicker">Films en series</span><h2>Films en series op aanvraag</h2>
 <p>Naast live zenders krijg je een bibliotheek met films en series die je kijkt wanneer jij wilt, op tv, smartphone, tablet of computer.</p>''',
-            "projector", "Ingeschakelde projector in het donker, voor films op aanvraag", alt=True)
+            "living_lights", "Gezellige woonkamer bij avond met lichtslingers, televisie aan met een film met ondertiteling", alt=True)
     + trial()
     + split(f'''<span class="kicker">Zenderlijst</span><h2>De IPTV zenderlijst opvragen</h2>
 <p>De volledige IPTV zenderlijst verandert regelmatig. Daarom sturen we je de actuele lijst via WhatsApp, in plaats van een lijst op de site die snel verouderd is.</p>
@@ -958,7 +958,7 @@ zen_body = (
 write("/zenders/", page("/zenders/",
       f"IPTV zenders en zenderlijst: {CH} zenders | {B}",
       f"IPTV zenders per categorie: Nederlandse zenders, sport, films, series, nieuws en kinderen. {CH} zenders; vraag de volledige IPTV zenderlijst op via WhatsApp.",
-      zen_body, ld=[crumbs_ld("/zenders/", "Zenders"), faq_ld(zen_faq)], og_img="pitch_lights"))
+      zen_body, ld=[crumbs_ld("/zenders/", "Zenders"), faq_ld(zen_faq)], og_img="stadium_full"))
 
 # ================================================================ PROEFABONNEMENT  (seed: iptv proefabonnement)
 proef_faq = [
@@ -972,7 +972,7 @@ proef_faq = [
      "De proef is bedoeld om te testen op het apparaat waarop je straks wilt kijken. Vertel ons welk apparaat dat is."),
 ]
 proef_body = (
-    hero("phone_bokeh", "Android-smartphone voor wazige lichtjes in de avond, klaar voor een IPTV proefabonnement",
+    hero("phone_video", "Vrouw houdt een smartphone horizontaal vast en kijkt een video",
          "IPTV proefabonnement: 24 uur gratis testen",
          "Test eerst, betaal pas als het bevalt. De proef duurt 24&nbsp;uur, is gratis en je hebt geen creditcard nodig. Aanvragen gaat via WhatsApp.",
          crumb="Proefabonnement")
@@ -999,7 +999,7 @@ proef_body = (
 write("/proefabonnement/", page("/proefabonnement/",
       f"IPTV proefabonnement: 24 uur gratis testen | {B}",
       "IPTV proefabonnement: test 24 uur gratis, zonder creditcard. IPTV proefperiode aanvragen via WhatsApp, met een checklist om alles te testen.",
-      proef_body, ld=[crumbs_ld("/proefabonnement/", "Proefabonnement"), faq_ld(proef_faq)], og_img="phone_bokeh"))
+      proef_body, ld=[crumbs_ld("/proefabonnement/", "Proefabonnement"), faq_ld(proef_faq)], og_img="phone_video"))
 
 # ================================================================ APPARATEN  (seed: iptv box kopen)
 INST = '<a href="/installatie/">installatiegids</a>'
@@ -1011,7 +1011,7 @@ DEV = [
                 "Start de app: die toont het MAC-adres van je tv.",
                 "Stuur ons via WhatsApp het model van je tv en volg de " + INST + "."],
          tip="Afhankelijk van het model en het jaar staat een app soms niet in de winkel. Een Fire TV Stick of Android box via HDMI lost dat op.",
-         img=("tv_wall", "Flatscreen-tv aan de muur, klaar voor IPTV zonder kastje")),
+         img=("women_wall_tv", "Twee vrouwen op de bank kijken naar een film op een televisie aan de muur")),
     dict(id="smart-tv-lg", name="LG Smart TV", diff="Gemiddeld", apps=["Smart IPTV", "IBO Player"],
          intro="LG Smart TV's werken met webOS. Net als bij Samsung installeer je de IPTV-app direct op de tv, zonder extra apparaat.",
          steps=["Controleer of de tv met internet verbonden is.",
@@ -1053,13 +1053,13 @@ DEV = [
          intro="Je Android-smartphone wordt een tv voor onderweg en in huis.",
          steps=["Download IPTV Smarters Pro via de officiële pagina of VLC via Google Play.", "Installeer de app.", "Voeg je account toe met de gegevens uit WhatsApp."],
          tip="Video in HD verbruikt veel mobiele data: kijk liever via wifi.",
-         img=("android_phone", "Persoon met een zwarte Android-smartphone")),
+         img=("iphone_youtube", "Handen houden een iPhone vast met YouTube open en videovoorbeelden op het scherm")),
     dict(id="pc-mac", name="Windows-pc en Mac", diff="Makkelijk", apps=["IPTV Smarters Pro", "VLC"],
          intro="Op een computer heb je geen extra apparaat nodig. IPTV Smarters Pro bestaat voor Windows en Mac, en VLC is een gratis speler die op beide werkt.",
          steps=["Download IPTV Smarters Pro of VLC via de officiële website.", "Installeer en open de app.",
                 "Log in met je gegevens, of open in VLC een netwerkstream met je M3U-link."],
          tip="Sluit de computer aan met een netwerkkabel en pauzeer grote downloads voor een vloeiender beeld.",
-         img=("laptop_night", "Bureau met laptop, lamp en stadslichten in de avond, IPTV kijken zonder kastje")),
+         img=("laptop_netflix", "Laptop in het donker met het Netflix-logo op het scherm")),
 ]
 # Official download sources only (checked 2026-12-02).
 # IPTV Smarters Pro: not on Google Play -> never link Play Store copies, never iptvsmarters.com.
@@ -1137,7 +1137,7 @@ app_body = (
 <div><span class="kicker">Bestellen</span><h2>Staat jouw apparaat in de lijst?</h2>
 <p>Bestel via WhatsApp en vertel ons welk apparaat je gebruikt: we sturen je gegevens en helpen je de juiste app te kiezen.</p>
 <div class="btns"><a class="btn btn-dark" href="{WA_ORDER}" target="_blank" rel="noopener">Bestellen via WhatsApp</a><a class="btn btn-line" href="/installatie/">Installatiegids</a><a class="btn btn-line" href="/tarieven/">Bekijk de prijzen</a></div></div>
-<div>{img(I["ethernet"], "Netwerkkabels aangesloten op een netwerkapparaat, voor een stabiele IPTV ontvanger")}</div>
+<div>{img(I["remote_film"], "Hand houdt een afstandsbediening vast, televisie erachter aan met een film op het scherm")}</div>
 </div></section>'''
     + faq(app_faq)
     + reviews(alt=True)
@@ -1194,7 +1194,7 @@ faq_main = [
      "Bij ons bestel je via WhatsApp: kies een looptijd op de <a href=\"/tarieven/\">pagina tarieven</a> en klik op „Bestellen via WhatsApp”."),
 ]
 faq_body = (
-    hero("ethernet", "Netwerkkabels aangesloten op een netwerkapparaat, de techniek achter IPTV",
+    hero("remote_film", "Hand houdt een afstandsbediening vast, televisie erachter aan met een film op het scherm",
          "Hoe werkt IPTV? Antwoorden op de meestgestelde vragen",
          "Hoe werkt IPTV, wat doe je als IPTV niet meer werkt, en is IPTV legaal? Hier vind je de antwoorden, en hulp via WhatsApp als je er niet uitkomt.",
          crumb="FAQ")
@@ -1226,7 +1226,7 @@ faq_body = (
 write("/faq/", page("/faq/",
       f"Hoe werkt IPTV? Vragen, problemen en legaliteit | {B}",
       "Hoe werkt IPTV? Wat te doen als IPTV of IPTV Smarters Pro niet meer werkt, IPTV met VPN, en wanneer is IPTV legaal? Alle antwoorden.",
-      faq_body, ld=[crumbs_ld("/faq/", "FAQ"), faq_ld(faq_main)], og_img="ethernet"))
+      faq_body, ld=[crumbs_ld("/faq/", "FAQ"), faq_ld(faq_main)], og_img="remote_film"))
 
 # ================================================================ LEGAL (values from site-config.json only; missing = visible marker)
 TODO = '<span class="todo">[Nog aan te vullen door de eigenaar]</span>'
