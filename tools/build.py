@@ -95,7 +95,8 @@ def img(pid, alt, cls="", eager=False):
 # Real Unsplash photos (ids found on unsplash.com search pages, 2026-12-02). Dutch themes: canals, football,
 # Dutch living rooms, families watching tv. NONE of these ids is used on the France site — never reuse a France id.
 I = {
-    "canal_dusk":     "1759720694996-5f6b3435fe5a",  # Amsterdam canal houses at dusk with illuminated windows
+    "canal_dusk":     "1759720694996-5f6b3435fe5a",  # Amsterdam canal houses at dusk (default og:image; no longer the homepage hero)
+    "home_hero":      "1757778796965-97bae5b4411c",  # big TV on in a dark living room, live sports match on screen (homepage hero, 2026-12-07)
     "canal_night":    "1780424589017-f31af23cca62",  # illuminated canal houses reflected in water at night
     "stadium_night":  "1762013315117-1c8005ad2b41",  # football match in a packed stadium at night
     "stadium_full":   "1473976345543-9ffc928e648d",  # packed stadium at night during a match, full stands
@@ -631,7 +632,7 @@ home_faq = [
        "In het blok „Ervaringen van klanten” op deze pagina. We publiceren daar alleen echte reviews van klanten.")]
       if REVIEWS_HOME else [])  # only while the reviews block is actually on the page
 home_body = (
-    hero("canal_dusk", "Amsterdamse grachtenpanden in de schemering met verlichte ramen, de avond om IPTV streaming te kijken",
+    hero("home_hero", "Grote televisie aan in een donkere woonkamer, live sportwedstrijd op het scherm",
          "IPTV Nederland: live tv, films en series op al je schermen",
          f"{B} geeft je {CH} zenders en {VOD} films en series via IPTV streaming. Geen contract en geen automatische verlenging. Test eerst 24&nbsp;uur gratis via WhatsApp.",
          small=False, stats=True, fx=True)
