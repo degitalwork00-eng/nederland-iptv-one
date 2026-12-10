@@ -455,33 +455,52 @@ def trial(pid="canal_night", alt="Verlichte grachtenpanden die 's avonds weerspi
 </div></section>'''
 
 
-# Real customer reviews ONLY, word for word, from the customer's own messages (none received yet for this site).
-# Name = first name (+ last-name initial only if visible). Stars/date only if visible in the source.
-REVIEWS_HOME = []
+# Real customer reviews ONLY. Owner confirmed 2026-12-10: these are the owner's own customers, same service and
+# same provider as this site (IPTV France One / ex-brand Keen TV). Dutch text = the owner's faithful translation,
+# published exactly as given. First name only: no photos, screenshots, phone numbers, stars or dates.
+# "original" is kept for reference only and is never rendered.
+REVIEWS = [
+    {"name": "Jimmy",
+     "original": ["C’est impeccable 👌 No soucis", "Merci de prendre des nouvelles"],
+     "lines": ["„Het is perfect 👌 Geen probleem.”", "„Bedankt dat jullie even vragen hoe het gaat.”"]},
+    {"name": "Ahmad",
+     "original": ["Hi everyone, just wanted to thank you for the iptv service you have provided me",
+                  "Amazing quality that i am really enjoying it",
+                  "I can watch all my favorite shows and the streaming is so smooth, I appreciate that"],
+     "lines": ["„Hallo allemaal, ik wilde jullie even bedanken voor de IPTV-dienst die jullie mij hebben geleverd.”",
+               "„Geweldige kwaliteit, ik geniet er echt van.”",
+               "„Ik kan al mijn favoriete programma’s kijken en de streaming is zo soepel, dat waardeer ik.”"]},
+    {"name": "Angeline",
+     "original": ["Now I can see all the channels", "The best service no doubt, thanks again"],
+     "lines": ["„Nu kan ik alle zenders zien.”", "„De beste service, zonder twijfel, nogmaals bedankt.”"]},
+]
+# Reserve: real review, kept in the data but NOT shown.
+REVIEWS_RESERVE = [
+    {"name": "Oliver",
+     "original": ["It works well", "Thank you very much", "As always you are the best"],
+     "lines": ["„Het werkt goed.”", "„Heel erg bedankt.”", "„Zoals altijd zijn jullie de beste.”"]},
+]
+REVIEWS_HOME = REVIEWS
 
 
 def review_card(r):
     stars = ('<div style="color:var(--or-txt);letter-spacing:2px;margin-bottom:8px" aria-label="%d van 5">%s</div>'
              % (r["stars"], "★" * r["stars"])) if r.get("stars") else ""
-    txt = "<br>".join(esc(x) for x in r["lines"])
+    txt = "<br>".join(esc(x) for x in r["lines"])  # lines already carry their own „…” quotes
     date = " · %s" % esc(r["date"]) if r.get("date") else ""
     return ('<figure class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;margin:0;border-top:4px solid var(--or)">' + stars
-            + '<blockquote style="font-size:1.08rem;line-height:1.6;color:var(--txt)">“' + txt + '”</blockquote>'
+            + '<blockquote style="font-size:1.08rem;line-height:1.6;color:var(--txt);overflow-wrap:break-word">' + txt + '</blockquote>'
             + '<figcaption style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px"><b>' + esc(r["name"]) + '</b>'
-            + '<span style="font-size:.8rem;font-weight:700;color:var(--or-txt)">✓ Geverifieerde klantreview' + date + '</span></figcaption></figure>')
+            + '<span style="font-size:.8rem;font-weight:700;color:var(--or-txt)">✓ Geverifieerde klantbeoordeling' + date + '</span></figcaption></figure>')
 
 
-PLACEHOLDER = '<!-- REVIEW PLACEHOLDER %d: real customer review goes here -->\n<div class="rv">Plaats gereserveerd voor een geverifieerde klantreview</div>'
-
-
-def reviews(h2="Ervaringen van klanten", items=(), alt=False):
-    # Never invent reviews, names or scores. Owner decision 2026-12-02: no empty placeholder sections —
-    # the reviews section is only shown once real customer reviews exist (add them to REVIEWS_HOME etc.).
+def reviews(h2="Ervaringen van klanten", items=None, alt=False):
+    # Never invent reviews, names or scores. Every page with a reviews() call shows the real REVIEWS;
+    # with no real reviews the section is not rendered at all (no empty placeholders — owner, 2026-12-02).
+    items = REVIEWS if items is None else items
     if not items:
         return ""
     cards = [review_card(r) for r in list(items)[:6]]
-    while len(cards) < 3:
-        cards.append(PLACEHOLDER % (len(cards) + 1))
     return (f'<section class="sec{" alt" if alt else ""}" id="reviews"><div class="wrap">\n'
             + head("Reviews", h2, "Hier publiceren we alleen reviews van echte klanten.")
             + '\n<div class="rvg">\n' + "\n".join(cards) + '\n</div></div></section>')
