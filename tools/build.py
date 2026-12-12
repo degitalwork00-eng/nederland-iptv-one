@@ -1339,9 +1339,16 @@ legal = {
 <p>Wordt een abonnement opgeschort omdat de toegang is gedeeld of doorverkocht, dan is terugbetaling niet mogelijk. Deze regel gaat voor op de terugbetalingsregeling hierboven.</p>
 <h2>Terugbetaling aanvragen</h2><p>Stuur je verzoek via {WA_LINK}.</p>'''),
 }
+# Meta / og descriptions for the legal pages (owner's exact text, 2026-12-12). The payment list comes from payment_methods.
+LEGAL_DESC = {
+    "/colofon/": f"Colofon van {B}: wie wij zijn, ons adres, hosting en contact via WhatsApp. Alle bedrijfsgegevens van onze IPTV-dienst in Nederland.",
+    "/algemene-voorwaarden/": f"Algemene voorwaarden van {B}: bestellen, betalen met {PAY_OR}, looptijd en gebruik.",
+    "/privacybeleid/": f"Privacybeleid van {B}: welke gegevens wij bewaren, waarom, en hoe je contact met ons opneemt via WhatsApp over je privacy.",
+    "/restitutiebeleid/": f"Restitutiebeleid van {B}: binnen 1 maand volledige terugbetaling, tussen 1 en 2 maanden 50%. Zo vraag je restitutie aan via WhatsApp.",
+}
 for path, (name, content) in legal.items():
     body = f'''<section class="legal"><div class="wrap"><nav class="crumb" aria-label="Kruimelpad"><a href="/">Home</a> › {name}</nav><h1 style="font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:28px;text-transform:uppercase">{name}</h1><div class="prose">{content}</div></div></section>'''
-    write(path, page(path, f"{name} | {B}", f"{name} van {B}.", body, ld=[crumbs_ld(path, name)]))
+    write(path, page(path, f"{name} | {B}", LEGAL_DESC.get(path, f"{name} van {B}."), body, ld=[crumbs_ld(path, name)]))
 
 # ================================================================ 404, sitemap, robots
 nf = page("/404", f"Pagina niet gevonden | {B}", "Pagina niet gevonden.",
