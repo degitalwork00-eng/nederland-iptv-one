@@ -413,8 +413,8 @@ def price_card(p, best=False):
     tag = '<span class="tag">Populairste keuze</span>' if best else ""
     return f'''<div class="plan{' hl' if best else ''}">{tag}
 <div class="dur">{p["name"]} · {months_label(p["months"])}</div>
-<div class="pmo">{money(pm)}<small>/maand</small></div>
-<div class="tot">{money(p["price"])} voor {months_label(p["months"])}</div>
+<div class="pmo">{money(p["price"])}</div>
+<div class="tot">{"dat is %s per maand" % money(pm) if p["months"] > 1 else "voor 1 maand"}</div>
 <ul>{li}</ul>
 <a class="btn btn-p" href="{wa_plan(p)}" target="_blank" rel="noopener">Bestellen via WhatsApp</a></div>'''
 
