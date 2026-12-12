@@ -449,6 +449,13 @@ def steps(alt=True):
 </div></section>'''
 
 
+def trial_cta():
+    """Compact WhatsApp free-trial call to action (installatie + apparaten)."""
+    return (f'<section class="sec" style="padding:48px 0"><div class="wrap"><div class="note" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:0">'
+            f'<p style="margin:0;font-size:1.05rem">Eerst testen op je eigen apparaat? Vraag via WhatsApp de gratis proef van 24&nbsp;uur aan, zonder creditcard.</p>'
+            f'<a class="btn btn-wa" href="{WA_TRIAL}" target="_blank" rel="noopener">Vraag je proef van 24 uur aan</a></div></div></section>')
+
+
 def trial(pid="canal_night", alt="Verlichte grachtenpanden die 's avonds weerspiegelen in het water",
           title="24 uur gratis testen", text=None):
     text = text or ("Proef van 24&nbsp;uur, gratis en zonder creditcard. Stuur ons via WhatsApp welk apparaat je gebruikt "
@@ -884,7 +891,7 @@ apps_rows = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for 
     ("Samsung / LG Smart TV", "Smart IPTV, IBO Player", "App-winkel van de tv"),
     ("Android box / Android TV", "TiviMate, IPTV Smarters Pro", "Google Play (TiviMate), officiële downloadpagina (IPTV Smarters Pro)"),
     ("Fire TV Stick", "TiviMate, IPTV Smarters Pro", "Amazon Appstore of de app Downloader"),
-    ("iPhone / iPad", "Smarters Player Lite (IPTV Smarters)", "App Store"),
+    ("iPhone / iPad", "Smarters Player Lite (IPTV Smarters)", 'App Store: <a href="https://apps.apple.com/nl/app/smarters-player-lite/id1628995509" target="_blank" rel="noopener">Download Smarters Player Lite (officieel)</a>'),
     ("Android-smartphone", "IPTV Smarters Pro", "Officiële downloadpagina"),
     ("Windows-pc / Mac", "IPTV Smarters Pro, VLC", "Officiële websites"),
 ])
@@ -912,17 +919,21 @@ inst_body = (
 <p>Een Android IPTV app installeer je op een Android TV of Android box. TiviMate is geliefd om zijn overzichtelijke tv-gids en werkt fijn met de afstandsbediening; IPTV Smarters Pro is eenvoudiger om mee te beginnen.</p>
 <h3>TiviMate IPTV Player</h3>
 <p>Installeer TiviMate IPTV Player via Google Play, kies „Xtream Codes” of „M3U playlist” en voer je gegevens in.</p>
+<div class="dev"><a class="dl" href="https://play.google.com/store/apps/details?id=ar.tvplayer.tv" target="_blank" rel="noopener">Download TiviMate (officieel)</a></div>
 <h3>Fire TV Stick</h3>
 <p>Op de stick van Amazon installeer je je app via de Appstore, of met de app Downloader als je speler daar niet in staat.</p>
 <h3>IPTV app Windows en Mac</h3>
-<p>Op een computer gebruik je IPTV Smarters Pro (Windows en Mac) of VLC: open in VLC een netwerkstream en plak je M3U-link.</p>''',
+<p>Op een computer gebruik je IPTV Smarters Pro (Windows en Mac) of VLC: open in VLC een netwerkstream en plak je M3U-link.</p>
+<div class="dev"><a class="dl" href="https://www.videolan.org/vlc/" target="_blank" rel="noopener">Download VLC (officieel)</a></div>''',
             "couch_tv", "Persoon op de bank voor een flatscreen-tv met een Android IPTV app", alt=True)
     + split('''<span class="kicker">Smart TV</span><h2>IPTV Smart TV-apps: Samsung en LG</h2>
 <h3>IPTV apps Samsung TV</h3>
 <p>Op een Samsung Smart TV (Tizen) installeer je de app Smart IPTV of IBO Player via de app-winkel van de tv. Zoek je een “IPTV app Samsung TV”, dan zijn dit de twee bekendste IPTV Samsung apps.</p>
 <ol><li>Open de Samsung Apps-winkel en zoek Smart IPTV of IBO Player.</li><li>Start de app en noteer het MAC-adres op het scherm.</li><li>Voer op de officiële website van de app het MAC-adres en je M3U-link in.</li><li>Herstart de app: je zenders verschijnen.</li></ol>
 <h3>IPTV app LG</h3>
-<p>Op een LG Smart TV (webOS) werkt het hetzelfde: zoek je speler in de LG Content Store, installeer hem en voer je gegevens in.</p>''',
+<p>Op een LG Smart TV (webOS) werkt het hetzelfde: zoek je speler in de LG Content Store, installeer hem en voer je gegevens in.</p>
+<div class="dev"><a class="dl" href="https://siptv.app/" target="_blank" rel="noopener">Download Smart IPTV (officieel)</a><a class="dl" href="https://iboplayer.com/" target="_blank" rel="noopener">Download IBO Player (officieel)</a></div>
+<p class="note">Smart IPTV vraagt een eenmalige activatie van ongeveer €&nbsp;5,49 per tv. Die betaal je aan de app zelf, los van je abonnement.</p>''',
             "women_wall_tv", "Twee vrouwen op de bank kijken naar een film op een televisie aan de muur", img_first=True)
     + f'''<section class="sec alt"><div class="wrap prose">
 <span class="kicker">Inloggen</span><h2>M3U playlist en Xtream Codes</h2>
@@ -932,6 +943,7 @@ inst_body = (
 <p>Zoek je naar “IPTV M3U-lijsten Nederland”, “IPTV M3U lijsten Nederland” of een “M3U lijst IPTV”? Een werkende lijst krijg je alleen van je eigen aanbieder, bij je abonnement of proef. Lijsten die online rondgaan, zijn niet van ons en vaak onbetrouwbaar.</p>
 <div class="btns"><a class="btn btn-wa" href="{WA_INFO}" target="_blank" rel="noopener">Hulp bij installeren</a></div>
 </div></section>'''
+    + trial_cta()
     + faq(inst_faq)
     + steps(alt=True)
     + trust(alt=False)
@@ -1166,6 +1178,7 @@ app_body = (
 <div class="btns"><a class="btn btn-dark" href="{WA_ORDER}" target="_blank" rel="noopener">Bestellen via WhatsApp</a><a class="btn btn-line" href="/installatie/">Installatiegids</a><a class="btn btn-line" href="/tarieven/">Bekijk de prijzen</a></div></div>
 <div>{img(I["remote_film"], "Hand houdt een afstandsbediening vast, televisie erachter aan met een film op het scherm")}</div>
 </div></section>'''
+    + trial_cta()
     + faq(app_faq)
     + reviews(alt=True)
 )
