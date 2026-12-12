@@ -730,7 +730,10 @@ home_body = (
 write("/", page("/", f"IPTV Nederland 2027: 24 uur gratis testen | {B}",
                 f"IPTV Nederland: {CH} zenders, {VOD} films en series, IPTV streaming op al je schermen. Geen contract, geen automatische verlenging, 24 uur gratis testen.",
                 home_body, og_img="home_hero",
-                ld=[{"@context": "https://schema.org", "@type": "Organization", "name": B, "url": BASE + "/"},
+                ld=[{"@context": "https://schema.org", "@type": "Organization", "name": B, "url": BASE + "/",
+                     "logo": BASE + "/favicon.svg",
+                     # no sameAs / email: the brand has no social profiles or email address (owner) — never invent them
+                     "contactPoint": {"@type": "ContactPoint", "telephone": "+" + WA, "contactType": "customer service"}},
                     {"@context": "https://schema.org", "@type": "WebSite", "name": B, "url": BASE + "/", "inLanguage": LANG},
                     faq_ld(home_faq)]))
 
@@ -871,6 +874,8 @@ offers = [{"@type": "Offer", "name": "%s %s" % (p["name"], months_label(p["month
 product_ld = {"@context": "https://schema.org", "@type": "Product", "name": "%s IPTV-abonnement" % B,
               "description": "IPTV-abonnement met %s zenders en %s films en series, zonder contract en zonder automatische verlenging." % (CH, VOD),
               "brand": {"@type": "Brand", "name": B},
+              "image": "https://images.unsplash.com/photo-%s?w=1200&q=80" % I["home_hero"],
+              "url": BASE + "/tarieven/",
               "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": "%.2f" % MIN_PRICE,
                          "highPrice": "%.2f" % max(p["price"] for p in ALL),
                          "offerCount": len(offers), "offers": offers}}
