@@ -145,13 +145,15 @@ a.card:hover{border-color:var(--or);background:var(--card2);color:var(--txt)}
 .plan ul{list-style:none;margin:22px 0 26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:10px;flex:1}
 .plan li{position:relative;padding-left:31px;color:#f1ebe5;font-size:.93rem;line-height:1.4}
 .plan li::before{content:"✓";position:absolute;left:0;top:-1px;width:21px;height:21px;border-radius:50%;background:var(--or);color:var(--on-or);font-size:.74rem;font-weight:900;display:grid;place-items:center}
-.plan .btn{width:100%;border-radius:999px;padding:.95em .6em;min-height:50px;font-size:.95rem}
+.plan .btn{width:100%;border-radius:999px;padding:.95em .45em;min-height:50px;font-size:.92rem;gap:.4em;white-space:nowrap}
+@media(min-width:1101px) and (max-width:1240px){.plan .btn{font-size:.86rem}}
 .plan.hl .btn{animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--or-rgb),.55)}70%{box-shadow:0 0 0 14px rgba(var(--or-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--or-rgb),0)}}
 @media(prefers-reduced-motion:reduce){.plan.hl .btn{animation:none}}
-.plan ul.cardpay{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:5px;margin:14px 0 0;padding:0;border:0;flex:0 0 auto}
-.plan ul.cardpay li{padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#ece5df;font-weight:700;font-size:.7rem;line-height:1.4}
-.plan ul.cardpay li::before{content:none}
+.plan .cardpay{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 13px;margin-top:15px;padding:0 2px}
+.plan .cardpay img{display:block;opacity:.92;flex:none}
+.plan .cardpay span{padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#ece5df;font-weight:700;font-size:.68rem;line-height:1.5;white-space:nowrap}
+.btn .wa-ic{fill:currentColor;flex:none;margin-right:2px}
 /* tables */
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;min-width:520px}
