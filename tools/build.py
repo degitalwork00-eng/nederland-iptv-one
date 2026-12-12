@@ -24,6 +24,7 @@ WA = "".join(ch for ch in str(C["whatsapp"]) if ch.isdigit())
 LANG = C.get("language", "nl")
 TODAY = datetime.date.today().isoformat()
 YEAR = datetime.date.today().year
+COPYRIGHT_YEAR = 2026  # owner, 2026-12-12: footer stays "© 2026" — do not change without the owner
 
 
 # ---------------------------------------------------------------- helpers
@@ -602,7 +603,7 @@ def page(path, title, desc, body, ld=(), og_img="canal_dusk"):
 <div><h3>De site</h3>{fnav}<a href="/apparaten/">Apparaten en IPTV box</a></div>
 <div><h3>Juridisch</h3>{flegal}</div>
 </div>
-<div class="bar"><span>© {YEAR} {esc(B)}</span><span>Eenmalige betaling</span><span>Geen automatische verlenging</span><span>Beschikbaarheid {UP}</span></div>
+<div class="bar"><span>© {COPYRIGHT_YEAR} {esc(B)}</span><span>Eenmalige betaling</span><span>Geen automatische verlenging</span><span>Beschikbaarheid {UP}</span></div>
 </div></footer>
 <a class="wa-f" href="{WA_INFO}" target="_blank" rel="noopener" aria-label="Neem contact op met {esc(B)} via WhatsApp">{WA_SVG}</a>
 <script>{JS}{JS_COUNT if home else ""}</script>
@@ -658,7 +659,7 @@ home_faq = [
 home_body = (
     hero("home_hero", "Grote televisie aan in een donkere woonkamer, live sportwedstrijd op het scherm",
          "IPTV Nederland: live tv, films en series op al je schermen",
-         f"{B} geeft je {CH} zenders en {VOD} films en series via IPTV streaming. Geen contract en geen automatische verlenging. Test eerst 24&nbsp;uur gratis via WhatsApp.",
+         f"Klaar voor 2027: {B} geeft je {CH} zenders en {VOD} films en series via IPTV streaming. Geen contract en geen automatische verlenging. Test eerst 24&nbsp;uur gratis via WhatsApp.",
          small=False, stats=True, fx=True)
     + steps(alt=True)
     + pricing("IPTV pakketten: kies je looptijd",
@@ -691,7 +692,7 @@ home_body = (
     + reviews("Ervaringen van klanten", REVIEWS_HOME, alt=True)
     + faq(home_faq)
 )
-write("/", page("/", f"IPTV Nederland: {CH} zenders, 24 uur gratis testen | {B}",
+write("/", page("/", f"IPTV Nederland 2027: 24 uur gratis testen | {B}",
                 f"IPTV Nederland: {CH} zenders, {VOD} films en series, IPTV streaming op al je schermen. Geen contract, geen automatische verlenging, 24 uur gratis testen.",
                 home_body, og_img="canal_dusk",
                 ld=[{"@context": "https://schema.org", "@type": "Organization", "name": B, "url": BASE + "/"},
@@ -719,7 +720,7 @@ tot_faq = [
 tot_body = (
     hero("women_popcorn", "Twee vrouwen kijken samen tv met popcorn: IPTV totaal, alles in één abonnement",
          "IPTV totaal: zenders, films en series in één abonnement",
-         f"Met IPTV totaal bedoelen we een compleet pakket: Nederlandse en internationale zenders, sport, films en series in één abonnement, op al je schermen. Bij {B} zijn dat {CH} zenders en {VOD} films en series.",
+         f"Met IPTV totaal bedoelen we een compleet pakket: Nederlandse en internationale zenders, sport, films en series in één abonnement, op al je schermen. Bij {B} zijn dat {CH} zenders en {VOD} films en series. Hieronder lees je waar je in 2027 op let.",
          crumb="IPTV totaal")
     + f'''<section class="sec alt"><div class="wrap prose">
 <span class="kicker">Uitleg</span><h2>Wat is IPTV totaal?</h2>
@@ -743,7 +744,7 @@ tot_body = (
     + reviews()
 )
 write("/iptv-totaal/", page("/iptv-totaal/",
-      f"IPTV totaal: compleet IPTV-pakket in één abonnement | {B}",
+      f"IPTV totaal 2027: alles in één abonnement | {B}",
       "IPTV totaal: Nederlandse en internationale zenders, sport, films en series in één abonnement. Zo herken je een compleet pakket. 24 uur gratis testen.",
       tot_body, ld=[crumbs_ld("/iptv-totaal/", "IPTV totaal"), faq_ld(tot_faq)], og_img="women_popcorn"))
 
@@ -812,7 +813,7 @@ best_body = (
     + reviews(alt=True)
 )
 write("/beste-iptv-nederland/", page("/beste-iptv-nederland/",
-      f"Beste IPTV Nederland 2027: IPTV aanbieders vergelijken | {B}",
+      f"Beste IPTV Nederland 2027 vergelijken | {B}",
       "Beste IPTV Nederland: zo vergelijk je IPTV aanbieders op stabiliteit, proef, prijs en contract, en herken je een betrouwbare IPTV aanbieder.",
       best_body, ld=[crumbs_ld("/beste-iptv-nederland/", "Beste IPTV Nederland"), faq_ld(best_faq)], og_img="friends_match"))
 
@@ -841,7 +842,7 @@ product_ld = {"@context": "https://schema.org", "@type": "Product", "name": "%s 
 price_body = (
     hero("remote_wood", "Zwarte afstandsbediening op een houten tafel, klaar om een IPTV abonnement te kiezen",
          "IPTV abonnement kopen: alle prijzen en looptijden",
-         f"Eén pakket, vier looptijden, vanaf {money(MIN_PRICE)}. Je betaalt één keer, zonder contract en zonder automatische verlenging.",
+         f"Een IPTV abonnement in 2027, zonder verrassingen: één pakket, vier looptijden, vanaf {money(MIN_PRICE)}. Je betaalt één keer, zonder contract en zonder automatische verlenging.",
          crumb="Tarieven")
     + pricing("Prijzen per looptijd", alt=True)
     + trust(alt=False)
@@ -860,7 +861,7 @@ price_body = (
     + reviews()
 )
 write("/tarieven/", page("/tarieven/",
-      f"IPTV abonnement kopen vanaf {money_txt(MIN_PRICE)} | {B}",
+      f"IPTV abonnement kopen 2027 vanaf {money_txt(MIN_PRICE)} | {B}",
       f"IPTV abonnement kopen: 1, 3, 6 of 12 maanden, vanaf {money_txt(MIN_PRICE)}. Goedkope IPTV zonder contract en zonder automatische verlenging. 24 uur gratis testen.",
       price_body, ld=[crumbs_ld("/tarieven/", "Tarieven"), product_ld, faq_ld(price_faq)], og_img="remote_wood"))
 
@@ -890,7 +891,7 @@ apps_rows = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for 
 inst_body = (
     hero("remote_point", "Persoon richt de afstandsbediening op een tv, klaar om IPTV Smarters Pro te installeren",
          "IPTV Smarters Pro en andere IPTV apps installeren",
-         "Welke IPTV app kies je, hoe installeer je hem en waar voer je je gegevens in? De gids voor Smart TV, Android box, Fire TV Stick, smartphone en computer.",
+         "Welke IPTV app kies je, hoe installeer je hem en waar voer je je gegevens in? De gids voor 2027, voor Smart TV, Android box, Fire TV Stick, smartphone en computer.",
          crumb="Installatie")
     + f'''<section class="sec alt"><div class="wrap">
 <span class="kicker">Apps</span><h2>Wat is de beste IPTV app per apparaat?</h2>
@@ -937,7 +938,7 @@ inst_body = (
     + reviews(alt=True)
 )
 write("/installatie/", page("/installatie/",
-      f"IPTV Smarters Pro installeren + beste IPTV app per apparaat | {B}",
+      f"IPTV Smarters Pro installeren 2027 + apps | {B}",
       "IPTV Smarters Pro, Smart IPTV, TiviMate en VLC installeren op Samsung, LG, Android TV, Fire TV Stick, iPhone en Windows. Met M3U playlist en Xtream Codes.",
       inst_body, ld=[crumbs_ld("/installatie/", "Installatie"), faq_ld(inst_faq)], og_img="remote_point"))
 
@@ -962,7 +963,7 @@ zen_faq = [
 zen_body = (
     hero("stadium_full", "Vol voetbalstadion bij avond tijdens een wedstrijd, volle tribunes",
          "IPTV zenders: welke zenders en categorieën krijg je?",
-         f"{CH} zenders en {VOD} films en series, ingedeeld in duidelijke categorieën. Zo weet je wat je kunt verwachten voordat je bestelt.",
+         f"{CH} zenders en {VOD} films en series, ingedeeld in duidelijke categorieën. Zo weet je wat je in 2027 kunt verwachten voordat je bestelt.",
          crumb="Zenders")
     + section(f'''<span class="kicker">Categorieën</span><h2>De IPTV zenders per categorie</h2>
 <p class="lead">We noemen hier geen losse zenders of competities zonder bevestiging. Wil je zeker weten dat jouw zender erbij zit, vraag het ons dan of test het tijdens de proef.</p>
@@ -982,7 +983,7 @@ zen_body = (
     + reviews(alt=True)
 )
 write("/zenders/", page("/zenders/",
-      f"IPTV zenders en zenderlijst: {CH} zenders | {B}",
+      f"IPTV zenders 2027: zenderlijst met {CH} | {B}",
       f"IPTV zenders per categorie: Nederlandse zenders, sport, films, series, nieuws en kinderen. {CH} zenders; vraag de volledige IPTV zenderlijst op via WhatsApp.",
       zen_body, ld=[crumbs_ld("/zenders/", "Zenders"), faq_ld(zen_faq)], og_img="stadium_full"))
 
@@ -1000,7 +1001,7 @@ proef_faq = [
 proef_body = (
     hero("phone_video", "Vrouw houdt een smartphone horizontaal vast en kijkt een video",
          "IPTV proefabonnement: 24 uur gratis testen",
-         "Test eerst, betaal pas als het bevalt. De proef duurt 24&nbsp;uur, is gratis en je hebt geen creditcard nodig. Aanvragen gaat via WhatsApp.",
+         "Test eerst en betaal pas als het bevalt: de veiligste manier om in 2027 met IPTV te beginnen. De proef duurt 24&nbsp;uur, is gratis en je hebt geen creditcard nodig. Aanvragen gaat via WhatsApp.",
          crumb="Proefabonnement")
     + f'''<section class="sec"><div class="wrap prose">
 <span class="kicker">Zo werkt het</span><h2>IPTV test 24 uur: zo werkt het</h2>
@@ -1023,7 +1024,7 @@ proef_body = (
     + reviews()
 )
 write("/proefabonnement/", page("/proefabonnement/",
-      f"IPTV proefabonnement: 24 uur gratis testen | {B}",
+      f"IPTV proefabonnement 2027: 24 uur gratis | {B}",
       "IPTV proefabonnement: test 24 uur gratis, zonder creditcard. IPTV proefperiode aanvragen via WhatsApp, met een checklist om alles te testen.",
       proef_body, ld=[crumbs_ld("/proefabonnement/", "Proefabonnement"), faq_ld(proef_faq)], og_img="phone_video"))
 
@@ -1135,7 +1136,7 @@ app_faq = [
 app_body = (
     hero("father_son", "Vader en zoon kijken samen tv met popcorn, met of zonder IPTV kastje",
          "IPTV box kopen? Zo kies je het juiste kastje, of helemaal geen",
-         "Voordat je een IPTV box gaat kopen: met een Smart TV heb je vaak geen kastje nodig. Hier lees je per apparaat welke app je gebruikt, en waar je op let als je toch een IPTV kastje wilt kopen.",
+         "Voordat je in 2027 een IPTV box gaat kopen: met een Smart TV heb je vaak geen kastje nodig. Hier lees je per apparaat welke app je gebruikt, en waar je op let als je toch een IPTV kastje wilt kopen.",
          crumb="Apparaten", ctas=False)
     + f'''<section class="sec alt"><div class="wrap">
 <span class="kicker">Overzicht</span><h2>Welke app op welk apparaat?</h2>
@@ -1169,7 +1170,7 @@ app_body = (
     + reviews(alt=True)
 )
 write("/apparaten/", page("/apparaten/",
-      f"IPTV box kopen? Beste IPTV kastje of zonder kastje | {B}",
+      f"IPTV box kopen 2027: beste kastje of zonder | {B}",
       "IPTV box kopen of IPTV zonder kastje? Het beste IPTV kastje kiezen, IPTV ontvangers en de juiste app voor Samsung, LG, Android TV, Fire TV Stick en meer.",
       app_body, ld=[crumbs_ld("/apparaten/", "Apparaten"), faq_ld(app_faq)], og_img="father_son"))
 
@@ -1222,7 +1223,7 @@ faq_main = [
 faq_body = (
     hero("remote_film", "Hand houdt een afstandsbediening vast, televisie erachter aan met een film op het scherm",
          "Hoe werkt IPTV? Antwoorden op de meestgestelde vragen",
-         "Hoe werkt IPTV, wat doe je als IPTV niet meer werkt, en is IPTV legaal? Hier vind je de antwoorden, en hulp via WhatsApp als je er niet uitkomt.",
+         "Hoe werkt IPTV, wat doe je als IPTV niet meer werkt, en is IPTV legaal? Hier vind je de antwoorden, bijgewerkt voor 2027, en hulp via WhatsApp als je er niet uitkomt.",
          crumb="FAQ")
     + faq(faq_main, title="Alle vragen over IPTV", kicker="Vragen en antwoorden", alt=True)
     + f'''<section class="sec"><div class="wrap prose">
@@ -1250,7 +1251,7 @@ faq_body = (
     + steps(alt=True)
 )
 write("/faq/", page("/faq/",
-      f"Hoe werkt IPTV? Vragen, problemen en legaliteit | {B}",
+      f"Hoe werkt IPTV? Uitleg 2027 en legaliteit | {B}",
       "Hoe werkt IPTV? Wat te doen als IPTV of IPTV Smarters Pro niet meer werkt, IPTV met VPN, en wanneer is IPTV legaal? Alle antwoorden.",
       faq_body, ld=[crumbs_ld("/faq/", "FAQ"), faq_ld(faq_main)], og_img="remote_film"))
 
