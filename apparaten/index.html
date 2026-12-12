@@ -160,17 +160,28 @@ a.card:hover{border-color:var(--or);background:var(--card2);color:var(--txt)}
 .plan.hl .btn{animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--or-rgb),.55)}70%{box-shadow:0 0 0 14px rgba(var(--or-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--or-rgb),0)}}
 @media(prefers-reduced-motion:reduce){.plan.hl .btn{animation:none}}
-.psel{display:none}
-@media(max-width:768px){.psel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px;margin:4px 0 26px}
-.psel button{min-height:46px;padding:4px 4px;border-radius:999px;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.04);color:#f1ebe5;font:inherit;font-weight:700;font-size:.8rem;line-height:1.15;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pselw{display:none}
+@media(max-width:768px){.pselw{display:block;margin:4px 0 26px}
+.psel-lab{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;color:#ece5df;font-weight:700;font-size:.84rem;letter-spacing:.06em;text-transform:uppercase}
+.psel-lab i{font-style:normal;color:var(--or-txt);font-size:1rem;line-height:1;display:inline-block;animation:bob 1.6s ease-in-out infinite}
+.psel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px}
+.psel button{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;padding:6px 3px;border-radius:999px;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.04);color:#f1ebe5;font:inherit;font-weight:700;font-size:.8rem;line-height:1.1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.psel button small{display:block;font-size:.66rem;font-weight:600;color:#d6cdc5;white-space:nowrap}
 .psel button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--on-or)}
+.psel button[aria-pressed=true] small{color:var(--on-or)}
+.psel button[aria-pressed=true]::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-140%);animation:shine 4.5s ease-in-out 1.2s infinite;pointer-events:none}
 .psel button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.psel.hint button{animation:hint .9s ease-out 1}
+.psel.hint button:nth-child(2){animation-delay:.3s}.psel.hint button:nth-child(3){animation-delay:.6s}.psel.hint button:nth-child(4){animation-delay:.9s}
 .plans.js-sel{grid-template-columns:minmax(0,1fr)}
 .plans.js-sel .plan{display:none}
 .plans.js-sel .plan.on{display:flex;animation:pin .28s ease-out}}
-@media(max-width:374px){.psel{gap:5px}.psel button{font-size:.72rem;padding:4px 2px}}
+@media(max-width:374px){.psel{gap:5px}.psel button{font-size:.72rem;padding:6px 2px}.psel button small{font-size:.6rem}}
 @keyframes pin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.plans.js-sel .plan.on{animation:none}}
+@keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@keyframes shine{0%{transform:translateX(-140%)}30%,100%{transform:translateX(330%)}}
+@keyframes hint{0%{box-shadow:0 0 0 0 rgba(var(--or-rgb),.75);border-color:var(--or);transform:scale(1)}35%{transform:scale(1.07)}100%{box-shadow:0 0 0 12px rgba(var(--or-rgb),0);transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.plans.js-sel .plan.on,.psel-lab i,.psel.hint button,.psel button[aria-pressed=true]::after{animation:none}.psel button[aria-pressed=true]::after{display:none}}
 .plan .cardpay{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 13px;margin-top:15px;padding:0 2px}
 .plan .cardpay img{display:block;opacity:.92;flex:none}
 .plan .cardpay span{padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#ece5df;font-weight:700;font-size:.68rem;line-height:1.5;white-space:nowrap}

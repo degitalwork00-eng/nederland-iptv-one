@@ -301,17 +301,28 @@ a.card:hover{border-color:var(--or);background:var(--card2);color:var(--txt)}
 .plan.hl .btn{animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--or-rgb),.55)}70%{box-shadow:0 0 0 14px rgba(var(--or-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--or-rgb),0)}}
 @media(prefers-reduced-motion:reduce){.plan.hl .btn{animation:none}}
-.psel{display:none}
-@media(max-width:768px){.psel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px;margin:4px 0 26px}
-.psel button{min-height:46px;padding:4px 4px;border-radius:999px;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.04);color:#f1ebe5;font:inherit;font-weight:700;font-size:.8rem;line-height:1.15;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pselw{display:none}
+@media(max-width:768px){.pselw{display:block;margin:4px 0 26px}
+.psel-lab{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;color:#ece5df;font-weight:700;font-size:.84rem;letter-spacing:.06em;text-transform:uppercase}
+.psel-lab i{font-style:normal;color:var(--or-txt);font-size:1rem;line-height:1;display:inline-block;animation:bob 1.6s ease-in-out infinite}
+.psel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px}
+.psel button{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;padding:6px 3px;border-radius:999px;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.04);color:#f1ebe5;font:inherit;font-weight:700;font-size:.8rem;line-height:1.1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.psel button small{display:block;font-size:.66rem;font-weight:600;color:#d6cdc5;white-space:nowrap}
 .psel button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--on-or)}
+.psel button[aria-pressed=true] small{color:var(--on-or)}
+.psel button[aria-pressed=true]::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-140%);animation:shine 4.5s ease-in-out 1.2s infinite;pointer-events:none}
 .psel button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.psel.hint button{animation:hint .9s ease-out 1}
+.psel.hint button:nth-child(2){animation-delay:.3s}.psel.hint button:nth-child(3){animation-delay:.6s}.psel.hint button:nth-child(4){animation-delay:.9s}
 .plans.js-sel{grid-template-columns:minmax(0,1fr)}
 .plans.js-sel .plan{display:none}
 .plans.js-sel .plan.on{display:flex;animation:pin .28s ease-out}}
-@media(max-width:374px){.psel{gap:5px}.psel button{font-size:.72rem;padding:4px 2px}}
+@media(max-width:374px){.psel{gap:5px}.psel button{font-size:.72rem;padding:6px 2px}.psel button small{font-size:.6rem}}
 @keyframes pin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.plans.js-sel .plan.on{animation:none}}
+@keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@keyframes shine{0%{transform:translateX(-140%)}30%,100%{transform:translateX(330%)}}
+@keyframes hint{0%{box-shadow:0 0 0 0 rgba(var(--or-rgb),.75);border-color:var(--or);transform:scale(1)}35%{transform:scale(1.07)}100%{box-shadow:0 0 0 12px rgba(var(--or-rgb),0);transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.plans.js-sel .plan.on,.psel-lab i,.psel.hint button,.psel button[aria-pressed=true]::after{animation:none}.psel button[aria-pressed=true]::after{display:none}}
 .plan .cardpay{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 13px;margin-top:15px;padding:0 2px}
 .plan .cardpay img{display:block;opacity:.92;flex:none}
 .plan .cardpay span{padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#ece5df;font-weight:700;font-size:.68rem;line-height:1.5;white-space:nowrap}
@@ -411,12 +422,19 @@ td b{color:var(--txt)}
 """
 
 JS_COUNT = "(function(){var h=document.querySelector('.hero-home');if(!h||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var e=h.querySelectorAll('[data-n]');e.forEach(function(x){x.textContent='0'+x.dataset.s});var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;io.disconnect();var t0=performance.now(),D=1600;function f(t){var p=Math.min((t-t0)/D,1),k=1-Math.pow(1-p,3);e.forEach(function(x){x.textContent=Math.round(k*x.dataset.n)+x.dataset.s});if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)},{threshold:.3});io.observe(h.querySelector('.board'))})();"
-JS_SEL = ("document.querySelectorAll('.plans[data-tier]').forEach(function(g){var c=[].slice.call(g.querySelectorAll('.plan[data-label]'));if(c.length<2)return;"
-          "var bar=document.createElement('div');bar.className='psel';bar.setAttribute('role','group');bar.setAttribute('aria-label','Kies een looptijd: '+g.dataset.tier);"
-          "var bs=c.map(function(card,i){var b=document.createElement('button');b.type='button';b.textContent=card.dataset.label;b.setAttribute('aria-controls',card.id);"
-          "b.addEventListener('click',function(){pick(i)});bar.appendChild(b);return b});"
+JS_SEL = ("(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,tapped=false,obs=[];"
+          "document.querySelectorAll('.plans[data-tier]').forEach(function(g){var c=[].slice.call(g.querySelectorAll('.plan[data-label]'));if(c.length<2)return;"
+          "var w=document.createElement('div');w.className='pselw';w.innerHTML='<p class=\"psel-lab\">Kies je looptijd <i aria-hidden=\"true\">\u2193</i></p>';"
+          "var bar=document.createElement('div');bar.className='psel';bar.setAttribute('role','group');bar.setAttribute('aria-label','Kies je looptijd: '+g.dataset.tier);w.appendChild(bar);"
+          "var bs=c.map(function(card,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-controls',card.id);"
+          "b.innerHTML='<span></span><small></small>';b.firstChild.textContent=card.dataset.label;b.lastChild.innerHTML=card.dataset.pm+'/mnd';"
+          "b.setAttribute('aria-label',card.dataset.label+', '+b.lastChild.textContent.replace('/mnd',' per maand'));"
+          "b.addEventListener('click',function(){pick(i);stop()});bar.appendChild(b);return b});"
           "function pick(i){c.forEach(function(x,j){x.classList.toggle('on',j===i)});bs.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')})}"
-          "pick(0);g.parentNode.insertBefore(bar,g);g.classList.add('js-sel')});")
+          "pick(0);g.parentNode.insertBefore(w,g);g.classList.add('js-sel');"
+          "if(!rm&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting||tapped)return;io.disconnect();bar.classList.add('hint');"
+          "setTimeout(function(){bar.classList.remove('hint')},2200)},{threshold:.9});io.observe(bar);obs.push(io)}});"
+          "function stop(){if(tapped)return;tapped=true;obs.forEach(function(o){o.disconnect()});document.querySelectorAll('.psel.hint').forEach(function(x){x.classList.remove('hint')})}})();")
 JS = "document.querySelector('.burger').addEventListener('click',function(){var n=document.querySelector('.nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))});"
 
 WA_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2zm5.8 14.13c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82s.7-2 .95-2.27c.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.56.8 1.94.87 2.08.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>')
@@ -469,7 +487,7 @@ def price_card(p, best=False, badge=True):
     li = "".join("<li>%s</li>" % esc(f) for f in plan_features(p["name"]))
     tag = '<span class="tag">Populairste keuze</span>' if (best and badge) else ""
     pay = card_pay()
-    return f'''<div class="plan{' hl' if best else ''}" id="{cid}" data-label="{months_label(p["months"])}">{tag}
+    return f'''<div class="plan{' hl' if best else ''}" id="{cid}" data-label="{months_label(p["months"])}" data-pm="{money(pm)}">{tag}
 <div class="dur">{tier_label(p["name"])} · {months_label(p["months"])}</div>
 <div class="pmo">{money(p["price"])}</div>
 <div class="tot">{"dat is %s per maand" % money(pm) if p["months"] > 1 else "voor 1 maand"}</div>
