@@ -472,7 +472,7 @@ def compare_section():
             + head("Vergelijken", "IPTV, kabel of satelliet: wat is het verschil?",
                    "Zo verschilt tv kijken via internet van tv via de kabel of een schotel, punt voor punt.")
             + f'<div class="tw cmp" style="margin-top:24px"><table><thead><tr><th scope="col">Kenmerk</th>{head_}</tr></thead><tbody>{body_}</tbody></table></div>'
-            + '<p style="margin-top:20px"><a href="/tarieven/">Bekijk de pakketten</a> en kies de looptijd die bij je past.</p>'
+            + '<p style="margin-top:20px"><a href="/tarieven/">Bekijk de pakketten</a> voor IPTV Nederland en kies de looptijd die bij je past.</p>'
             + '</div></section>')
 
 
@@ -676,7 +676,7 @@ L1 = SHORTEST
 # ================================================================ HOME  (seed: iptv nederland — one generic "iptv totaal" mention, linked to /iptv-totaal/, 2026-12-02)
 home_faq = [
     (f"Wat is {B}?",
-     f"{B} is een IPTV-dienst voor Nederland: je kijkt {CH} zenders en {VOD} films en series via je internetverbinding, op je tv, Android box, smartphone of computer."),
+     f"{B} is IPTV Nederland in één abonnement: je kijkt {CH} zenders en {VOD} films en series via je internetverbinding, op je tv, Android box, smartphone of computer."),
     ("Kan ik eerst testen voordat ik betaal?",
      f"Ja. Vraag via WhatsApp de gratis proef van 24&nbsp;uur aan, zonder creditcard. Zo test je de zenders en de beeldkwaliteit thuis. Lees meer over het <a href=\"/proefabonnement/\">IPTV proefabonnement</a>."),
     ("Zit er een contract of automatische verlenging aan?",
@@ -693,7 +693,7 @@ home_faq = [
 home_body = (
     hero("home_hero", "Grote televisie aan in een donkere woonkamer, live sportwedstrijd op het scherm",
          "IPTV Nederland: live tv, films en series op al je schermen",
-         f"Klaar voor 2027: {B} geeft je {CH} zenders en {VOD} films en series via IPTV streaming. Geen contract en geen automatische verlenging. Test eerst 24&nbsp;uur gratis via WhatsApp.",
+         f"Klaar voor 2027: {B} is IPTV Nederland met {CH} zenders en {VOD} films en series via IPTV streaming. Geen contract en geen automatische verlenging. Test eerst 24&nbsp;uur gratis via WhatsApp.",
          small=False, stats=True, fx=True)
     + steps(alt=True)
     + pricing("IPTV pakketten: kies je looptijd",
@@ -725,7 +725,7 @@ home_body = (
 <a class="card" href="/faq/"><h3>IPTV werkt niet?</h3><p>Oplossingen voor de meest voorkomende problemen.</p></a>
 </div>''')
     + reviews("Ervaringen van klanten", REVIEWS_HOME, alt=True)
-    + faq(home_faq)
+    + faq(home_faq, title="Veelgestelde vragen over IPTV Nederland")
 )
 write("/", page("/", f"IPTV Nederland 2027: 24 uur gratis testen | {B}",
                 f"IPTV Nederland: {CH} zenders, {VOD} films en series, IPTV streaming op al je schermen. Geen contract, geen automatische verlenging, 24 uur gratis testen.",
@@ -862,7 +862,7 @@ price_faq = [
     ("Hoe sluit ik een IPTV abonnement af?",
      "Een IPTV abonnement afsluiten gaat via WhatsApp: klik bij de gewenste looptijd op „Bestellen via WhatsApp”. Je ontvangt daarna je inloggegevens."),
     ("Welke betaalmethoden zijn er?",
-     f"{esc(C['payment_methods'])}. De details staan in de <a href=\"/algemene-voorwaarden/\">algemene voorwaarden</a>."),
+     f"Een IPTV abonnement kopen kan met {esc(PAY_OR)}. De details staan in de <a href=\"/algemene-voorwaarden/\">algemene voorwaarden</a>."),
     ("Wordt mijn abonnement automatisch verlengd?",
      "Nee. Je betaalt één keer en het abonnement stopt aan het einde van de looptijd. Verlengen doe je alleen als jij dat wilt."),
     ("Kan ik mijn geld terugkrijgen?",
@@ -882,16 +882,16 @@ product_ld = {"@context": "https://schema.org", "@type": "Product", "name": "%s 
 price_body = (
     hero("remote_wood", "Zwarte afstandsbediening op een houten tafel, klaar om een IPTV abonnement te kiezen",
          "IPTV abonnement kopen: alle prijzen en looptijden",
-         f"Een IPTV abonnement in 2027, zonder verrassingen: één pakket, vier looptijden, vanaf {money(MIN_PRICE)}. Je betaalt één keer, zonder contract en zonder automatische verlenging.",
+         f"Wil je in 2027 een IPTV abonnement kopen zonder verrassingen? Eén pakket, vier looptijden, vanaf {money(MIN_PRICE)}. Je betaalt één keer, zonder contract en zonder automatische verlenging.",
          crumb="Tarieven")
-    + pricing("Prijzen per looptijd", alt=True)
+    + pricing("IPTV abonnement kopen: prijzen per looptijd", alt=True)
     + trust(alt=False)
     + f'''<section class="sec"><div class="wrap prose">
 <span class="kicker">Goedkoop</span><h2>Goedkope IPTV zonder verrassingen</h2>
 <p>Wil je IPTV goedkoop houden, kies dan de langste looptijd: {months_label(L12['months'])} kost {money(L12['price'])}, dat is {money(L12['price'] / L12['months'])} per maand. Voor één maand betaal je {money(L1['price'])}.</p>
 <p>Zoek je op “goedkoop IPTV”? Let dan niet alleen op de prijs. Een abonnement is pas voordelig als het beeld stabiel blijft en je iemand kunt bereiken als er iets misgaat.</p>
 <h2>Zo werkt IPTV kopen</h2>
-<p>Zoek je op “IPTV kopen Nederland”? Bij ons bestel je via WhatsApp: je kiest je looptijd, betaalt één keer en ontvangt je inloggegevens. Er komt geen contract aan te pas.</p>
+<p>Zoek je op “IPTV kopen Nederland”? Een IPTV abonnement kopen doe je bij ons via WhatsApp: je kiest je looptijd, betaalt één keer en ontvangt je inloggegevens. Er komt geen contract aan te pas.</p>
 <ol><li>Klik bij de gewenste looptijd op „Bestellen via WhatsApp”.</li><li>Betaal met een van de <a href="/algemene-voorwaarden/">betaalmethoden</a>.</li><li>Ontvang je gegevens en voer ze in je IPTV-app in.</li></ol>
 </div></section>'''
     + trial()
@@ -1038,14 +1038,14 @@ proef_faq = [
     ("Hoe vraag ik de IPTV gratis proef aan?",
      f"Stuur ons een WhatsApp met het apparaat waarop je wilt kijken. Je ontvangt je proefgegevens en hulp bij het installeren: <a href=\"{WA_TRIAL}\" target=\"_blank\" rel=\"noopener\">proef aanvragen</a>."),
     ("Wat gebeurt er na de proefperiode?",
-     "De proef stopt vanzelf na 24&nbsp;uur. Er wordt niets in rekening gebracht en er start geen abonnement. Wil je verder kijken, dan bestel je zelf een looptijd."),
+     "Je IPTV proefabonnement stopt vanzelf na 24&nbsp;uur. Er wordt niets in rekening gebracht en er start geen abonnement. Wil je verder kijken, dan bestel je zelf een looptijd."),
     ("Kan ik de proef op meerdere apparaten gebruiken?",
      "De proef is bedoeld om te testen op het apparaat waarop je straks wilt kijken. Vertel ons welk apparaat dat is."),
 ]
 proef_body = (
     hero("phone_video", "Vrouw houdt een smartphone horizontaal vast en kijkt een video",
          "IPTV proefabonnement: 24 uur gratis testen",
-         "Test eerst en betaal pas als het bevalt: de veiligste manier om in 2027 met IPTV te beginnen. De proef duurt 24&nbsp;uur, is gratis en je hebt geen creditcard nodig. Aanvragen gaat via WhatsApp.",
+         "Test eerst en betaal pas als het bevalt: de veiligste manier om in 2027 met IPTV te beginnen. Een IPTV proefabonnement duurt 24&nbsp;uur, is gratis en je hebt geen creditcard nodig. Aanvragen gaat via WhatsApp.",
          crumb="Proefabonnement")
     + f'''<section class="sec"><div class="wrap prose">
 <span class="kicker">Zo werkt het</span><h2>IPTV test 24 uur: zo werkt het</h2>
@@ -1054,7 +1054,7 @@ proef_body = (
 <div class="btns"><a class="btn btn-wa" href="{WA_TRIAL}" target="_blank" rel="noopener">Vraag je IPTV proef aan</a></div>
 </div></section>'''
     + split('''<span class="kicker">Checklist</span><h2>Wat test je tijdens de IPTV test?</h2>
-<p>Haal alles uit je 24 uur. Controleer tijdens de IPTV test vooral:</p>
+<p>Haal alles uit je IPTV proefabonnement van 24 uur. Controleer tijdens de IPTV test vooral:</p>
 <ul><li>Het beeld 's avonds, tussen 20 en 23 uur, als iedereen kijkt.</li>
 <li>Een live wedstrijd of een drukbekeken uitzending.</li>
 <li>De zenders die jij echt kijkt.</li>
@@ -1062,7 +1062,7 @@ proef_body = (
 <li>Hoe snel je antwoord krijgt op een vraag via WhatsApp.</li></ul>''',
             "friends_cheer", "Vrienden juichen thuis voor de tv tijdens een live wedstrijd, ideaal moment voor een IPTV test", alt=True, img_first=True)
     + trust(alt=False)
-    + pricing("Na de proef: kies je looptijd", alt=True)
+    + pricing("Na je IPTV proefabonnement: kies je looptijd", alt=True)
     + faq(proef_faq)
     + devices(alt_bg=True)
     + reviews()
@@ -1097,7 +1097,7 @@ DEV = [
                 "Log in met je Google-account.",
                 "Installeer je IPTV-app.",
                 "Open de app en voer de gegevens in die je via WhatsApp kreeg."],
-         tip="Kies een box met officiële Android TV-certificering: die heeft Google Play. Goedkope boxen draaien soms op een onofficiële Android-versie zonder Google Play.",
+         tip="Ga je een IPTV box kopen, kies dan een box met officiële Android TV-certificering: die heeft Google Play. Goedkope boxen draaien soms op een onofficiële Android-versie zonder Google Play.",
          img=("couch_tv", "Persoon op de bank voor een tv met een aangesloten IPTV ontvanger")),
     dict(id="android-tv", name="Android TV", diff="Makkelijk", apps=["TiviMate", "IPTV Smarters Pro", "VLC"],
          intro="Veel tv's (onder andere Sony, Philips en TCL) hebben Android TV of Google TV ingebouwd. Dan heb je geen kastje nodig: de app staat direct op de tv.",
@@ -1171,7 +1171,7 @@ for i, d in enumerate(DEV):
 
 app_faq = [
     ("Moet ik een IPTV kastje kopen?",
-     "Niet als je een Samsung, LG of Android Smart TV hebt: dan installeer je de app direct op de tv. Een kastje is handig voor een oudere tv, of als de app op je tv niet beschikbaar of traag is."),
+     "Niet als je een Samsung, LG of Android Smart TV hebt: dan installeer je de app direct op de tv. Een IPTV box kopen is handig voor een oudere tv, of als de app op je tv niet beschikbaar of traag is."),
     ("Wat is de beste IPTV-box?",
      "Een recente box met Android TV-certificering, 4K als je tv dat ondersteunt, een netwerkpoort voor een stabiele verbinding en genoeg geheugen. Een Fire TV Stick is een compact alternatief."),
     ("Kan ik hetzelfde abonnement op meerdere apparaten gebruiken?",
@@ -1180,7 +1180,7 @@ app_faq = [
 app_body = (
     hero("father_son", "Vader en zoon kijken samen tv met popcorn, met of zonder IPTV kastje",
          "IPTV box kopen? Zo kies je het juiste kastje, of helemaal geen",
-         "Voordat je in 2027 een IPTV box gaat kopen: met een Smart TV heb je vaak geen kastje nodig. Hier lees je per apparaat welke app je gebruikt, en waar je op let als je toch een IPTV kastje wilt kopen.",
+         "Wil je in 2027 een IPTV box kopen? Met een Smart TV heb je vaak geen kastje nodig. Hier lees je per apparaat welke app je gebruikt, en waar je op let als je toch een IPTV kastje wilt kopen.",
          crumb="Apparaten", ctas=False)
     + f'''<section class="sec alt"><div class="wrap">
 <span class="kicker">Overzicht</span><h2>Welke app op welk apparaat?</h2>
@@ -1195,7 +1195,7 @@ app_body = (
 <p>IPTV kastjes, IPTV ontvangers, IPTV boxen: het zijn verschillende namen voor hetzelfde. Een IPTV ontvanger is een speler die je via HDMI op je tv aansluit. Heb je een Smart TV van Samsung, LG of met Android TV, dan kijk je IPTV zonder kastje: de app staat dan direct op de tv.</p>
 <p>IPTV met kastje is handig als je tv ouder is, als de app niet in de winkel van je tv staat of als de tv traag reageert. Een IPTV box met abonnement hoef je niet als pakket te kopen: je koopt het kastje zelf in de winkel en bij ons alleen het abonnement.</p>
 <h2>Het beste IPTV kastje: onze criteria</h2>
-<p>Wat is de beste IPTV-box? We noemen liever criteria dan één model:</p>
+<p>Wat is de beste IPTV-box? Ga je een IPTV box kopen, dan noemen we liever criteria dan één model:</p>
 <ul><li>Officiële Android TV-certificering, voor toegang tot Google Play en de beste apps.</li>
 <li>4K-uitgang als je tv 4K is.</li>
 <li>Een netwerkpoort: een kabel is stabieler dan wifi.</li>
