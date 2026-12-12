@@ -99,7 +99,7 @@ def img(pid, alt, cls="", eager=False):
 # Real Unsplash photos (ids found on unsplash.com search pages, 2026-12-02). Dutch themes: canals, football,
 # Dutch living rooms, families watching tv. NONE of these ids is used on the France site — never reuse a France id.
 I = {
-    "canal_dusk":     "1759720694996-5f6b3435fe5a",  # Amsterdam canal houses at dusk (default og:image; no longer the homepage hero)
+    "canal_dusk":     "1759720694996-5f6b3435fe5a",  # Amsterdam canal houses at dusk (not used anymore since 2026-12-12)
     "home_hero":      "1757778796965-97bae5b4411c",  # big TV on in a dark living room, live sports match on screen (homepage hero, 2026-12-07)
     "canal_night":    "1780424589017-f31af23cca62",  # illuminated canal houses reflected in water at night
     "stadium_night":  "1762013315117-1c8005ad2b41",  # football match in a packed stadium at night
@@ -558,7 +558,7 @@ def hero(pid, alt, h1, lead, crumb=None, small=True, stats=False, ctas=True, fx=
             f'<figure class="frame">{img(I[pid], alt, eager=True)}</figure></div></section>')
 
 
-def page(path, title, desc, body, ld=(), og_img="canal_dusk"):
+def page(path, title, desc, body, ld=(), og_img="home_hero"):
     nav = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u == path else ""}>{n}</a>' for u, n in NAV)
     fnav = "".join(f'<a href="{u}">{n}</a>' for u, n in NAV if u != "/")
     flegal = "".join(f'<a href="{u}">{n}</a>' for u, n in LEGAL)
@@ -694,7 +694,7 @@ home_body = (
 )
 write("/", page("/", f"IPTV Nederland 2027: 24 uur gratis testen | {B}",
                 f"IPTV Nederland: {CH} zenders, {VOD} films en series, IPTV streaming op al je schermen. Geen contract, geen automatische verlenging, 24 uur gratis testen.",
-                home_body, og_img="canal_dusk",
+                home_body, og_img="home_hero",
                 ld=[{"@context": "https://schema.org", "@type": "Organization", "name": B, "url": BASE + "/"},
                     {"@context": "https://schema.org", "@type": "WebSite", "name": B, "url": BASE + "/", "inLanguage": LANG},
                     faq_ld(home_faq)]))
