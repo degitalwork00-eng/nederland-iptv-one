@@ -301,6 +301,17 @@ a.card:hover{border-color:var(--or);background:var(--card2);color:var(--txt)}
 .plan.hl .btn{animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--or-rgb),.55)}70%{box-shadow:0 0 0 14px rgba(var(--or-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--or-rgb),0)}}
 @media(prefers-reduced-motion:reduce){.plan.hl .btn{animation:none}}
+.psel{display:none}
+@media(max-width:768px){.psel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px;margin:4px 0 26px}
+.psel button{min-height:46px;padding:4px 4px;border-radius:999px;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.04);color:#f1ebe5;font:inherit;font-weight:700;font-size:.8rem;line-height:1.15;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.psel button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--on-or)}
+.psel button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.plans.js-sel{grid-template-columns:minmax(0,1fr)}
+.plans.js-sel .plan{display:none}
+.plans.js-sel .plan.on{display:flex;animation:pin .28s ease-out}}
+@media(max-width:374px){.psel{gap:5px}.psel button{font-size:.72rem;padding:4px 2px}}
+@keyframes pin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.plans.js-sel .plan.on{animation:none}}
 .plan .cardpay{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 13px;margin-top:15px;padding:0 2px}
 .plan .cardpay img{display:block;opacity:.92;flex:none}
 .plan .cardpay span{padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#ece5df;font-weight:700;font-size:.68rem;line-height:1.5;white-space:nowrap}
@@ -400,6 +411,12 @@ td b{color:var(--txt)}
 """
 
 JS_COUNT = "(function(){var h=document.querySelector('.hero-home');if(!h||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var e=h.querySelectorAll('[data-n]');e.forEach(function(x){x.textContent='0'+x.dataset.s});var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;io.disconnect();var t0=performance.now(),D=1600;function f(t){var p=Math.min((t-t0)/D,1),k=1-Math.pow(1-p,3);e.forEach(function(x){x.textContent=Math.round(k*x.dataset.n)+x.dataset.s});if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)},{threshold:.3});io.observe(h.querySelector('.board'))})();"
+JS_SEL = ("document.querySelectorAll('.plans[data-tier]').forEach(function(g){var c=[].slice.call(g.querySelectorAll('.plan[data-label]'));if(c.length<2)return;"
+          "var bar=document.createElement('div');bar.className='psel';bar.setAttribute('role','group');bar.setAttribute('aria-label','Kies een looptijd: '+g.dataset.tier);"
+          "var bs=c.map(function(card,i){var b=document.createElement('button');b.type='button';b.textContent=card.dataset.label;b.setAttribute('aria-controls',card.id);"
+          "b.addEventListener('click',function(){pick(i)});bar.appendChild(b);return b});"
+          "function pick(i){c.forEach(function(x,j){x.classList.toggle('on',j===i)});bs.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')})}"
+          "pick(0);g.parentNode.insertBefore(bar,g);g.classList.add('js-sel')});")
 JS = "document.querySelector('.burger').addEventListener('click',function(){var n=document.querySelector('.nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))});"
 
 WA_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2zm5.8 14.13c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82s.7-2 .95-2.27c.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.56.8 1.94.87 2.08.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>')
@@ -448,10 +465,11 @@ def card_pay():
 
 def price_card(p, best=False, badge=True):
     pm = p["price"] / p["months"]
+    cid = "plan-%s-%d" % (p["name"].lower(), p["months"])
     li = "".join("<li>%s</li>" % esc(f) for f in plan_features(p["name"]))
     tag = '<span class="tag">Populairste keuze</span>' if (best and badge) else ""
     pay = card_pay()
-    return f'''<div class="plan{' hl' if best else ''}">{tag}
+    return f'''<div class="plan{' hl' if best else ''}" id="{cid}" data-label="{months_label(p["months"])}">{tag}
 <div class="dur">{tier_label(p["name"])} · {months_label(p["months"])}</div>
 <div class="pmo">{money(p["price"])}</div>
 <div class="tot">{"dat is %s per maand" % money(pm) if p["months"] > 1 else "voor 1 maand"}</div>
@@ -467,7 +485,7 @@ def pricing(title="Onze IPTV abonnementen", intro=None, sid="prijzen", alt=False
         ps = plans(t)
         best = min(ps, key=lambda p: p["price"] / p["months"])
         wrap_id = ' class="anchor" id="%s"' % t.lower() if t != PREMIUM else ""
-        out.append(f'<div{wrap_id}><div class="tier-h"><h3>{tier_label(t)}</h3><span class="mut">vanaf {money(min(x["price"] for x in ps))}</span></div><div class="plans{' n3' if len(ps) == 3 else ''}">')
+        out.append(f'<div{wrap_id}><div class="tier-h"><h3>{tier_label(t)}</h3><span class="mut">vanaf {money(min(x["price"] for x in ps))}</span></div><div class="plans{' n3' if len(ps) == 3 else ''}" data-tier="{tier_label(t)}">')
         # longest (best value) first; only the Premium 12-month card carries the "Populairste keuze" badge
         out += [price_card(p, p is best, badge=(t == PREMIUM)) for p in reversed(ps)]
         out.append("</div></div>")
@@ -708,7 +726,7 @@ def page(path, title, desc, body, ld=(), og_img="home_hero"):
 <div class="bar"><span>© {COPYRIGHT_YEAR} {esc(B)}</span><span>Eenmalige betaling</span><span>Geen automatische verlenging</span><span>Beschikbaarheid {UP}</span></div>
 </div></footer>
 <a class="wa-f" href="{WA_INFO}" target="_blank" rel="noopener" aria-label="Neem contact op met {esc(B)} via WhatsApp">{WA_SVG}</a>
-<script>{JS}{JS_COUNT if home else ""}</script>
+<script>{JS}{JS_COUNT if home else ""}{JS_SEL if 'class="plans' in body else ""}</script>
 </body>
 </html>'''
 
