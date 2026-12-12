@@ -66,7 +66,7 @@ MIN_PRICE = min(p["price"] for p in ALL)
 LONGEST = max(ALL, key=lambda p: p["months"])
 CHEAPEST_PM = min(ALL, key=lambda p: p["price"] / p["months"])
 SHORTEST = min(ALL, key=lambda p: p["months"])
-MULTI = C.get("multi_screen_12mo_eur", {})
+# Every subscription is for 1 screen. Paid multi-screen plans removed 2026-12-12 (owner) — never re-add them.
 # Payment methods: comma-separated in site-config.json ("payment_methods"), the single source for every mention.
 PAY_LIST = [x.strip() for x in str(C.get("payment_methods", "")).split(",") if x.strip()]
 PAY_OR = (", ".join(PAY_LIST[:-1]) + " of " + PAY_LIST[-1]) if len(PAY_LIST) > 1 else "".join(PAY_LIST)
@@ -407,19 +407,6 @@ def pricing(title="Onze IPTV abonnementen", intro=None, sid="prijzen", alt=False
         out.append(f'<p class="note">Betalen met {esc(PAY_OR)}. Niet tevreden? Binnen 1 maand volledige terugbetaling, tussen 1 en 2 maanden 50%. <a href="/restitutiebeleid/">Lees het restitutiebeleid</a>.</p>')
     out.append("</div></section>")
     return "".join(out)
-
-
-def multi_table(alt=True):
-    if not MULTI:
-        return ""
-    rows = "".join(
-        f'<tr><td><b>{k} schermen</b></td><td>12 maanden</td><td><b>{money(v)}</b></td><td>{money(v / 12)} per maand</td>'
-        f'<td><a href="{wa("Hallo, ik wil het abonnement voor %s schermen, 12 maanden (%s) bestellen bij %s." % (k, money_txt(v), B))}" target="_blank" rel="noopener">Bestellen</a></td></tr>'
-        for k, v in sorted(MULTI.items(), key=lambda kv: int(kv[0])))
-    return f'''<section class="sec{" alt" if alt else ""}" id="meerdere-schermen"><div class="wrap">
-{head("Meerdere schermen", "Op meerdere tv's tegelijk kijken", "Wil je in huis op meerdere apparaten tegelijk kijken? Kies dan een abonnement voor meerdere schermen, met een looptijd van 12 maanden.")}
-<div class="tw" style="margin-top:24px"><table><thead><tr><th>Schermen</th><th>Looptijd</th><th>Prijs</th><th>Per maand</th><th>Bestellen</th></tr></thead><tbody>{rows}</tbody></table></div>
-</div></section>'''
 
 
 DEVICES = [("smart-tv-samsung", "Samsung Smart TV"), ("smart-tv-lg", "LG Smart TV"), ("android-box", "Android box"),
@@ -872,8 +859,8 @@ product_ld = {"@context": "https://schema.org", "@type": "Product", "name": "%s 
               "description": "IPTV-abonnement met %s zenders en %s films en series, zonder contract en zonder automatische verlenging." % (CH, VOD),
               "brand": {"@type": "Brand", "name": B},
               "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": "%.2f" % MIN_PRICE,
-                         "highPrice": "%.2f" % max([p["price"] for p in ALL] + [float(v) for v in MULTI.values()]),
-                         "offerCount": len(offers) + len(MULTI), "offers": offers}}
+                         "highPrice": "%.2f" % max(p["price"] for p in ALL),
+                         "offerCount": len(offers), "offers": offers}}
 price_body = (
     hero("remote_wood", "Zwarte afstandsbediening op een houten tafel, klaar om een IPTV abonnement te kiezen",
          "IPTV abonnement kopen: alle prijzen en looptijden",
@@ -881,7 +868,6 @@ price_body = (
          crumb="Tarieven")
     + pricing("Prijzen per looptijd", alt=True)
     + trust(alt=False)
-    + multi_table(alt=True)
     + f'''<section class="sec"><div class="wrap prose">
 <span class="kicker">Goedkoop</span><h2>Goedkope IPTV zonder verrassingen</h2>
 <p>Wil je IPTV goedkoop houden, kies dan de langste looptijd: {months_label(L12['months'])} kost {money(L12['price'])}, dat is {money(L12['price'] / L12['months'])} per maand. Voor één maand betaal je {money(L1['price'])}.</p>
@@ -1171,7 +1157,7 @@ app_faq = [
     ("Wat is de beste IPTV-box?",
      "Een recente box met Android TV-certificering, 4K als je tv dat ondersteunt, een netwerkpoort voor een stabiele verbinding en genoeg geheugen. Een Fire TV Stick is een compact alternatief."),
     ("Kan ik hetzelfde abonnement op meerdere apparaten gebruiken?",
-     "Je kunt de app op meerdere apparaten installeren. Wil je op meerdere schermen tegelijk kijken, kies dan een abonnement voor meerdere schermen: zie de <a href=\"/tarieven/\">tarieven</a>."),
+     "Je kunt de app op meerdere apparaten installeren, maar elk abonnement is voor 1 scherm tegelijk: je kijkt dus op één apparaat tegelijk. Alle looptijden en prijzen staan op de <a href=\"/tarieven/\">tarieven</a>."),
 ]
 app_body = (
     hero("father_son", "Vader en zoon kijken samen tv met popcorn, met of zonder IPTV kastje",
