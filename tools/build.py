@@ -265,6 +265,9 @@ a.card:hover{border-color:var(--or);background:var(--card2);color:var(--txt)}
 /* tables */
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;min-width:520px}
+.cmp th[scope=row]{background:var(--card2);color:var(--txt);text-transform:none;letter-spacing:0;font-size:.95rem}
+.cmp td.us{color:var(--txt)}
+@media(max-width:700px){.cmp table{min-width:0}.cmp thead{display:none}.cmp tr{display:block;border-bottom:1px solid var(--line)}.cmp tr:last-child{border-bottom:0}.cmp th[scope=row]{display:block;border-bottom:0;padding:16px 16px 6px}.cmp td{display:block;border-bottom:0;padding:6px 16px}.cmp td:last-child{padding-bottom:16px}.cmp td::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--or-txt);margin-bottom:2px}.cmp tbody tr:nth-child(even) td{background:none}}
 th,td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:var(--or);color:var(--on-or);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
 td{color:var(--mut)}tr:last-child td{border-bottom:0}
@@ -447,6 +450,30 @@ def steps(alt=True):
 </div>
 <div class="btns"><a class="btn btn-wa" href="{WA_INFO}" target="_blank" rel="noopener">Stuur een WhatsApp</a></div>
 </div></section>'''
+
+
+def compare_section():
+    """Homepage: honest IPTV vs kabel vs satelliet comparison (owner's rows, 2026-12-12). No competitor names, no prices."""
+    cols = [f"IPTV ({B})", "Kabel", "Satelliet"]
+    rows = [
+        ("Installatie", "App installeren, geen monteur of schotel nodig", "Aansluiting en decoder nodig", "Schotel plaatsen en uitrichten"),
+        ("Apparaten", "Smart TV, Android box, telefoon en tablet", "Vooral de tv met decoder", "Tv met satellietontvanger"),
+        ("Zenders en films", f"{CH} zenders en {VOD} films en series in één abonnement", "Vast zenderpakket, films vaak apart", "Vast zenderpakket, films vaak apart"),
+        ("Contract", "Geen contract en geen automatische verlenging, je kiest je looptijd", "Vaak een jaarcontract", "Vaak een jaarcontract"),
+        ("Eerst testen", "24 uur gratis testen via WhatsApp", "Meestal geen gratis test", "Meestal geen gratis test"),
+        ("Internet nodig", "Ja, een stabiele internetverbinding (de kwaliteit hangt daarvan af)", "Nee, via de kabel", "Nee, maar vrij zicht op de lucht nodig"),
+    ]
+    head_ = "".join(f'<th scope="col">{esc(c)}</th>' for c in cols)
+    body_ = "".join(
+        f'<tr><th scope="row">{esc(r[0])}</th>'
+        + "".join(f'<td data-label="{esc(cols[i])}"{" class=" + chr(34) + "us" + chr(34) if i == 0 else ""}>{esc(v)}</td>' for i, v in enumerate(r[1:]))
+        + "</tr>" for r in rows)
+    return (f'<section class="sec"><div class="wrap">'
+            + head("Vergelijken", "IPTV, kabel of satelliet: wat is het verschil?",
+                   "Zo verschilt tv kijken via internet van tv via de kabel of een schotel, punt voor punt.")
+            + f'<div class="tw cmp" style="margin-top:24px"><table><thead><tr><th scope="col">Kenmerk</th>{head_}</tr></thead><tbody>{body_}</tbody></table></div>'
+            + '<p style="margin-top:20px"><a href="/tarieven/">Bekijk de pakketten</a> en kies de looptijd die bij je past.</p>'
+            + '</div></section>')
 
 
 def trial_cta():
@@ -686,6 +713,7 @@ home_body = (
 <p>Twijfel je? Test het tijdens de gratis proef van 24&nbsp;uur, op je eigen tv en je eigen verbinding.</p>''',
          "couch_stream", "Man ontspannen op de bank met een kop koffie, televisie aan met een streamingoverzicht"),
     ], alt=True)
+    + compare_section()
     + trust(alt=False)
     + devices(alt_bg=True)
     + trial()
