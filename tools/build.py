@@ -63,9 +63,15 @@ def plan(tier, months):
 
 ALL = sorted(C["plans"], key=lambda p: (TIERS.index(p["name"]), p["months"]))
 MIN_PRICE = min(p["price"] for p in ALL)
-LONGEST = max(ALL, key=lambda p: p["months"])
-CHEAPEST_PM = min(ALL, key=lambda p: p["price"] / p["months"])
-SHORTEST = min(ALL, key=lambda p: p["months"])
+# Universal pricing model (owner, 2026-12-12): Premium 1/3/6/12 (HD & Full HD) + Diamond 3/6/12 (4K only).
+# Text that quotes "the" price (homepage, FAQ, guarantee) uses Premium, the entry tier.
+TIER_INFO = C.get("tiers", {})
+def tier_label(t): return TIER_INFO.get(t, {}).get("label", t)
+def tier_quality(t): return TIER_INFO.get(t, {}).get("quality", "")
+PREMIUM = TIERS[0]
+LONGEST = max(plans(PREMIUM), key=lambda p: p["months"])
+CHEAPEST_PM = min(plans(PREMIUM), key=lambda p: p["price"] / p["months"])
+SHORTEST = min(plans(PREMIUM), key=lambda p: p["months"])
 # Every subscription is for 1 screen. Paid multi-screen plans removed 2026-12-12 (owner) — never re-add them.
 # Payment methods: comma-separated in site-config.json ("payment_methods"), the single source for every mention.
 PAY_LIST = [x.strip() for x in str(C.get("payment_methods", "")).split(",") if x.strip()]
@@ -78,7 +84,7 @@ def wa(msg):
 
 def wa_plan(p):
     return wa("Hallo, ik wil het abonnement %s %s (%s) bestellen bij %s."
-              % (p["name"], months_label(p["months"]), money_txt(p["price"]), B))
+              % (tier_label(p["name"]), months_label(p["months"]), money_txt(p["price"]), B))
 
 
 WA_TRIAL = wa("Hallo, ik wil graag de gratis proef van 24 uur van %s. Mijn apparaat: " % B)
@@ -266,6 +272,7 @@ a.card:hover{border-color:var(--or);background:var(--card2);color:var(--txt)}
 .tier-h{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:36px 0 26px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .tier-h h3{font-size:1.6rem;margin:0;text-transform:uppercase;letter-spacing:.02em}
 .plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:stretch;padding-top:10px}
+@media(min-width:1101px){.plans.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1100px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.plans{grid-template-columns:minmax(0,1fr);gap:22px}}
 .plan{position:relative;display:flex;flex-direction:column;padding:30px 24px 24px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 22px 50px -26px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06)}
@@ -283,8 +290,9 @@ a.card:hover{border-color:var(--or);background:var(--card2);color:var(--txt)}
 .plan.hl .btn{animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--or-rgb),.55)}70%{box-shadow:0 0 0 14px rgba(var(--or-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--or-rgb),0)}}
 @media(prefers-reduced-motion:reduce){.plan.hl .btn{animation:none}}
-.paybadges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:30px;list-style:none}
-.paybadges li{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#f1ebe5;font-weight:700;font-size:.85rem;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.plan ul.cardpay{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:5px;margin:14px 0 0;padding:0;border:0;flex:0 0 auto}
+.plan ul.cardpay li{padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#ece5df;font-weight:700;font-size:.7rem;line-height:1.4}
+.plan ul.cardpay li::before{content:none}
 /* tables */
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;min-width:520px}
@@ -402,40 +410,52 @@ def trust(alt=True):
     return f'<section class="sec{" alt" if alt else ""}"><div class="wrap">{head("Transparant", "Een abonnement zonder verrassingen")}<div class="tstrip">{cells}</div></div></section>'
 
 
-# Card criteria (owner's list, 2026-12-12): exactly these 7, counts from site-config.json. No "Geen automatische verlenging" here.
-PLAN_FEATURES = ["%s zenders" % CH, "%s films en series" % VOD, "HD & 4K kwaliteit", "Anti-freeze servers",
-                 "%s uptime" % UP, "1 scherm", "Support via WhatsApp (12 uur per dag, 7 dagen per week)"]
+# Card criteria (owner's universal model, 2026-12-12): exactly these 7; the quality line depends on the tier.
+def plan_features(tier):
+    return ["%s zenders" % CH, "%s films en series" % VOD, tier_quality(tier), "Anti-freeze servers",
+            "%s uptime" % UP, "1 scherm", "Support via WhatsApp (12 uur per dag, 7 dagen per week)"]
 
 
-def price_card(p, best=False):
+def price_card(p, best=False, badge=True):
     pm = p["price"] / p["months"]
-    li = "".join("<li>%s</li>" % esc(f) for f in PLAN_FEATURES)
-    tag = '<span class="tag">Populairste keuze</span>' if best else ""
+    li = "".join("<li>%s</li>" % esc(f) for f in plan_features(p["name"]))
+    tag = '<span class="tag">Populairste keuze</span>' if (best and badge) else ""
+    pay = ('<ul class="cardpay" aria-label="Betaalmethoden">' + "".join("<li>%s</li>" % esc(m) for m in PAY_LIST) + "</ul>") if PAY_LIST else ""
     return f'''<div class="plan{' hl' if best else ''}">{tag}
-<div class="dur">{p["name"]} · {months_label(p["months"])}</div>
+<div class="dur">{tier_label(p["name"])} · {months_label(p["months"])}</div>
 <div class="pmo">{money(p["price"])}</div>
 <div class="tot">{"dat is %s per maand" % money(pm) if p["months"] > 1 else "voor 1 maand"}</div>
 <ul>{li}</ul>
-<a class="btn btn-p" href="{wa_plan(p)}" target="_blank" rel="noopener">Bestellen via WhatsApp</a></div>'''
+<a class="btn btn-p" href="{wa_plan(p)}" target="_blank" rel="noopener">Bestellen via WhatsApp</a>{pay}</div>'''
 
 
-def pricing(title="Onze IPTV abonnementen", intro=None, sid="prijzen", alt=False, pay_line=False):
-    intro = intro or ("Eén pakket, meerdere looptijden. Onder elke prijs zie je wat je per maand betaalt: "
+def pricing(title="Onze IPTV abonnementen", intro=None, sid="prijzen", alt=False, pay_line=False, tiers=None, diamond_link=False):
+    intro = intro or ("Twee pakketten: Premium in HD & Full HD en Diamond in 4K, elk in meerdere looptijden. Onder elke prijs zie je wat je per maand betaalt: "
                       "hoe langer de looptijd, hoe lager de prijs per maand.")
     out = [f'<section class="sec{" alt" if alt else ""} glow" id="{sid}"><div class="wrap">{head("Prijzen", title, intro)}']
-    for t in TIERS:
+    for t in (tiers or TIERS):
         ps = plans(t)
         best = min(ps, key=lambda p: p["price"] / p["months"])
-        out.append(f'<div class="tier-h"><h3>{t}</h3><span class="mut">vanaf {money(min(x["price"] for x in ps))}</span></div><div class="plans">')
-        out += [price_card(p, p is best) for p in reversed(ps)]  # longest (best value, "Populairste keuze") first
-        out.append("</div>")
-    if PAY_LIST:  # plain text badges, no logos
-        out.append('<ul class="paybadges" aria-label="Betaalmethoden">' + "".join("<li>%s</li>" % esc(m) for m in PAY_LIST) + "</ul>")
+        wrap_id = ' class="anchor" id="%s"' % t.lower() if t != PREMIUM else ""
+        out.append(f'<div{wrap_id}><div class="tier-h"><h3>{tier_label(t)}</h3><span class="mut">vanaf {money(min(x["price"] for x in ps))}</span></div><div class="plans{' n3' if len(ps) == 3 else ''}">')
+        # longest (best value) first; only the Premium 12-month card carries the "Populairste keuze" badge
+        out += [price_card(p, p is best, badge=(t == PREMIUM)) for p in reversed(ps)]
+        out.append("</div></div>")
+    if diamond_link:
+        out.append('<div class="btns" style="justify-content:center;margin-top:30px"><a class="btn btn-s" href="/tarieven/#diamond">Bekijk de Diamond 4K pakketten</a></div>')
     out.append(f'<p class="note">Eerst testen? De proef van 24&nbsp;uur is gratis en zonder creditcard, aan te vragen via WhatsApp: <a href="{WA_TRIAL}" target="_blank" rel="noopener">gratis proef aanvragen</a>.</p>')
     if pay_line and PAY_LIST:
         out.append(f'<p class="note">Betalen met {esc(PAY_OR)}. Niet tevreden? Binnen 1 maand volledige terugbetaling, tussen 1 en 2 maanden 50%. <a href="/restitutiebeleid/">Lees het restitutiebeleid</a>.</p>')
     out.append("</div></section>")
     return "".join(out)
+
+
+def price_guarantee(title, lead_html="", alt=False):
+    """Price + guarantee teaser for pages without plan cards (owner, 2026-12-12)."""
+    pm = CHEAPEST_PM["price"] / CHEAPEST_PM["months"]
+    txt = f"{lead_html}Scherpe prijzen vanaf {money(pm)} per maand, met 1 maand volledige geld-terug-garantie en 24 uur gratis testen eerst."
+    return (f'<section class="sec{" alt" if alt else ""} glow"><div class="wrap">{head("Prijzen", title)}'
+            f'<p class="lead">{txt}</p><div class="btns"><a class="btn btn-p" href="/tarieven/">Bekijk de tarieven</a></div></div></section>')
 
 
 DEVICES = [("smart-tv-samsung", "Samsung Smart TV"), ("smart-tv-lg", "LG Smart TV"), ("android-box", "Android box"),
@@ -713,8 +733,8 @@ home_body = (
          small=False, stats=True, fx=True)
     + steps(alt=True)
     + pricing("IPTV pakketten: kies je looptijd",
-              f"IPTV kopen zonder verrassingen: één pakket, vier looptijden en altijd zonder contract. De voordeligste keuze is {months_label(L12['months'])} voor {money(L12['price'])}, dat is {money(L12['price'] / L12['months'])} per maand.",
-              pay_line=True)
+              f"IPTV kopen zonder verrassingen: Premium in vier looptijden, of Diamond in 4K, en altijd zonder contract. De voordeligste keuze is {months_label(L12['months'])} voor {money(L12['price'])}, dat is {money(L12['price'] / L12['months'])} per maand.",
+              pay_line=True, tiers=[PREMIUM], diamond_link=True)
     + features([
         (f'''<span class="kicker">Alles in één</span><h2>Live tv, films en series in één abonnement</h2>
 <p>Zoek je <a href="/iptv-totaal/">IPTV totaal</a>, dus live tv, sport, films en series in één abonnement? Met {B} kijk je {CH} zenders en {VOD} films en series op aanvraag, op het moment dat het jou uitkomt.</p>
@@ -790,7 +810,7 @@ tot_body = (
 <ul class="list"><li>Nederlandse én internationale zenders, niet alleen een groot aantal</li><li>Films en series op aanvraag bij hetzelfde abonnement</li><li>Een gratis proef, zodat je het pakket eerst op je eigen tv test</li><li>Geen contract en geen automatische verlenging</li></ul>
 <div class="btns"><a class="btn btn-g" href="{WA_LIST}" target="_blank" rel="noopener">Zenderlijst opvragen</a></div>''',
             "family_popcorn", "Moeder en twee kinderen kijken thuis een film met popcorn", alt=True, img_first=True)
-    + pricing("Prijzen voor het complete pakket")
+    + price_guarantee("Het complete pakket: scherpe prijs en geld-terug-garantie")
     + trust(alt=True)
     + steps(alt=False)
     + trial()
@@ -858,8 +878,8 @@ best_body = (
 <p>De beste IPTV is niet de dienst met het hoogste aantal zenders, maar de dienst waarvan het beeld niet bevriest tijdens een belangrijke wedstrijd. Dat ontdek je alleen door te testen op de momenten dat jij echt tv kijkt.</p>
 <p>Wat is de beste IPTV in jouw situatie? Test 's avonds, op je eigen verbinding en je eigen apparaat, en kijk in de <a href="/zenders/">zenderlijst</a> of jouw zenders erbij zitten. Daarvoor is de gratis proef van 24&nbsp;uur bedoeld.</p>''',
             "match_dark", "Twee personen kijken in een donkere kamer naar een live voetbalwedstrijd op tv")
-    + pricing("Ons aanbod, criterium voor criterium",
-              "Wil je een <a href=\"/tarieven/\">IPTV abonnement kopen</a>? Ons aanbod is helder: één pakket, vier looptijden, geen contract en geen automatische verlenging.", alt=True)
+    + price_guarantee("Ons aanbod: scherpe prijs en geld-terug-garantie",
+                      'Wil je een <a href="/tarieven/">IPTV abonnement kopen</a>? ', alt=True)
     + trial()
     + steps(alt=False)
     + devices(alt_bg=True)
@@ -885,7 +905,7 @@ price_faq = [
      "Ja, volgens ons <a href=\"/restitutiebeleid/\">restitutiebeleid</a>: binnen 1 maand na aankoop volledig, tussen 1 en 2 maanden 50%, daarna niet meer."),
 ]
 pl = plans(TIERS[0])
-offers = [{"@type": "Offer", "name": "%s %s" % (p["name"], months_label(p["months"])), "price": "%.2f" % p["price"],
+offers = [{"@type": "Offer", "name": "%s %s" % (tier_label(p["name"]), months_label(p["months"])), "price": "%.2f" % p["price"],
            "priceCurrency": "EUR", "url": BASE + "/tarieven/", "availability": "https://schema.org/InStock"} for p in ALL]
 product_ld = {"@context": "https://schema.org", "@type": "Product", "name": "%s IPTV-abonnement" % B,
               "description": "IPTV-abonnement met %s zenders en %s films en series, zonder contract en zonder automatische verlenging." % (CH, VOD),
@@ -898,7 +918,7 @@ product_ld = {"@context": "https://schema.org", "@type": "Product", "name": "%s 
 price_body = (
     hero("remote_wood", "Zwarte afstandsbediening op een houten tafel, klaar om een IPTV abonnement te kiezen",
          "IPTV abonnement kopen: alle prijzen en looptijden",
-         f"Wil je in 2027 een IPTV abonnement kopen zonder verrassingen? Eén pakket, vier looptijden, vanaf {money(MIN_PRICE)}. Je betaalt één keer, zonder contract en zonder automatische verlenging.",
+         f"Wil je in 2027 een IPTV abonnement kopen zonder verrassingen? Twee pakketten, Premium en Diamond 4K, vanaf {money(MIN_PRICE)}. Je betaalt één keer, zonder contract en zonder automatische verlenging.",
          crumb="Tarieven")
     + pricing("IPTV abonnement kopen: prijzen per looptijd", alt=True)
     + trust(alt=False)
@@ -1036,7 +1056,7 @@ zen_body = (
 <p>De volledige IPTV zenderlijst verandert regelmatig. Daarom sturen we je de actuele lijst via WhatsApp, in plaats van een lijst op de site die snel verouderd is.</p>
 <div class="btns"><a class="btn btn-wa" href="{WA_LIST}" target="_blank" rel="noopener">Zenderlijst opvragen</a></div>''',
             "women_popcorn", "Twee vrouwen kijken tv met popcorn en kiezen een zender uit de IPTV zenderlijst", img_first=True)
-    + pricing(alt=True)
+    + price_guarantee("Scherpe prijzen, met geld-terug-garantie", alt=True)
     + devices()
     + faq(zen_faq, alt=True)
     + steps(alt=False)
@@ -1078,7 +1098,7 @@ proef_body = (
 <li>Hoe snel je antwoord krijgt op een vraag via WhatsApp.</li></ul>''',
             "friends_cheer", "Vrienden juichen thuis voor de tv tijdens een live wedstrijd, ideaal moment voor een IPTV test", alt=True, img_first=True)
     + trust(alt=False)
-    + pricing("Na je IPTV proefabonnement: kies je looptijd", alt=True)
+    + price_guarantee("Na je IPTV proefabonnement: scherpe prijzen en geld-terug-garantie", alt=True)
     + faq(proef_faq)
     + devices(alt_bg=True)
     + reviews()
