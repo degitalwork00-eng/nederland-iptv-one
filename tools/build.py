@@ -88,10 +88,23 @@ WA_HELP = wa("Hallo, mijn IPTV werkt niet meer. Mijn apparaat en app: ")
 WA_ORDER = wa("Hallo, ik wil een abonnement bestellen bij %s. Mijn apparaat: " % B)
 
 
-def img(pid, alt, cls="", eager=False):
-    src = "https://images.unsplash.com/photo-%s?w=1200&q=80" % pid
-    return ('<img src="%s" alt="%s" width="1200" height="800"%s%s>'
-            % (src, esc(alt), ' class="%s"' % cls if cls else "",
+# Responsive images: same Unsplash photo at 480/800/1200 px (q=80); src stays the 1200 px URL as fallback.
+# `sizes` = the real rendered width per layout (content area = 1200px wrap - 2x22px padding = 1156px).
+SZ_FULL = "100vw"                                                                                  # homepage full-bleed hero
+SZ_FRAME = "(max-width: 900px) calc(100vw - 62px), (max-width: 1200px) calc(37.5vw - 58px), 392px"   # subpage hero frame (.75fr col, gap 64, 18px offset)
+SZ_SPLIT = "(max-width: 900px) calc(100vw - 58px), (max-width: 1200px) calc(50vw - 72px), 530px"     # text + photo split (1fr/1fr, gap 72, 14px bracket)
+SZ_DEV = "(max-width: 900px) calc(100vw - 58px), (max-width: 1200px) calc(45vw - 50px), 480px"       # devices block (.9fr/1.1fr, gap 56)
+SZ_FEAT = "(max-width: 1000px) calc(100vw - 44px), (max-width: 1200px) calc(33.3vw - 29px), 370px"   # homepage 3 photo cards (gap 22)
+SZ_BAND = "(max-width: 900px) calc(100vw - 44px), (max-width: 1200px) calc(42.5vw - 42px), 470px"    # orange band photo (1.15fr/.85fr, gap 56)
+SZ_DCARD = "(max-width: 900px) calc(100vw - 44px), (max-width: 1200px) calc(50vw - 33px), 570px"     # apparaten device cards (2 cols, gap 22)
+
+
+def img(pid, alt, cls="", eager=False, sizes=SZ_FULL):
+    u = "https://images.unsplash.com/photo-%s?w=%d&q=80"
+    src = u % (pid, 1200)
+    srcset = ", ".join("%s %dw" % (u % (pid, w), w) for w in (480, 800, 1200))
+    return ('<img src="%s" srcset="%s" sizes="%s" alt="%s" width="1200" height="800"%s%s>'
+            % (src, srcset, sizes, esc(alt), ' class="%s"' % cls if cls else "",
                ' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'))
 
 
@@ -420,7 +433,7 @@ def devices(pid="living_tv", alt="Woonkamer met een grote flatscreen-tv, klaar v
     else:
         tiles = "".join("<span>%s</span>" % n for a, n in DEVICES)
     return f'''<section class="sec{" alt" if alt_bg else ""}"><div class="wrap devwrap">
-<div class="shot">{img(I[pid], alt)}</div>
+<div class="shot">{img(I[pid], alt, sizes=SZ_DEV)}</div>
 <div>{head("Apparaten", "Op al je schermen", "Smart TV, Android box, Fire TV Stick, smartphone, tablet of computer: je hebt alleen een IPTV-app en je inloggegevens nodig.")}
 <div class="tiles">{tiles}</div>
 <div class="btns"><a class="btn btn-s" href="/installatie/">Bekijk de installatiegids</a></div></div>
@@ -478,7 +491,7 @@ def trial(pid="canal_night", alt="Verlichte grachtenpanden die 's avonds weerspi
 <div><span class="kicker">Gratis proef</span><h2>{title}</h2>
 <p>{text}</p>
 <div class="btns"><a class="btn btn-dark" href="{WA_TRIAL}" target="_blank" rel="noopener">Vraag je proef van 24 uur aan</a><a class="btn btn-line" href="/proefabonnement/">Hoe werkt de proef?</a></div></div>
-<div>{img(I[pid], alt)}</div>
+<div>{img(I[pid], alt, sizes=SZ_BAND)}</div>
 </div></section>'''
 
 
@@ -576,7 +589,7 @@ def hero(pid, alt, h1, lead, crumb=None, small=True, stats=False, ctas=True, fx=
     cr = f'<nav class="crumb" aria-label="Kruimelpad"><a href="/">Home</a> › {crumb}</nav>' if crumb else ""
     bt = f'''<div class="btns"><a class="btn btn-wa" href="{WA_TRIAL}" target="_blank" rel="noopener">24 uur gratis testen</a><a class="btn btn-s" href="{'#prijzen' if crumb == 'Tarieven' else '/tarieven/'}">Bekijk de prijzen</a></div>''' if ctas else ""
     return (f'<section class="hero-sub"><div class="wrap hsub"><div>{cr}<h1>{h1}</h1><p class="lead">{lead}</p>{bt}</div>'
-            f'<figure class="frame">{img(I[pid], alt, eager=True)}</figure></div></section>')
+            f'<figure class="frame">{img(I[pid], alt, eager=True, sizes=SZ_FRAME)}</figure></div></section>')
 
 
 def page(path, title, desc, body, ld=(), og_img="home_hero"):
@@ -647,13 +660,13 @@ def section(inner, alt=False, sid=None):
 
 
 def split(text_html, pid, alt_txt, alt=False, img_first=False):
-    a, b = f'<div class="prose">{text_html}</div>', f'<div class="shot">{img(I[pid], alt_txt)}</div>'
+    a, b = f'<div class="prose">{text_html}</div>', f'<div class="shot">{img(I[pid], alt_txt, sizes=SZ_SPLIT)}</div>'
     return f'<section class="sec{" alt" if alt else ""}"><div class="wrap split{" rev" if img_first else ""}">{a + b}</div></section>'
 
 
 def features(cards, alt=False):
     """Homepage: three photo-topped cards side by side. cards = [(inner_html, pid, alt_txt)]"""
-    cs = "".join(f'<article class="fcard">{img(I[p], a)}<div class="fb">{h}</div></article>' for h, p, a in cards)
+    cs = "".join(f'<article class="fcard">{img(I[p], a, sizes=SZ_FEAT)}<div class="fb">{h}</div></article>' for h, p, a in cards)
     return f'<section class="sec{" alt" if alt else ""}"><div class="wrap feat">{cs}</div></section>'
 
 
@@ -1144,7 +1157,7 @@ dev_secs = []
 for i, d in enumerate(DEV):
     chips = "".join(app_pill(a, d["id"]) for a in d["apps"])
     stp = "".join("<li>%s</li>" % x for x in d["steps"])
-    dev_secs.append(f'''<article class="dcard anchor" id="{d["id"]}">{img(I[d["img"][0]], d["img"][1])}<div class="db">
+    dev_secs.append(f'''<article class="dcard anchor" id="{d["id"]}">{img(I[d["img"][0]], d["img"][1], sizes=SZ_DCARD)}<div class="db">
 <span class="num">Apparaat {i+1} / {len(DEV)}</span><h3 style="font-size:clamp(1.5rem,3vw,2rem);margin-top:6px">{d["name"]}</h3>
 <p class="lead">{d["intro"]}</p>
 <h4 style="margin-top:22px">Geschikte apps</h4><div class="dev" style="margin-top:10px">{chips}</div>
@@ -1190,7 +1203,7 @@ app_body = (
 <div><span class="kicker">Bestellen</span><h2>Staat jouw apparaat in de lijst?</h2>
 <p>Bestel via WhatsApp en vertel ons welk apparaat je gebruikt: we sturen je gegevens en helpen je de juiste app te kiezen.</p>
 <div class="btns"><a class="btn btn-dark" href="{WA_ORDER}" target="_blank" rel="noopener">Bestellen via WhatsApp</a><a class="btn btn-line" href="/installatie/">Installatiegids</a><a class="btn btn-line" href="/tarieven/">Bekijk de prijzen</a></div></div>
-<div>{img(I["remote_film"], "Hand houdt een afstandsbediening vast, televisie erachter aan met een film op het scherm")}</div>
+<div>{img(I["remote_film"], "Hand houdt een afstandsbediening vast, televisie erachter aan met een film op het scherm", sizes=SZ_BAND)}</div>
 </div></section>'''
     + trial_cta()
     + faq(app_faq)
