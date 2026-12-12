@@ -705,7 +705,7 @@ home_body = (
 <ul class="list"><li>Live zenders en een grote bibliotheek met films en series</li><li>Op tv, smartphone, tablet en computer</li><li>Bij elk abonnement inbegrepen</li></ul>''',
          "family_popcorn", "Moeder en twee kinderen eten popcorn terwijl ze thuis een film kijken"),
         (f'''<span class="kicker">Sport</span><h2>Sport live op je tv</h2>
-<p>Sportzenders horen bij het aanbod: voetbal, autosport en andere grote wedstrijden live op je televisie. Wil je weten welke zenders erbij zitten? Vraag de zenderlijst op via WhatsApp.</p>
+<p>Sportzenders horen bij het aanbod: voetbal, autosport en andere grote wedstrijden live op je televisie. Wil je weten welke <a href="/zenders/">IPTV zenders</a> erbij zitten? Vraag de zenderlijst op via WhatsApp.</p>
 <div class="btns"><a class="btn btn-g" href="/zenders/">Bekijk de zenders</a></div>''',
          "stadium_night", "Voetbalwedstrijd in een volle, verlichte stadion bij avond"),
         (f'''<span class="kicker">Beeldkwaliteit</span><h2>IPTV 4K en HD: wat heb je nodig?</h2>
@@ -760,14 +760,14 @@ tot_body = (
     + f'''<section class="sec alt"><div class="wrap prose">
 <span class="kicker">Uitleg</span><h2>Wat is IPTV totaal?</h2>
 <p>IPTV totaal is een omschrijving, geen merknaam: het staat voor een totaal IPTV-pakket. Dat is een abonnement waarin je live tv, sport, films en series samen krijgt, in plaats van losse pakketten of meerdere abonnementen naast elkaar.</p>
-<p>Een compleet pakket werkt via je internetverbinding en een IPTV-app op je tv, kastje, smartphone of computer. Je hebt dus geen schotel of kabelaansluiting nodig.</p>
+<p>Een compleet pakket werkt via je internetverbinding en een IPTV-app op je tv, kastje, smartphone of computer. Je hebt dus geen schotel of kabelaansluiting nodig. Meer uitleg lees je op de pagina „<a href="/faq/">Hoe werkt IPTV</a>?”.</p>
 <p class="note">Let op: {B} gebruikt deze term alleen als omschrijving van een compleet pakket. We zijn geen onderdeel van een dienst met die naam.</p>
 </div></section>'''
     + section(f'''<span class="kicker">Wat zit erin</span><h2>Een totaal pakket in vier delen</h2>
 <p class="lead">Dit hoort bij een compleet pakket zoals wij het bedoelen. Wil je zeker weten dat jouw zender erbij zit, vraag dan de zenderlijst op of test het tijdens de proef.</p>
 <div class="g4" style="margin-top:24px">{tot_cards}</div>''')
     + split(f'''<span class="kicker">Checklist</span><h2>Waar let je op bij IPTV totaal?</h2>
-<p>Een pakket is pas echt totaal als het ook thuis goed werkt. Let daarom op:</p>
+<p>Een pakket is pas echt totaal als het ook thuis goed werkt. Let daarom op deze punten, of lees alle criteria op <a href="/beste-iptv-nederland/">beste IPTV Nederland</a>:</p>
 <ul class="list"><li>Nederlandse én internationale zenders, niet alleen een groot aantal</li><li>Films en series op aanvraag bij hetzelfde abonnement</li><li>Een gratis proef, zodat je het pakket eerst op je eigen tv test</li><li>Geen contract en geen automatische verlenging</li></ul>
 <div class="btns"><a class="btn btn-g" href="{WA_LIST}" target="_blank" rel="noopener">Zenderlijst opvragen</a></div>''',
             "family_popcorn", "Moeder en twee kinderen kijken thuis een film met popcorn", alt=True, img_first=True)
@@ -815,7 +815,7 @@ best_body = (
     + f'''<section class="sec alt"><div class="wrap prose">
 <span class="kicker">Vergelijken</span>
 <h2>IPTV aanbieders vergelijken: 8 criteria</h2>
-<p>Of je nu IPTV vergelijken wilt op prijs of op stabiliteit: deze criteria kun je bij elke aanbieder zelf controleren. Bij IPTV abonnementen vergelijken kijk je dus niet alleen naar de prijs per maand, maar ook naar de proef, het contract en het contact.</p>
+<p>Of je nu IPTV vergelijken wilt op prijs of op stabiliteit: deze criteria kun je bij elke aanbieder zelf controleren. Bij IPTV abonnementen vergelijken kijk je dus niet alleen naar de prijs per maand, maar ook naar de proef, het contract, het contact en of je een compleet pakket krijgt (<a href="/iptv-totaal/">IPTV totaal</a>).</p>
 </div><div class="wrap"><div class="tw" style="margin-top:22px"><table><thead><tr><th>Criterium</th><th>Waar je op let</th><th>{B}</th></tr></thead><tbody>{crit_rows}</tbody></table></div></div></section>'''
     + trust(alt=False)
     + f'''<section class="sec alt"><div class="wrap prose">
@@ -837,10 +837,10 @@ best_body = (
 </div></section>'''
     + split('''<span class="kicker">Stabiliteit</span><h2>Welke IPTV is de beste voor jou?</h2>
 <p>De beste IPTV is niet de dienst met het hoogste aantal zenders, maar de dienst waarvan het beeld niet bevriest tijdens een belangrijke wedstrijd. Dat ontdek je alleen door te testen op de momenten dat jij echt tv kijkt.</p>
-<p>Wat is de beste IPTV in jouw situatie? Test 's avonds, op je eigen verbinding en je eigen apparaat. Daarvoor is de gratis proef van 24&nbsp;uur bedoeld.</p>''',
+<p>Wat is de beste IPTV in jouw situatie? Test 's avonds, op je eigen verbinding en je eigen apparaat, en kijk in de <a href="/zenders/">zenderlijst</a> of jouw zenders erbij zitten. Daarvoor is de gratis proef van 24&nbsp;uur bedoeld.</p>''',
             "match_dark", "Twee personen kijken in een donkere kamer naar een live voetbalwedstrijd op tv")
     + pricing("Ons aanbod, criterium voor criterium",
-              "Een helder IPTV-abonnement: één pakket, vier looptijden, geen contract en geen automatische verlenging.", alt=True)
+              "Wil je een <a href=\"/tarieven/\">IPTV abonnement kopen</a>? Ons aanbod is helder: één pakket, vier looptijden, geen contract en geen automatische verlenging.", alt=True)
     + trial()
     + steps(alt=False)
     + devices(alt_bg=True)
@@ -855,7 +855,7 @@ write("/beste-iptv-nederland/", page("/beste-iptv-nederland/",
 # ================================================================ TARIEVEN  (seed: iptv abonnement kopen)
 price_faq = [
     ("Is de goedkoopste IPTV ook de beste keuze?",
-     "Niet altijd. De goedkoopste IPTV zonder proef en zonder bereikbaar contact kan je uiteindelijk meer kosten. Kijk naar de prijs per maand én naar wat je ervoor krijgt, en test eerst."),
+     "Niet altijd. De goedkoopste IPTV zonder proef en zonder bereikbaar contact kan je uiteindelijk meer kosten. Kijk naar de prijs per maand én naar wat je ervoor krijgt, en test eerst met een gratis <a href=\"/proefabonnement/\">IPTV proefabonnement</a>."),
     ("Hoe sluit ik een IPTV abonnement af?",
      "Een IPTV abonnement afsluiten gaat via WhatsApp: klik bij de gewenste looptijd op „Bestellen via WhatsApp”. Je ontvangt daarna je inloggegevens."),
     ("Welke betaalmethoden zijn er?",
@@ -944,7 +944,7 @@ inst_body = (
 <p class="note">Installeer IPTV Smarters Pro nooit via een kopie in Google Play: de officiële app staat daar niet. Op iPhone en iPad heet de officiële app Smarters Player Lite.</p>''',
             "iphone_youtube", "Handen houden een iPhone vast met YouTube open en videovoorbeelden op het scherm", img_first=True)
     + split('''<span class="kicker">Android</span><h2>IPTV Android TV en Android box</h2>
-<p>Een Android IPTV app installeer je op een Android TV of Android box. TiviMate is geliefd om zijn overzichtelijke tv-gids en werkt fijn met de afstandsbediening; IPTV Smarters Pro is eenvoudiger om mee te beginnen.</p>
+<p>Een Android IPTV app installeer je op een Android TV of Android box (wil je nog een <a href="/apparaten/">IPTV box kopen</a>, lees dan eerst onze tips). TiviMate is geliefd om zijn overzichtelijke tv-gids en werkt fijn met de afstandsbediening; IPTV Smarters Pro is eenvoudiger om mee te beginnen.</p>
 <h3>TiviMate IPTV Player</h3>
 <p>Installeer TiviMate IPTV Player via Google Play, kies „Xtream Codes” of „M3U playlist” en voer je gegevens in.</p>
 <div class="dev"><a class="dl" href="https://play.google.com/store/apps/details?id=ar.tvplayer.tv" target="_blank" rel="noopener">Download TiviMate (officieel)</a></div>
@@ -1045,7 +1045,7 @@ proef_body = (
          crumb="Proefabonnement")
     + f'''<section class="sec"><div class="wrap prose">
 <span class="kicker">Zo werkt het</span><h2>IPTV test 24 uur: zo werkt het</h2>
-<p>De IPTV proefperiode duurt 24&nbsp;uur. Je IPTV gratis proef vraag je aan via WhatsApp: vertel ons welk apparaat je gebruikt, dan sturen we je de proefgegevens en helpen we je met installeren.</p>
+<p>De IPTV proefperiode duurt 24&nbsp;uur. Je IPTV gratis proef vraag je aan via WhatsApp: vertel ons welk apparaat je gebruikt, dan sturen we je de proefgegevens en helpen we je met <a href="/installatie/">IPTV installeren</a>.</p>
 <ol><li>Stuur ons een WhatsApp met je apparaat.</li><li>Ontvang je proefgegevens.</li><li>Kijk 24&nbsp;uur lang, gratis en zonder creditcard.</li></ol>
 <div class="btns"><a class="btn btn-wa" href="{WA_TRIAL}" target="_blank" rel="noopener">Vraag je IPTV proef aan</a></div>
 </div></section>'''
@@ -1182,7 +1182,7 @@ app_body = (
 <span class="kicker">Overzicht</span><h2>Welke app op welk apparaat?</h2>
 <div class="tw" style="margin-top:22px"><table><thead><tr><th>Apparaat</th><th>IPTV-apps</th><th>Moeilijkheid</th></tr></thead><tbody>{dev_rows}</tbody></table></div>
 <p class="note"><b>Belangrijk:</b> download apps alleen via de officiële bronnen op deze pagina (website van de maker, Google Play of App Store): er circuleren onofficiële kopieën onder dezelfde namen. Smart IPTV en IBO Player vragen een aparte, betaalde activatie, naast je IPTV-abonnement.</p>
-<p class="mut" style="margin-top:14px">De stappen per app staan in onze <a href="/installatie/">installatiegids</a>.</p>
+<p class="mut" style="margin-top:14px">De stappen per app staan in onze <a href="/installatie/">installatiegids</a>; <a href="/installatie/">IPTV Smarters Pro installeren</a> gaat bijvoorbeeld in vier stappen.</p>
 <h3 style="margin-top:28px">Per apparaat</h3>
 </div></section>'''
     + f'<section class="sec"><div class="wrap dcards">{"".join(dev_secs)}</div></section>'
@@ -1196,7 +1196,7 @@ app_body = (
 <li>4K-uitgang als je tv 4K is.</li>
 <li>Een netwerkpoort: een kabel is stabieler dan wifi.</li>
 <li>Genoeg geheugen, zodat de app vlot blijft.</li></ul>
-<p>Een Formuler IPTV kastje is een bekend voorbeeld van een box die speciaal voor IPTV is gemaakt; mensen zoeken er ook op als “IPTV kastje Formuler”. Ook IPTV ontvangers van andere merken werken, zolang ze aan de criteria hierboven voldoen. Een IPTV kastje kopen doe je dus bij een gewone winkel; wij leveren het abonnement.</p>
+<p>Een Formuler IPTV kastje is een bekend voorbeeld van een box die speciaal voor IPTV is gemaakt; mensen zoeken er ook op als “IPTV kastje Formuler”. Ook IPTV ontvangers van andere merken werken, zolang ze aan de criteria hierboven voldoen. Een IPTV kastje kopen doe je dus bij een gewone winkel; wij leveren het abonnement, en je kunt eerst <a href="/proefabonnement/">24 uur gratis testen</a>.</p>
 <h2>Bestaat een tv kastje met alle zenders?</h2>
 <p>Een kastje voor alle tv zenders bestaat niet: een kastje is alleen een speler en bevat zelf geen zenders. Advertenties voor een “tv kastje alle zenders” verkopen meestal een kastje dat vooraf is ingesteld met een pakket van onbekende herkomst. Het Europese Hof van Justitie oordeelde in 2017 (Filmspeler-arrest) dat de verkoop van zulke kant-en-klare kastjes met toegang tot illegaal aanbod in strijd kan zijn met het auteursrecht.</p>
 </div></section>'''
@@ -1227,7 +1227,7 @@ faq_main = [
     ("Waar moet ik op letten als ik een IPTV-abonnement koop in Nederland?",
      "Op een gratis proef, duidelijke prijzen, geen contract, geen automatische verlenging, een bereikbaar contact en eerlijke informatie over wat je krijgt. Vraag ook wie de rechten heeft op de zenders en films. Meer hierover op " + BEST + "."),
     ("Wat kost een IPTV-abonnement met Nederlandse en internationale zenders?",
-     f"Bij {B} kost een maand {money(L1['price'])} en {months_label(L12['months'])} {money(L12['price'])} ({money(L12['price'] / L12['months'])} per maand). Alle prijzen staan op de <a href=\"/tarieven/\">pagina tarieven</a>."),
+     f"Bij {B}, ons aanbod voor <a href=\"/\">IPTV Nederland</a>, kost een maand {money(L1['price'])} en {months_label(L12['months'])} {money(L12['price'])} ({money(L12['price'] / L12['months'])} per maand). Alle prijzen staan op de <a href=\"/tarieven/\">pagina tarieven</a>."),
     ("Wat is IPTV en hoe werkt het precies?",
      "De zenders worden als datastroom via internet verstuurd. Je IPTV-app ontvangt die stroom, zet hem om in beeld en geluid en toont een zenderlijst en tv-gids. Films en series op aanvraag start je wanneer je wilt."),
     ("Hoe werkt IPTV?",
