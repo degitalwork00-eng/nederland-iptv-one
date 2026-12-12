@@ -66,6 +66,9 @@ LONGEST = max(ALL, key=lambda p: p["months"])
 CHEAPEST_PM = min(ALL, key=lambda p: p["price"] / p["months"])
 SHORTEST = min(ALL, key=lambda p: p["months"])
 MULTI = C.get("multi_screen_12mo_eur", {})
+# Payment methods: comma-separated in site-config.json ("payment_methods"), the single source for every mention.
+PAY_LIST = [x.strip() for x in str(C.get("payment_methods", "")).split(",") if x.strip()]
+PAY_OR = (", ".join(PAY_LIST[:-1]) + " of " + PAY_LIST[-1]) if len(PAY_LIST) > 1 else "".join(PAY_LIST)
 
 
 def wa(msg):
@@ -385,7 +388,7 @@ def price_card(p, best=False):
 <a class="btn {'btn-p' if best else 'btn-g'}" href="{wa_plan(p)}" target="_blank" rel="noopener">Bestellen via WhatsApp</a></div>'''
 
 
-def pricing(title="Onze IPTV abonnementen", intro=None, sid="prijzen", alt=False):
+def pricing(title="Onze IPTV abonnementen", intro=None, sid="prijzen", alt=False, pay_line=False):
     intro = intro or ("Eén pakket, meerdere looptijden. Onder elke prijs zie je wat je per maand betaalt: "
                       "hoe langer de looptijd, hoe lager de prijs per maand.")
     out = [f'<section class="sec{" alt" if alt else ""}" id="{sid}"><div class="wrap">{head("Prijzen", title, intro)}']
@@ -396,6 +399,8 @@ def pricing(title="Onze IPTV abonnementen", intro=None, sid="prijzen", alt=False
         out += [price_card(p, p is best) for p in reversed(ps)]  # longest (best value) first
         out.append("</div>")
     out.append(f'<p class="note">Eerst testen? De proef van 24&nbsp;uur is gratis en zonder creditcard, aan te vragen via WhatsApp: <a href="{WA_TRIAL}" target="_blank" rel="noopener">gratis proef aanvragen</a>.</p>')
+    if pay_line and PAY_LIST:
+        out.append(f'<p class="note">Betalen met {esc(PAY_OR)}. Niet tevreden? Binnen 1 maand volledige terugbetaling, tussen 1 en 2 maanden 50%. <a href="/restitutiebeleid/">Lees het restitutiebeleid</a>.</p>')
     out.append("</div></section>")
     return "".join(out)
 
@@ -657,7 +662,8 @@ home_body = (
          small=False, stats=True, fx=True)
     + steps(alt=True)
     + pricing("IPTV pakketten: kies je looptijd",
-              f"IPTV kopen zonder verrassingen: één pakket, vier looptijden en altijd zonder contract. De voordeligste keuze is {months_label(L12['months'])} voor {money(L12['price'])}, dat is {money(L12['price'] / L12['months'])} per maand.")
+              f"IPTV kopen zonder verrassingen: één pakket, vier looptijden en altijd zonder contract. De voordeligste keuze is {months_label(L12['months'])} voor {money(L12['price'])}, dat is {money(L12['price'] / L12['months'])} per maand.",
+              pay_line=True)
     + features([
         (f'''<span class="kicker">Alles in één</span><h2>Live tv, films en series in één abonnement</h2>
 <p>Zoek je <a href="/iptv-totaal/">IPTV totaal</a>, dus live tv, sport, films en series in één abonnement? Met {B} kijk je {CH} zenders en {VOD} films en series op aanvraag, op het moment dat het jou uitkomt.</p>
@@ -1264,7 +1270,7 @@ def hosting_html():
 
 
 WA_LINK = f'<a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp</a>'
-PAY_BADGES = ["Visa", "Mastercard", "CB", "American Express", "Taptap Send"]  # plain text badges, no logos (from payment_methods)
+PAY_BADGES = PAY_LIST  # plain text badges, no logos (from payment_methods in site-config.json)
 legal = {
     "/colofon/": ("Colofon", f'''<h2>Uitgever van de site</h2><p>{esc(B)}<br>Naam: {cfg("publisher_name")}<br>Adres: {cfg("publisher_address")}<br>Contact: {WA_LINK}</p>
 <h2>Hosting</h2><p>{hosting_html()}</p>

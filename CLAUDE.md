@@ -14,6 +14,7 @@
 ## Decisions by the owner
 - Homepage targets **iptv nederland**; its only "iptv totaal" mention links to /iptv-totaal/. **/iptv-totaal/** targets "iptv totaal" (~10 uses) strictly as a description of a complete package, never as a brand name, with a note that the site is not part of a service with that name (IPTV Totaal is a competitor brand). Brand variants (review, reviews, app, kijken, iptvtotaal, iptv-totaal, totaal iptv, ip tv totaal) are NOT targeted (decided 2026-12-02).
 - Prices: one tier (Premium), 1/3/6/12 months; multi-screen 12 months for 2/3/4 screens.
+- Payment methods (aligned with the France site, 2026-12-12): exactly Visa, Mastercard, Stripe, PayPal, Wise, Taptap Send — single source `payment_methods` in site-config.json (no CB, no American Express). Homepage pricing shows a payment + refund line linking to /restitutiebeleid/.
 - No contact page: WhatsApp buttons are the contact method. Footer button label is just "WhatsApp"; the number never appears as text.
 
 ## Hard rules
