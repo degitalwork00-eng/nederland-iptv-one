@@ -312,8 +312,8 @@ a.card:hover{border-color:var(--or);background:var(--card2);color:var(--txt)}
 .psel button[aria-pressed=true] small{color:var(--on-or)}
 .psel button[aria-pressed=true]::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-140%);animation:shine 4.5s ease-in-out 1.2s infinite;pointer-events:none}
 .psel button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.psel.hint button{animation:hint .9s ease-out 1}
-.psel.hint button:nth-child(2){animation-delay:.3s}.psel.hint button:nth-child(3){animation-delay:.6s}.psel.hint button:nth-child(4){animation-delay:.9s}
+.psel button[aria-pressed=false]{animation:seq 3.2s ease-out infinite}
+.psel button:nth-child(2){animation-delay:.4s}.psel button:nth-child(3){animation-delay:.8s}.psel button:nth-child(4){animation-delay:1.2s}
 .plans.js-sel{grid-template-columns:minmax(0,1fr)}
 .plans.js-sel .plan{display:none}
 .plans.js-sel .plan.on{display:flex;animation:pin .28s ease-out}}
@@ -321,8 +321,21 @@ a.card:hover{border-color:var(--or);background:var(--card2);color:var(--txt)}
 @keyframes pin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 @keyframes shine{0%{transform:translateX(-140%)}30%,100%{transform:translateX(330%)}}
-@keyframes hint{0%{box-shadow:0 0 0 0 rgba(var(--or-rgb),.75);border-color:var(--or);transform:scale(1)}35%{transform:scale(1.07)}100%{box-shadow:0 0 0 12px rgba(var(--or-rgb),0);transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.plans.js-sel .plan.on,.psel-lab i,.psel.hint button,.psel button[aria-pressed=true]::after{animation:none}.psel button[aria-pressed=true]::after{display:none}}
+@keyframes seq{0%{box-shadow:0 0 0 0 rgba(var(--or-rgb),.7);border-color:var(--or);transform:scale(1)}10%{transform:scale(1.06)}28%{box-shadow:0 0 0 11px rgba(var(--or-rgb),0);border-color:rgba(255,255,255,.38);transform:scale(1)}100%{box-shadow:0 0 0 0 rgba(var(--or-rgb),0);border-color:rgba(255,255,255,.38);transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.plans.js-sel .plan.on,.psel-lab i,.psel button[aria-pressed],.psel button[aria-pressed=true]::after{animation:none}.psel button[aria-pressed=true]::after{display:none}}
+.ptog{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;max-width:580px;margin:0 auto 28px;padding:6px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ptog button{min-height:48px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#f1ebe5;font:inherit;font-weight:700;font-size:.95rem;line-height:1.15;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ptog button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--on-or);animation:tglow 3.4s ease-in-out infinite}
+.ptog button[aria-pressed=false]{animation:thalo 2.6s ease-out infinite}
+.ptog button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.tierb.off{display:none}
+.ptogged{overflow-anchor:none}
+.alltar{text-align:center;margin:26px 0 0}.alltar a{color:var(--or-txt);font-weight:700;text-underline-offset:3px}
+@media(min-width:769px) and (max-width:1100px){.ptogged .plans.n3>.plan:nth-child(3){grid-column:1/-1;justify-self:center;width:calc(50% - 10px)}}
+@media(max-width:768px){.ptog{margin-bottom:20px}.ptog button{font-size:.84rem;padding:6px 8px}}
+@keyframes thalo{0%{box-shadow:0 0 0 0 rgba(var(--or-rgb),.55);border-color:rgba(var(--or-rgb),.85)}70%{box-shadow:0 0 0 9px rgba(var(--or-rgb),0);border-color:rgba(255,255,255,.25)}100%{box-shadow:0 0 0 0 rgba(var(--or-rgb),0);border-color:rgba(255,255,255,.25)}}
+@keyframes tglow{0%,100%{box-shadow:0 0 10px rgba(var(--or-rgb),.25)}50%{box-shadow:0 0 24px rgba(var(--or-rgb),.55)}}
+@media(prefers-reduced-motion:reduce){.ptog button{animation:none!important}}
 .plan .cardpay{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 13px;margin-top:15px;padding:0 2px}
 .plan .cardpay img{display:block;opacity:.92;flex:none}
 .plan .cardpay span{padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#ece5df;font-weight:700;font-size:.68rem;line-height:1.5;white-space:nowrap}
@@ -422,19 +435,27 @@ td b{color:var(--txt)}
 """
 
 JS_COUNT = "(function(){var h=document.querySelector('.hero-home');if(!h||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var e=h.querySelectorAll('[data-n]');e.forEach(function(x){x.textContent='0'+x.dataset.s});var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;io.disconnect();var t0=performance.now(),D=1600;function f(t){var p=Math.min((t-t0)/D,1),k=1-Math.pow(1-p,3);e.forEach(function(x){x.textContent=Math.round(k*x.dataset.n)+x.dataset.s});if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)},{threshold:.3});io.observe(h.querySelector('.board'))})();"
-JS_SEL = ("(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,tapped=false,obs=[];"
-          "document.querySelectorAll('.plans[data-tier]').forEach(function(g){var c=[].slice.call(g.querySelectorAll('.plan[data-label]'));if(c.length<2)return;"
+JS_SEL = ("document.querySelectorAll('.plans[data-tier]').forEach(function(g){var c=[].slice.call(g.querySelectorAll('.plan[data-label]'));if(c.length<2)return;"
           "var w=document.createElement('div');w.className='pselw';w.innerHTML='<p class=\"psel-lab\">Kies je looptijd <i aria-hidden=\"true\">\u2193</i></p>';"
           "var bar=document.createElement('div');bar.className='psel';bar.setAttribute('role','group');bar.setAttribute('aria-label','Kies je looptijd: '+g.dataset.tier);w.appendChild(bar);"
           "var bs=c.map(function(card,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-controls',card.id);"
           "b.innerHTML='<span></span><small></small>';b.firstChild.textContent=card.dataset.label;b.lastChild.innerHTML=card.dataset.pm+'/mnd';"
           "b.setAttribute('aria-label',card.dataset.label+', '+b.lastChild.textContent.replace('/mnd',' per maand'));"
-          "b.addEventListener('click',function(){pick(i);stop()});bar.appendChild(b);return b});"
+          "b.addEventListener('click',function(){pick(i)});bar.appendChild(b);return b});"
           "function pick(i){c.forEach(function(x,j){x.classList.toggle('on',j===i)});bs.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')})}"
-          "pick(0);g.parentNode.insertBefore(w,g);g.classList.add('js-sel');"
-          "if(!rm&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting||tapped)return;io.disconnect();bar.classList.add('hint');"
-          "setTimeout(function(){bar.classList.remove('hint')},2200)},{threshold:.9});io.observe(bar);obs.push(io)}});"
-          "function stop(){if(tapped)return;tapped=true;obs.forEach(function(o){o.disconnect()});document.querySelectorAll('.psel.hint').forEach(function(x){x.classList.remove('hint')})}})();")
+          "g._months=function(){var o=g.querySelector('.plan.on');return o?o.id.split('-').pop():null};"
+          "g._pickMonths=function(m){var k=c.map(function(x){return x.id.split('-').pop()}).indexOf(m);pick(k<0?0:k)};"
+          "pick(0);g.parentNode.insertBefore(w,g);g.classList.add('js-sel')});")
+# Homepage Premium/Diamond toggle (owner, 2026-12-13): one tier visible at a time, flipped in place.
+JS_TOG = ("(function(){var bl=[].slice.call(document.querySelectorAll('.tierb'));if(bl.length<2)return;"
+          "var t=document.createElement('div');t.className='ptog';t.setAttribute('role','group');t.setAttribute('aria-label','Kies je pakket');"
+          "var bs=bl.map(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x.dataset.tlabel;b.setAttribute('aria-controls',x.id);"
+          "b.addEventListener('click',function(){show(i,true)});t.appendChild(b);return b});"
+          "function show(i,user){var y0=t.parentNode?t.getBoundingClientRect().top:0,cur=bl.filter(function(x){return !x.classList.contains('off')})[0],cg=cur&&cur.querySelector('.plans'),m=cg&&cg._months?cg._months():null;"
+          "bl.forEach(function(x,j){x.classList.toggle('off',j!==i)});bs.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});"
+          "var h=bl[i].querySelector('.tier-h');h.parentNode.insertBefore(t,h.nextSibling);"
+          "var g=bl[i].querySelector('.plans');if(user&&m&&g&&g._pickMonths)g._pickMonths(m);if(user){bs[i].focus({preventScroll:true});var d=t.getBoundingClientRect().top-y0;if(Math.abs(d)>.5)window.scrollBy(0,d)}}"
+          "show(0,false)})();")
 JS = "document.querySelector('.burger').addEventListener('click',function(){var n=document.querySelector('.nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))});"
 
 WA_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2zm5.8 14.13c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82s.7-2 .95-2.27c.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.56.8 1.94.87 2.08.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>')
@@ -460,7 +481,7 @@ def trust(alt=True):
 # Card criteria (owner's universal model, 2026-12-12): exactly these 7; the quality line depends on the tier.
 def plan_features(tier):
     return ["%s zenders" % CH, "%s films en series" % VOD, tier_quality(tier), "Anti-freeze servers",
-            "%s uptime" % UP, "1 scherm", "Support via WhatsApp (12 uur per dag, 7 dagen per week)"]
+            "%s uptime" % UP, "1 scherm", "Support via WhatsApp 24h/7j"]
 
 
 PAY_ICONS = {  # file, width, height — identical to the France site
@@ -495,20 +516,22 @@ def price_card(p, best=False, badge=True):
 <a class="btn btn-p" href="{wa_plan(p)}" target="_blank" rel="noopener">{BTN_WA_ICON}Bestellen via WhatsApp</a>{pay}</div>'''
 
 
-def pricing(title="Onze IPTV abonnementen", intro=None, sid="prijzen", alt=False, pay_line=False, tiers=None, diamond_link=False):
+def pricing(title="Onze IPTV abonnementen", intro=None, sid="prijzen", alt=False, pay_line=False, tiers=None, toggle=False):
     intro = intro or ("Twee pakketten: Premium in HD & Full HD en Diamond in 4K, elk in meerdere looptijden. Onder elke prijs zie je wat je per maand betaalt: "
                       "hoe langer de looptijd, hoe lager de prijs per maand.")
-    out = [f'<section class="sec{" alt" if alt else ""} glow" id="{sid}"><div class="wrap">{head("Prijzen", title, intro)}']
+    out = [f'<section class="sec{" alt" if alt else ""} glow{" ptogged" if toggle else ""}" id="{sid}"><div class="wrap">{head("Prijzen", title, intro)}']
     for t in (tiers or TIERS):
         ps = plans(t)
         best = min(ps, key=lambda p: p["price"] / p["months"])
         wrap_id = ' class="anchor" id="%s"' % t.lower() if t != PREMIUM else ""
+        if toggle:  # homepage Premium/Diamond toggle (owner, 2026-12-13): JS shows one tier at a time
+            wrap_id = ' class="anchor tierb" id="%s" data-tlabel="Nederland IPTV %s"' % (t.lower(), tier_label(t))
         out.append(f'<div{wrap_id}><div class="tier-h"><h3>{tier_label(t)}</h3><span class="mut">vanaf {money(min(x["price"] for x in ps))}</span></div><div class="plans{' n3' if len(ps) == 3 else ''}" data-tier="{tier_label(t)}">')
         # longest (best value) first; only the Premium 12-month card carries the "Populairste keuze" badge
         out += [price_card(p, p is best, badge=(t == PREMIUM)) for p in reversed(ps)]
         out.append("</div></div>")
-    if diamond_link:
-        out.append('<div class="btns" style="justify-content:center;margin-top:30px"><a class="btn btn-s" href="/tarieven/#diamond">Bekijk de Diamond 4K pakketten</a></div>')
+    if toggle:
+        out.append('<p class="alltar"><a href="/tarieven/">Bekijk alle tarieven</a></p>')
     out.append(f'<p class="note">Eerst testen? De proef van 24&nbsp;uur is gratis en zonder creditcard, aan te vragen via WhatsApp: <a href="{WA_TRIAL}" target="_blank" rel="noopener">gratis proef aanvragen</a>.</p>')
     if pay_line and PAY_LIST:
         out.append(f'<p class="note">Betalen met {esc(PAY_OR)}. Niet tevreden? Binnen 1 maand volledige terugbetaling, tussen 1 en 2 maanden 50%. <a href="/restitutiebeleid/">Lees het restitutiebeleid</a>.</p>')
@@ -686,7 +709,7 @@ def hero(pid, alt, h1, lead, crumb=None, small=True, stats=False, ctas=True, fx=
                  f'<div class="cell">{cu(CH)}<span>zenders</span></div><div class="cell">{cu(VOD)}<span>films en series</span></div>'
                  f'<div class="cell">{cu(UP)}<span>beschikbaarheid</span></div><div class="cell">{cu("24&nbsp;uur")}<span>gratis proef</span></div></div>') if stats else ""
         h1_html = h1.replace("IPTV Nederland", '<span class="or">IPTV Nederland</span>', 1)  # same words, brand phrase in orange
-        trust = '<p class="htrust">Zonder creditcard · Direct via WhatsApp · Support 12 uur per dag</p>'
+        trust = '<p class="htrust">Zonder creditcard · Direct via WhatsApp · Support 24 uur per dag</p>'
         return (f'<section class="hero-home">{img(I[pid], alt, eager=True)}<div class="wrap">'
                 f'<div class="hpanel"><h1>{h1_html}</h1><p class="lead">{lead}</p>'
                 f'{"<div class=" + chr(34) + "btns" + chr(34) + ">" + bt_home + "</div>" if ctas else ""}{trust}</div>{board}</div></section>')
@@ -744,7 +767,7 @@ def page(path, title, desc, body, ld=(), og_img="home_hero"):
 <div class="bar"><span>© {COPYRIGHT_YEAR} {esc(B)}</span><span>Eenmalige betaling</span><span>Geen automatische verlenging</span><span>Beschikbaarheid {UP}</span></div>
 </div></footer>
 <a class="wa-f" href="{WA_INFO}" target="_blank" rel="noopener" aria-label="Neem contact op met {esc(B)} via WhatsApp">{WA_SVG}</a>
-<script>{JS}{JS_COUNT if home else ""}{JS_SEL if 'class="plans' in body else ""}</script>
+<script>{JS}{JS_COUNT if home else ""}{JS_SEL if 'class="plans' in body else ""}{JS_TOG if 'class="anchor tierb"' in body else ""}</script>
 </body>
 </html>'''
 
@@ -802,7 +825,7 @@ home_body = (
     + steps(alt=True)
     + pricing("IPTV pakketten: kies je looptijd",
               f"IPTV kopen zonder verrassingen: Premium in vier looptijden, of Diamond in 4K, en altijd zonder contract. De voordeligste keuze is {months_label(L12['months'])} voor {money(L12['price'])}, dat is {money(L12['price'] / L12['months'])} per maand.",
-              pay_line=True, tiers=[PREMIUM], diamond_link=True)
+              pay_line=True, tiers=TIERS, toggle=True)
     + features([
         (f'''<span class="kicker">Alles in één</span><h2>Live tv, films en series in één abonnement</h2>
 <p>Zoek je <a href="/iptv-totaal/">IPTV totaal</a>, dus live tv, sport, films en series in één abonnement? Met {B} kijk je {CH} zenders en {VOD} films en series op aanvraag, op het moment dat het jou uitkomt.</p>
