@@ -115,6 +115,19 @@ def img(pid, alt, cls="", eager=False, sizes=SZ_FULL):
 
 
 
+# Homepage hero background (owner, 2026-12-13): cinematic TV montage supplied by the owner, self-hosted WebP in 3 widths.
+HERO_HOME_IMG = "/assets/hero-cinematic-%d.webp"
+HERO_HOME_ALT = ("Filmische collage van tv-beelden: futuristische stad, juichend stadionpubliek, raceauto op een nat circuit, "
+                 "leeuwen op de savanne, een tenniswedstrijd en een getekende familie in het bos")
+HERO_HOME_OG = "/assets/og-hero-cinematic.jpg"   # 1200x630 JPEG crop of the same image (WhatsApp previews do not reliably show WebP)
+
+
+def hero_home_img():
+    srcset = ", ".join("%s %dw" % (HERO_HOME_IMG % w, w) for w in (960, 1280, 1920))
+    return ('<img src="%s" srcset="%s" sizes="100vw" alt="%s" width="1920" height="1080" fetchpriority="high">'
+            % (HERO_HOME_IMG % 1920, srcset, esc(HERO_HOME_ALT)))
+
+
 # Real Unsplash photos (ids found on unsplash.com search pages, 2026-12-02). Dutch themes: canals, football,
 # Dutch living rooms, families watching tv. NONE of these ids is used on the France site — never reuse a France id.
 I = {
@@ -228,7 +241,7 @@ p+p{margin-top:.8em}
 /* homepage hero (owner-approved 2026-12-12): photo + protruding frosted-glass panel + glass scoreboard */
 .hero-home{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:96px 0 64px;border-bottom:4px solid var(--or)}
 .hero-home>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero-home::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 55% at 50% 45%,rgba(var(--or-rgb),.28),transparent 70%),linear-gradient(180deg,rgba(13,11,10,.45) 0%,rgba(13,11,10,.35) 40%,rgba(13,11,10,.7) 85%,var(--bg) 100%)}
+.hero-home::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 55% at 50% 45%,rgba(var(--or-rgb),.28),transparent 70%),linear-gradient(180deg,rgba(13,11,10,.52) 0%,rgba(13,11,10,.44) 40%,rgba(13,11,10,.64) 65%,rgba(13,11,10,.88) 85%,var(--bg) 100%)}
 .hpanel{position:relative;max-width:900px;margin:0 auto;padding:44px clamp(22px,5vw,56px) 34px;border-radius:20px;background:linear-gradient(180deg,rgba(22,18,15,.36),rgba(13,11,10,.46));border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 18px 40px -20px rgba(0,0,0,.7),0 0 70px -10px rgba(var(--or-rgb),.35),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.03)}
 .hpanel h1,.hpanel .lead,.htrust{text-shadow:0 1px 2px rgba(0,0,0,.65),0 2px 18px rgba(0,0,0,.55)}
 .hpanel::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 38%)}
@@ -745,7 +758,7 @@ def hero(pid, alt, h1, lead, crumb=None, small=True, stats=False, ctas=True, fx=
                  f'<div class="cell">{cu(UP)}<span>beschikbaarheid</span></div><div class="cell">{cu("24&nbsp;uur")}<span>gratis proef</span></div></div>') if stats else ""
         h1_html = h1.replace("IPTV Nederland", '<span class="or">IPTV Nederland</span>', 1)  # same words, brand phrase in orange
         trust = '<p class="htrust">Zonder creditcard · Direct via WhatsApp · Support 24 uur per dag</p>'
-        return (f'<section class="hero-home">{img(I[pid], alt, eager=True)}<div class="wrap">'
+        return (f'<section class="hero-home">{hero_home_img()}<div class="wrap">'
                 f'<div class="hpanel"><h1>{h1_html}</h1><p class="lead">{lead}</p>'
                 f'{"<div class=" + chr(34) + "btns" + chr(34) + ">" + bt_home + "</div>" if ctas else ""}{trust}</div>{board}</div></section>')
     cr = f'<nav class="crumb" aria-label="Kruimelpad"><a href="/">Home</a> › {crumb}</nav>' if crumb else ""
@@ -775,7 +788,7 @@ def page(path, title, desc, body, ld=(), og_img="home_hero"):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{BASE}{path}">
-<meta property="og:image" content="https://images.unsplash.com/photo-{I[og_img]}?w=1200&amp;q=80">
+<meta property="og:image" content="{BASE + og_img if og_img.startswith("/") else "https://images.unsplash.com/photo-%s?w=1200&amp;q=80" % I[og_img]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0b0a">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -854,7 +867,7 @@ home_faq = [
        "In het blok „Ervaringen van klanten” op deze pagina. We publiceren daar alleen echte reviews van klanten.")]
       if REVIEWS_HOME else [])  # only while the reviews block is actually on the page
 home_body = (
-    hero("home_hero", "Grote televisie aan in een donkere woonkamer, live sportwedstrijd op het scherm",
+    hero("home_hero", HERO_HOME_ALT,
          "IPTV Nederland: live tv, films en series op al je schermen",
          f"Klaar voor 2027: {B} is IPTV Nederland met {CH} zenders en {VOD} films en series via IPTV streaming. Geen contract en geen automatische verlenging. Test eerst 24&nbsp;uur gratis via WhatsApp.",
          small=False, stats=True, fx=True)
@@ -892,7 +905,7 @@ home_body = (
 )
 write("/", page("/", f"IPTV Nederland 2027: 24 uur gratis testen | {B}",
                 f"IPTV Nederland: {CH} zenders, {VOD} films en series, IPTV streaming op al je schermen. Geen contract, geen automatische verlenging, 24 uur gratis testen.",
-                home_body, og_img="home_hero",
+                home_body, og_img=HERO_HOME_OG,
                 ld=[{"@context": "https://schema.org", "@type": "Organization", "name": B, "url": BASE + "/",
                      "logo": BASE + "/favicon.svg",
                      # no sameAs / email: the brand has no social profiles or email address (owner) — never invent them
