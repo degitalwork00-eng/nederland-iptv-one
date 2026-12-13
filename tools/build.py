@@ -300,7 +300,10 @@ a.card:hover{border-color:var(--or);background:var(--card2);color:var(--txt)}
 @media(min-width:1101px) and (max-width:1240px){.plan .btn{font-size:.86rem}}
 .plan.hl .btn{animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--or-rgb),.55)}70%{box-shadow:0 0 0 14px rgba(var(--or-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--or-rgb),0)}}
-@media(prefers-reduced-motion:reduce){.plan.hl .btn{animation:none}}
+.plan .btn{position:relative}
+.plan .btn::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;box-shadow:0 0 8px 0 rgba(var(--or-rgb),.28);animation:cglow 2.8s ease-in-out infinite}
+@keyframes cglow{0%,100%{box-shadow:0 0 8px 0 rgba(var(--or-rgb),.28)}50%{box-shadow:0 0 26px 4px rgba(var(--or-rgb),.58)}}
+@media(prefers-reduced-motion:reduce){.plan.hl .btn,.plan .btn::after{animation:none}}
 .pselw{display:none}
 @media(max-width:768px){.pselw{display:block;margin:4px 0 26px}
 .psel-lab{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;color:#ece5df;font-weight:700;font-size:.84rem;letter-spacing:.06em;text-transform:uppercase}
@@ -432,6 +435,11 @@ td b{color:var(--txt)}
 @media(max-width:800px){.ft .cols{grid-template-columns:minmax(0,1fr)}}
 .wa-f{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:16px;background:#1faa59;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.7)}
 .wa-f svg{width:30px;height:30px;fill:#fff}
+.wa-f::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:wahalo 2.6s ease-out infinite}
+@keyframes wahalo{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.wa-f{transition:opacity .25s,visibility .25s}.wa-f.tuck{opacity:0;visibility:hidden;pointer-events:none}
+@media(max-width:768px){.wa-f{right:10px;bottom:10px;width:50px;height:50px;border-radius:14px}.wa-f svg{width:26px;height:26px}}
+@media(prefers-reduced-motion:reduce){.wa-f::before{animation:none}.wa-f{transition:none}}
 """
 
 JS_COUNT = "(function(){var h=document.querySelector('.hero-home');if(!h||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var e=h.querySelectorAll('[data-n]');e.forEach(function(x){x.textContent='0'+x.dataset.s});var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;io.disconnect();var t0=performance.now(),D=1600;function f(t){var p=Math.min((t-t0)/D,1),k=1-Math.pow(1-p,3);e.forEach(function(x){x.textContent=Math.round(k*x.dataset.n)+x.dataset.s});if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)},{threshold:.3});io.observe(h.querySelector('.board'))})();"
@@ -456,6 +464,13 @@ JS_TOG = ("(function(){var bl=[].slice.call(document.querySelectorAll('.tierb'))
           "var h=bl[i].querySelector('.tier-h');h.parentNode.insertBefore(t,h.nextSibling);"
           "var g=bl[i].querySelector('.plans');if(user&&m&&g&&g._pickMonths)g._pickMonths(m);if(user){bs[i].focus({preventScroll:true});var d=t.getBoundingClientRect().top-y0;if(Math.abs(d)>.5)window.scrollBy(0,d)}}"
           "show(0,false)})();")
+# Mobile: hide the floating WhatsApp button only while it would sit on the hero CTAs/trust line or a card's Bestellen button (owner, 2026-12-13).
+JS_WAF = ("(function(){var f=document.querySelector('.wa-f');if(!f)return;var mq=matchMedia('(max-width:768px)'),q=0;"
+          "function chk(){q=0;var hide=false;if(mq.matches){var a=f.getBoundingClientRect();"
+          "hide=[].some.call(document.querySelectorAll('.hpanel .btns,.htrust,.plan .btn'),function(e){var r=e.getBoundingClientRect();"
+          "return r.width>0&&!(r.right<=a.left-6||r.left>=a.right+6||r.bottom<=a.top-6||r.top>=a.bottom+6)})}f.classList.toggle('tuck',hide)}"
+          "function req(){if(!q){q=1;requestAnimationFrame(chk)}}addEventListener('scroll',req,{passive:true});addEventListener('resize',req);"
+          "document.addEventListener('click',function(){setTimeout(req,350)});if(document.fonts)document.fonts.ready.then(req);chk()})();")
 JS = "document.querySelector('.burger').addEventListener('click',function(){var n=document.querySelector('.nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))});"
 
 WA_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2zm5.8 14.13c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82s.7-2 .95-2.27c.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.56.8 1.94.87 2.08.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>')
@@ -767,7 +782,7 @@ def page(path, title, desc, body, ld=(), og_img="home_hero"):
 <div class="bar"><span>© {COPYRIGHT_YEAR} {esc(B)}</span><span>Eenmalige betaling</span><span>Geen automatische verlenging</span><span>Beschikbaarheid {UP}</span></div>
 </div></footer>
 <a class="wa-f" href="{WA_INFO}" target="_blank" rel="noopener" aria-label="Neem contact op met {esc(B)} via WhatsApp">{WA_SVG}</a>
-<script>{JS}{JS_COUNT if home else ""}{JS_SEL if 'class="plans' in body else ""}{JS_TOG if 'class="anchor tierb"' in body else ""}</script>
+<script>{JS}{JS_WAF}{JS_COUNT if home else ""}{JS_SEL if 'class="plans' in body else ""}{JS_TOG if 'class="anchor tierb"' in body else ""}</script>
 </body>
 </html>'''
 
