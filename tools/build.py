@@ -450,15 +450,13 @@ td b{color:var(--txt)}
 .wa-f svg{width:30px;height:30px;fill:#fff}
 .wa-f::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:wahalo 2.6s ease-out infinite}
 @keyframes wahalo{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
-.wa-f{transition:opacity .25s,visibility .25s,transform .3s ease}.wa-f.tuck{opacity:0;visibility:hidden;pointer-events:none}
 .tbar{display:none}
 @media(max-width:768px){.tbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:58;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(13,11,10,.84);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-top:1px solid rgba(var(--or-rgb),.35);box-shadow:0 -10px 30px -12px rgba(0,0,0,.8);transform:translateY(110%);opacity:0;visibility:hidden;transition:transform .3s ease,opacity .3s ease,visibility .3s}
 .tbar.on{transform:none;opacity:1;visibility:visible}
 .tbar .btn{width:100%;min-height:50px;border-radius:999px;font-size:1rem;gap:.5em}
-.tbar-on .wa-f{transform:translateY(calc(-1 * var(--tbh,0px)))}
 .ft{padding-bottom:calc(102px + env(safe-area-inset-bottom))}}
-@media(max-width:768px){.wa-f{right:10px;bottom:10px;width:50px;height:50px;border-radius:14px}.wa-f svg{width:26px;height:26px}}
-@media(prefers-reduced-motion:reduce){.wa-f::before{animation:none}.wa-f{transition:none}.tbar{transition:none;transform:none}}
+@media(max-width:768px){.wa-f{display:none}}
+@media(prefers-reduced-motion:reduce){.wa-f::before{animation:none}.tbar{transition:none;transform:none}}
 """
 
 JS_COUNT = "(function(){var h=document.querySelector('.hero-home');if(!h||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var e=h.querySelectorAll('[data-n]');e.forEach(function(x){x.textContent='0'+x.dataset.s});var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;io.disconnect();var t0=performance.now(),D=1600;function f(t){var p=Math.min((t-t0)/D,1),k=1-Math.pow(1-p,3);e.forEach(function(x){x.textContent=Math.round(k*x.dataset.n)+x.dataset.s});if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)},{threshold:.3});io.observe(h.querySelector('.board'))})();"
@@ -484,18 +482,13 @@ JS_TOG = ("(function(){var bl=[].slice.call(document.querySelectorAll('.tierb'))
           "var g=bl[i].querySelector('.plans');if(user&&m&&g&&g._pickMonths)g._pickMonths(m);if(user){bs[i].focus({preventScroll:true});var d=t.getBoundingClientRect().top-y0;if(Math.abs(d)>.5)window.scrollBy(0,d)}}"
           "show(0,false)})();")
 # Mobile: hide the floating WhatsApp button only while it would sit on the hero CTAs/trust line or a card's Bestellen button (owner, 2026-12-13).
-# Mobile (<=768px): sticky trial bar (D6) + floating WhatsApp button (D3), evaluated together in one animation frame.
-JS_WAF = ("(function(){var f=document.querySelector('.wa-f'),t=document.querySelector('.tbar'),mq=matchMedia('(max-width:768px)'),q=0,"
-          "hero=document.querySelector('.hero-home,.hero-sub'),ft=document.querySelector('.ft'),href=t?t.querySelector('a').getAttribute('href'):null,"
+# Mobile (<=768px): sticky trial bar (D6). The floating WhatsApp button is desktop-only since 2026-12-13.
+JS_WAF = ("(function(){var t=document.querySelector('.tbar');if(!t)return;var mq=matchMedia('(max-width:768px)'),q=0,"
+          "hero=document.querySelector('.hero-home,.hero-sub'),ft=document.querySelector('.ft'),href=t.querySelector('a').getAttribute('href'),"
           "tb=[].filter.call(document.querySelectorAll('a.btn'),function(a){return a.getAttribute('href')===href&&!a.closest('.tbar')&&!a.classList.contains('hd-cta')});"
           "function vis(e){var r=e.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight}"
-          "function chk(){q=0;var on=false,th=t?t.offsetHeight:0;"
-          "if(t&&mq.matches){var past=hero?hero.getBoundingClientRect().bottom<80:scrollY>innerHeight*.6;on=past&&!(ft&&ft.getBoundingClientRect().top<innerHeight)&&!tb.some(vis)}"
-          "if(t){t.classList.toggle('on',on);document.documentElement.style.setProperty('--tbh',th+'px');document.body.classList.toggle('tbar-on',on)}"
-          "if(!f)return;var hide=false;if(mq.matches){var r0=f.getBoundingClientRect(),m=getComputedStyle(f).transform,ty=m&&m!=='none'?new DOMMatrixReadOnly(m).m42:0,d=(on?-th:0)-ty,"
-          "a={left:r0.left,right:r0.right,top:r0.top+d,bottom:r0.bottom+d};"
-          "var rs=[];[].forEach.call(document.querySelectorAll('.hpanel .btns,.htrust,.plan .btn'),function(e){if(e.classList.contains('htrust')){var g=document.createRange();g.selectNodeContents(e);rs=rs.concat([].slice.call(g.getClientRects()))}else rs.push(e.getBoundingClientRect())});"
-          "hide=rs.some(function(r){return r.width>0&&!(r.right<=a.left-6||r.left>=a.right+6||r.bottom<=a.top-6||r.top>=a.bottom+6)})}f.classList.toggle('tuck',hide)}"
+          "function chk(){q=0;var on=false;if(mq.matches){var past=hero?hero.getBoundingClientRect().bottom<80:scrollY>innerHeight*.6;"
+          "on=past&&!(ft&&ft.getBoundingClientRect().top<innerHeight)&&!tb.some(vis)}t.classList.toggle('on',on)}"
           "function req(){if(!q){q=1;requestAnimationFrame(chk)}}addEventListener('scroll',req,{passive:true});addEventListener('resize',req);"
           "document.addEventListener('click',function(){setTimeout(req,350)});if(document.fonts)document.fonts.ready.then(req);chk()})();")
 JS = "(function(){var h=document.querySelector('.hd');function s(){h.classList.toggle('scrolled',scrollY>8)}addEventListener('scroll',s,{passive:true});s()})();document.querySelector('.burger').addEventListener('click',function(){var n=document.querySelector('.nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))});"
