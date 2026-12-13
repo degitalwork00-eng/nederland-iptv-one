@@ -464,16 +464,22 @@ td b{color:var(--txt)}
 .legal .prose{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--or);border-radius:var(--r);padding:40px clamp(22px,5vw,56px);max-width:880px}
 /* footer */
 .ft{padding:60px 0 30px;background:#090706;border-top:4px solid var(--or)}
-.ft .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:40px}
+.ft .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
 .ft h3{font-family:"DM Sans",sans-serif;font-stretch:normal;font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--or-txt);line-height:1.65;margin:0 0 14px}
 .ft a{display:block;color:var(--mut);padding:4px 0;text-decoration:none}
 .ft a:hover{color:var(--txt)}
 .ft a.logo{display:inline-flex;color:var(--txt)}
-.ft a.btn-ft{display:inline-flex;padding:.95em 1.5em;background:#25D366;color:#052e16;font-weight:700;border-radius:var(--r)}
+.ft a.btn-ft{display:inline-flex;align-items:center;gap:.5em;margin-top:6px;padding:.85em 1.6em;min-height:48px;background:#25D366;color:#052e16;font-weight:700;border-radius:999px;border:0;box-shadow:0 8px 22px -10px rgba(37,211,102,.7)}
+.ft a.btn-ft .wa-ic{width:19px;height:19px}
 .ft a.btn-ft:hover{filter:brightness(1.06);color:#052e16}
 .ft p{color:var(--mut);font-size:.94rem;max-width:460px}
-.ft .bar{display:flex;flex-wrap:wrap;gap:10px 26px;border-top:1px solid var(--line);margin-top:40px;padding-top:22px;color:var(--mut);font-size:.84rem}
-@media(max-width:800px){.ft .cols{grid-template-columns:minmax(0,1fr)}}
+.ft-pay{margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+.ft-pay .cardpay{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 18px}
+.ft-pay .cardpay img{display:block;opacity:.92;flex:none}
+.ft-pay .cardpay span{padding:2px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#ece5df;font-weight:700;font-size:.7rem;line-height:1.5;white-space:nowrap}
+.ft .bar{display:flex;flex-wrap:wrap;gap:10px 26px;border-top:1px solid var(--line);margin-top:26px;padding-top:22px;color:var(--mut);font-size:.84rem}
+@media(max-width:800px){.ft .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 28px}.ft .cols>div:first-child{grid-column:1/-1}}
+@media(max-width:480px){.ft .cols{grid-template-columns:minmax(0,1fr);gap:30px}.ft a{padding:6px 0}.ft .bar{justify-content:center;text-align:center}}
 .wa-f{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:16px;background:#1faa59;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.7)}
 .wa-f svg{width:30px;height:30px;fill:#fff}
 .wa-f::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:wahalo 2.6s ease-out infinite}
@@ -829,10 +835,11 @@ def page(path, title, desc, body, ld=(), og_img="home_hero"):
 </main>
 <footer class="ft"><div class="wrap"><div class="cols">
 <div><a class="logo" href="/">{MARK_SVG}{esc(B)}</a><p style="margin-top:16px">IPTV-abonnement voor Nederland: {CH} zenders, {VOD} films en series en een gratis proef van 24&nbsp;uur via WhatsApp. Geen contract, geen verborgen kosten, geen automatische verlenging.</p>
-<div class="btns"><a class="btn btn-ft" href="{WA_INFO}" target="_blank" rel="noopener">WhatsApp</a></div></div>
+<div class="btns"><a class="btn btn-ft" href="{WA_TRIAL}" target="_blank" rel="noopener">{BTN_WA_ICON}WhatsApp</a></div></div>
 <div><h3>De site</h3>{fnav}<a href="/apparaten/">Apparaten en IPTV box</a></div>
 <div><h3>Juridisch</h3>{flegal}</div>
 </div>
+<div class="ft-pay">{card_pay()}</div>
 <div class="bar"><span>© {COPYRIGHT_YEAR} {esc(B)}</span><span>Eenmalige betaling</span><span>Geen automatische verlenging</span><span>Beschikbaarheid {UP}</span></div>
 </div></footer>
 <div class="tbar"><a class="btn btn-wa" href="{WA_TRIAL}" target="_blank" rel="noopener">{BTN_WA_ICON}24 uur gratis testen</a></div>
