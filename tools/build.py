@@ -428,9 +428,18 @@ td b{color:var(--txt)}
 .oband img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);border:4px solid var(--on-or)}
 @media(max-width:900px){.oband .wrap{grid-template-columns:minmax(0,1fr);gap:34px}}
 /* reviews */
-.rv{position:relative;border:1px solid var(--line);border-top:4px solid var(--or);border-radius:var(--r);padding:46px 28px 30px;color:var(--mut);background:var(--card);min-height:150px;display:flex;align-items:center;font-size:.95rem}
-.rv::before{content:"„";position:absolute;top:2px;left:20px;font-family:Georgia,serif;font-size:3.6rem;line-height:1;color:var(--or)}
-.rvg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.rvg{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px;align-items:stretch}
+.rvg::before{content:"";position:absolute;inset:-50px 0;z-index:-1;pointer-events:none;background:radial-gradient(55% 65% at 50% 50%,rgba(var(--or-rgb),.13),transparent 72%)}
+.rvc{position:relative;margin:0;display:flex;flex-direction:column;gap:18px;padding:30px 28px 26px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(var(--or-rgb),.3);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 22px 50px -26px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08)}
+.rv-q{display:block;width:46px;height:35px;fill:var(--or);flex:none}
+.rvc blockquote{flex:1;margin:0;font-size:1.08rem;line-height:1.6;color:var(--txt);overflow-wrap:break-word}
+.rvc figcaption{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+.rv-av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--or);color:var(--on-or);display:grid;place-items:center;font-family:var(--fh);font-stretch:75%;font-weight:900;font-size:1.35rem;line-height:1}
+.rv-who{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0}
+.rv-who b{color:var(--txt);font-size:1.02rem}
+.rv-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 6px;border-radius:12px;background:rgba(var(--or-rgb),.12);border:1px solid rgba(var(--or-rgb),.38);color:var(--or-txt);font-size:.72rem;font-weight:700;line-height:1.35}
+.rv-badge svg{width:14px;height:14px;fill:currentColor;flex:none}
+@media(max-width:400px),(min-width:901px) and (max-width:1100px){.rv-badge{font-size:.66rem}}
 @media(max-width:900px){.rvg{grid-template-columns:minmax(0,1fr)}}
 /* faq: title column + accordion */
 .faq2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:56px;align-items:start}
@@ -702,15 +711,21 @@ REVIEWS_RESERVE = [
 REVIEWS_HOME = REVIEWS
 
 
+RV_QUOTE = ('<svg class="rv-q" viewBox="0 0 48 36" aria-hidden="true" focusable="false">'
+            '<path d="M0 36V21C0 9.4 6.6 2.3 19 0l2.2 5.2C14 7.3 11 11 10.6 17H20v19H0zm27 0V21C27 9.4 33.6 2.3 46 0l2 5.2C41 7.3 38 11 37.6 17H47v19H27z"/></svg>')
+RV_CHECK = ('<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">'
+            '<path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm-1.2 11.6L3.4 8.2l1.3-1.3 2.1 2.1 4.5-4.5 1.3 1.3-5.8 5.8z"/></svg>')
+
+
 def review_card(r):
-    stars = ('<div style="color:var(--or-txt);letter-spacing:2px;margin-bottom:8px" aria-label="%d van 5">%s</div>'
-             % (r["stars"], "★" * r["stars"])) if r.get("stars") else ""
+    # D7 (owner, 2026-12-13): glass card, decorative quote mark, initial avatar, verified badge.
+    # Never stars or dates: there are no real star ratings. Text and names stay word for word.
     txt = "<br>".join(esc(x) for x in r["lines"])  # lines already carry their own „…” quotes
-    date = " · %s" % esc(r["date"]) if r.get("date") else ""
-    return ('<figure class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;margin:0;border-top:4px solid var(--or)">' + stars
-            + '<blockquote style="font-size:1.08rem;line-height:1.6;color:var(--txt);overflow-wrap:break-word">' + txt + '</blockquote>'
-            + '<figcaption style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px"><b>' + esc(r["name"]) + '</b>'
-            + '<span style="font-size:.8rem;font-weight:700;color:var(--or-txt)">✓ Geverifieerde klantbeoordeling' + date + '</span></figcaption></figure>')
+    return ('<figure class="rvc">' + RV_QUOTE
+            + '<blockquote>' + txt + '</blockquote>'
+            + '<figcaption><span class="rv-av" aria-hidden="true">' + esc(r["name"][:1].upper()) + '</span>'
+            + '<span class="rv-who"><b>' + esc(r["name"]) + '</b>'
+            + '<span class="rv-badge">' + RV_CHECK + 'Geverifieerde klantbeoordeling</span></span></figcaption></figure>')
 
 
 def reviews(h2="Ervaringen van klanten", items=None, alt=False):
