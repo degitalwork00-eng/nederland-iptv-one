@@ -467,8 +467,8 @@ JS_TOG = ("(function(){var bl=[].slice.call(document.querySelectorAll('.tierb'))
 # Mobile: hide the floating WhatsApp button only while it would sit on the hero CTAs/trust line or a card's Bestellen button (owner, 2026-12-13).
 JS_WAF = ("(function(){var f=document.querySelector('.wa-f');if(!f)return;var mq=matchMedia('(max-width:768px)'),q=0;"
           "function chk(){q=0;var hide=false;if(mq.matches){var a=f.getBoundingClientRect();"
-          "hide=[].some.call(document.querySelectorAll('.hpanel .btns,.htrust,.plan .btn'),function(e){var r=e.getBoundingClientRect();"
-          "return r.width>0&&!(r.right<=a.left-6||r.left>=a.right+6||r.bottom<=a.top-6||r.top>=a.bottom+6)})}f.classList.toggle('tuck',hide)}"
+          "var rs=[];[].forEach.call(document.querySelectorAll('.hpanel .btns,.htrust,.plan .btn'),function(e){if(e.classList.contains('htrust')){var g=document.createRange();g.selectNodeContents(e);rs=rs.concat([].slice.call(g.getClientRects()))}else rs.push(e.getBoundingClientRect())});"
+          "hide=rs.some(function(r){return r.width>0&&!(r.right<=a.left-6||r.left>=a.right+6||r.bottom<=a.top-6||r.top>=a.bottom+6)})}f.classList.toggle('tuck',hide)}"
           "function req(){if(!q){q=1;requestAnimationFrame(chk)}}addEventListener('scroll',req,{passive:true});addEventListener('resize',req);"
           "document.addEventListener('click',function(){setTimeout(req,350)});if(document.fonts)document.fonts.ready.then(req);chk()})();")
 JS = "document.querySelector('.burger').addEventListener('click',function(){var n=document.querySelector('.nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))});"
