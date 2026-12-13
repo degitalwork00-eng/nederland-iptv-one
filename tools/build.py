@@ -119,13 +119,17 @@ def img(pid, alt, cls="", eager=False, sizes=SZ_FULL):
 HERO_HOME_IMG = "/assets/hero-cinematic-%d.webp"
 HERO_HOME_ALT = ("Filmische collage van tv-beelden: futuristische stad, juichend stadionpubliek, raceauto op een nat circuit, "
                  "leeuwen op de savanne, een tenniswedstrijd en een getekende familie in het bos")
+HERO_HOME_MOBILE = "/assets/hero-cinematic-mobile-%d.webp"   # owner's 1080x1620 portrait version, phones/tablets <=768px (2026-12-13)
 HERO_HOME_OG = "/assets/og-hero-cinematic.jpg"   # 1200x630 JPEG crop of the same image (WhatsApp previews do not reliably show WebP)
 
 
 def hero_home_img():
     srcset = ", ".join("%s %dw" % (HERO_HOME_IMG % w, w) for w in (960, 1280, 1920))
-    return ('<img src="%s" srcset="%s" sizes="100vw" alt="%s" width="1920" height="1080" fetchpriority="high">'
-            % (HERO_HOME_IMG % 1920, srcset, esc(HERO_HOME_ALT)))
+    msrcset = ", ".join("%s %dw" % (HERO_HOME_MOBILE % w, w) for w in (720, 1080))
+    # <=768px: portrait image; in a ~1000px tall hero it renders ~2/3 of the hero height wide, hence sizes=680px
+    return ('<picture><source media="(max-width: 768px)" srcset="%s" sizes="680px" width="1080" height="1620">'
+            '<img src="%s" srcset="%s" sizes="100vw" alt="%s" width="1920" height="1080" fetchpriority="high"></picture>'
+            % (msrcset, HERO_HOME_IMG % 1920, srcset, esc(HERO_HOME_ALT)))
 
 
 # Real Unsplash photos (ids found on unsplash.com search pages, 2026-12-02). Dutch themes: canals, football,
@@ -240,8 +244,9 @@ p+p{margin-top:.8em}
 .crumb{font-size:.82rem;color:var(--mut);margin-bottom:18px;letter-spacing:.04em}.crumb a{color:var(--mut)}
 /* homepage hero (owner-approved 2026-12-12): photo + protruding frosted-glass panel + glass scoreboard */
 .hero-home{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:96px 0 64px;border-bottom:4px solid var(--or)}
-.hero-home>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero-home>picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .hero-home::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 55% at 50% 45%,rgba(var(--or-rgb),.28),transparent 70%),linear-gradient(180deg,rgba(13,11,10,.52) 0%,rgba(13,11,10,.44) 40%,rgba(13,11,10,.64) 65%,rgba(13,11,10,.88) 85%,var(--bg) 100%)}
+@media(max-width:768px){.hero-home::after{background:radial-gradient(50% 55% at 50% 45%,rgba(var(--or-rgb),.28),transparent 70%),linear-gradient(180deg,rgba(13,11,10,.64) 0%,rgba(13,11,10,.52) 30%,rgba(13,11,10,.44) 45%,rgba(13,11,10,.64) 65%,rgba(13,11,10,.88) 85%,var(--bg) 100%)}}
 .hpanel{position:relative;max-width:900px;margin:0 auto;padding:44px clamp(22px,5vw,56px) 34px;border-radius:20px;background:linear-gradient(180deg,rgba(22,18,15,.36),rgba(13,11,10,.46));border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 18px 40px -20px rgba(0,0,0,.7),0 0 70px -10px rgba(var(--or-rgb),.35),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.03)}
 .hpanel h1,.hpanel .lead,.htrust{text-shadow:0 1px 2px rgba(0,0,0,.65),0 2px 18px rgba(0,0,0,.55)}
 .hpanel::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 38%)}
