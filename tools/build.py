@@ -481,7 +481,7 @@ def trust(alt=True):
 # Card criteria (owner's universal model, 2026-12-12): exactly these 7; the quality line depends on the tier.
 def plan_features(tier):
     return ["%s zenders" % CH, "%s films en series" % VOD, tier_quality(tier), "Anti-freeze servers",
-            "%s uptime" % UP, "1 scherm", "Support via WhatsApp 24h/7j"]
+            "%s uptime" % UP, "1 scherm", "Support via WhatsApp 24/7"]
 
 
 PAY_ICONS = {  # file, width, height — identical to the France site
