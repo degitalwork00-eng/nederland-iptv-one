@@ -170,6 +170,8 @@ NAV = [
     ("/proefabonnement/", "Proef"),
     ("/faq/", "FAQ"),
 ]
+# Header menu: "Beste IPTV" intentionally left out (owner, 2026-12-14); it stays in the footer (fnav uses NAV) and is reached via body links.
+NAV_HEADER = [(u, n) for u, n in NAV if u != "/beste-iptv-nederland/"]
 LEGAL = [
     ("/colofon/", "Colofon"),
     ("/algemene-voorwaarden/", "Algemene voorwaarden"),
@@ -795,7 +797,7 @@ def hero(pid, alt, h1, lead, crumb=None, small=True, stats=False, ctas=True, fx=
 
 
 def page(path, title, desc, body, ld=(), og_img="home_hero"):
-    nav = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u == path else ""}>{n}</a>' for u, n in NAV)
+    nav = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u == path else ""}>{n}</a>' for u, n in NAV_HEADER)
     fnav = "".join(f'<a href="{u}">{n}</a>' for u, n in NAV if u != "/")
     flegal = "".join(f'<a href="{u}">{n}</a>' for u, n in LEGAL)
     lds = "".join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in ld)
@@ -1399,7 +1401,7 @@ app_body = (
 <p>IPTV kastjes, IPTV ontvangers, IPTV boxen: het zijn verschillende namen voor hetzelfde. Een IPTV ontvanger is een speler die je via HDMI op je tv aansluit. Heb je een Smart TV van Samsung, LG of met Android TV, dan kijk je IPTV zonder kastje: de app staat dan direct op de tv.</p>
 <p>IPTV met kastje is handig als je tv ouder is, als de app niet in de winkel van je tv staat of als de tv traag reageert. Een IPTV box met abonnement hoef je niet als pakket te kopen: je koopt het kastje zelf in de winkel en bij ons alleen het abonnement.</p>
 <h2>Het beste IPTV kastje: onze criteria</h2>
-<p>Wat is de beste IPTV-box? Ga je een IPTV box kopen, dan noemen we liever criteria dan één model:</p>
+<p>Wat is de <a href="/beste-iptv-nederland/">beste IPTV-box</a>? Ga je een IPTV box kopen, dan noemen we liever criteria dan één model:</p>
 <ul><li>Officiële Android TV-certificering, voor toegang tot Google Play en de beste apps.</li>
 <li>4K-uitgang als je tv 4K is.</li>
 <li>Een netwerkpoort: een kabel is stabieler dan wifi.</li>
