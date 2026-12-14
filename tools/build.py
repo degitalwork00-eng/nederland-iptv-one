@@ -218,9 +218,12 @@ p+p{margin-top:.8em}
 .hd{position:sticky;top:0;z-index:50;background:rgba(13,11,10,.94);border-bottom:1px solid var(--line);transition:box-shadow .25s ease,border-color .25s ease}
 .hd.scrolled{box-shadow:0 10px 28px -12px rgba(0,0,0,.8);border-bottom-color:rgba(var(--or-rgb),.45)}
 .hd .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
-.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--fh);font-stretch:75%;font-weight:900;font-size:1.35rem;letter-spacing:.01em;color:var(--txt);white-space:nowrap;text-decoration:none;text-transform:uppercase}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--fh);font-stretch:75%;color:var(--txt);white-space:nowrap;text-decoration:none;text-transform:uppercase;line-height:1}
+.logo .lt{display:flex;flex-direction:column;gap:4px}
+.logo .l1{font-weight:900;font-size:1.25rem;letter-spacing:.05em;color:#fff}
+.logo .l2{font-weight:800;font-size:.9rem;letter-spacing:.58em;color:var(--or-txt)}
 .logo:hover{color:var(--txt)}
-.logo svg{width:32px;height:32px;flex:none}
+.logo svg{width:40px;height:40px;flex:none}
 .logo{min-width:0}
 .nav{display:flex;gap:4px;align-items:center;margin-left:auto}
 .nav a{color:var(--mut);padding:10px 10px;font-weight:700;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;text-decoration:none}
@@ -232,8 +235,8 @@ p+p{margin-top:.8em}
 @media(min-width:1101px) and (max-width:1240px){.nav{gap:0}.nav a{padding:10px 7px;letter-spacing:.06em}.hd-cta{margin-left:6px;padding:.7em .85em;font-size:.76rem}}
 .burger{display:none;flex:none;background:none;border:2px solid var(--line);color:var(--txt);border-radius:var(--r);width:46px;height:42px;font-size:1.2rem;cursor:pointer}
 @media(max-width:1100px){.burger{display:block}.nav{position:absolute;top:71px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg2);border-bottom:3px solid var(--or);padding:10px 22px 22px;display:none}.nav.open{display:flex}.nav a{padding:14px 4px;border-bottom:1px solid var(--line)}.nav a[aria-current]{box-shadow:inset 3px 0 0 var(--or);padding-left:12px}.hd-cta{margin-left:auto;padding:.62em .95em;min-height:42px}.burger{margin-left:8px}}
-@media(max-width:580px){.hd-cta{width:44px;height:42px;padding:0}.hd-cta-t{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.hd-cta .wa-ic{width:21px;height:21px;margin:0}.logo{font-size:1.08rem;gap:8px}.logo svg{width:27px;height:27px}.hd .wrap{gap:8px}}
-@media(max-width:360px){.hd .wrap{padding:0 14px}.logo{font-size:.98rem;gap:7px}.logo svg{width:24px;height:24px}.burger{margin-left:6px;width:44px}}
+@media(max-width:580px){.hd-cta{width:44px;height:42px;padding:0}.hd-cta-t{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.hd-cta .wa-ic{width:21px;height:21px;margin:0}.logo{gap:8px}.logo svg{width:34px;height:34px}.logo .lt{gap:3px}.logo .l1{font-size:1.06rem}.logo .l2{font-size:.763rem}.hd .wrap{gap:8px}}
+@media(max-width:360px){.hd .wrap{padding:0 14px}.logo{gap:7px}.logo svg{width:30px;height:30px}.logo .l1{font-size:.96rem}.logo .l2{font-size:.691rem}.burger{margin-left:6px;width:44px}}
 @media(prefers-reduced-motion:reduce){.hd,.nav a{transition:none}}
 /* subpage hero: text + framed photo with an offset orange block */
 .hero-sub{padding:64px 0 84px;background:radial-gradient(60% 80% at 100% 0%,rgba(var(--or-rgb),.12),transparent 60%),var(--bg)}
@@ -470,7 +473,7 @@ td b{color:var(--txt)}
 .ft h3{font-family:"DM Sans",sans-serif;font-stretch:normal;font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--or-txt);line-height:1.65;margin:0 0 14px}
 .ft a{display:block;color:var(--mut);padding:4px 0;text-decoration:none}
 .ft a:hover{color:var(--txt)}
-.ft a.logo{display:inline-flex;color:var(--txt)}
+.ft a.logo{display:inline-flex;color:var(--txt);padding:0;gap:12px}.ft .logo svg{width:48px;height:48px}.ft .logo .l1{font-size:1.5rem}.ft .logo .l2{font-size:1.08rem}
 .ft a.btn-ft{display:inline-flex;align-items:center;gap:.5em;margin-top:6px;padding:.85em 1.6em;min-height:48px;background:#25D366;color:#052e16;font-weight:700;border-radius:999px;border:0;box-shadow:0 8px 22px -10px rgba(37,211,102,.7)}
 .ft a.btn-ft .wa-ic{width:19px;height:19px}
 .ft a.btn-ft:hover{filter:brightness(1.06);color:#052e16}
@@ -531,9 +534,21 @@ JS = "(function(){var h=document.querySelector('.hd');function s(){h.classList.t
 
 WA_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2zm5.8 14.13c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82s.7-2 .95-2.27c.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.56.8 1.94.87 2.08.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>')
 
-# Logo mark = favicon: orange tile with a dark play triangle
-MARK_SVG = ('<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#FF6B00"/>'
-            '<path d="M24 17.5v29a2 2 0 0 0 3.05 1.7l23.2-14.5a2 2 0 0 0 0-3.4L27.05 15.8A2 2 0 0 0 24 17.5z" fill="#1a0b00"/></svg>')
+# Logo (owner, 2026-12-14): minimal two-line logo. Mark = favicon: rounded orange-gradient tile with a dark play triangle.
+PLAY_PATH = "M25 18.6v26.8a2.2 2.2 0 0 0 3.3 1.9l21.4-13.4a2.2 2.2 0 0 0 0-3.8L28.3 16.7A2.2 2.2 0 0 0 25 18.6z"
+
+
+def mark_svg(gid):
+    # gid: unique gradient id per instance (header + footer share a page)
+    return ('<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="%s" x1="0" y1="0" x2="0" y2="1">'
+            '<stop offset="0" stop-color="#FF7D1F"/><stop offset="1" stop-color="#FF5F00"/></linearGradient></defs>'
+            '<rect width="64" height="64" rx="15" fill="url(#%s)"/><path d="%s" fill="#1a0b00"/></svg>' % (gid, gid, PLAY_PATH))
+
+
+def logo_html(gid):
+    l1, l2 = B.split(" ", 1)   # "Nederland" / "IPTV One"
+    return ('<a class="logo" href="/" aria-label="%s">%s<span class="lt"><span class="l1">%s</span><span class="l2">%s</span></span></a>'
+            % (esc(B), mark_svg(gid), esc(l1), esc(l2)))
 
 
 # ---------------------------------------------------------------- shared sections
@@ -829,14 +844,14 @@ def page(path, title, desc, body, ld=(), og_img="home_hero"):
 {lds}
 </head>
 <body>
-<header class="hd"><div class="wrap"><a class="logo" href="/">{MARK_SVG}{esc(B)}</a>
+<header class="hd"><div class="wrap">{logo_html("lgh")}
 <nav class="nav" aria-label="Hoofdmenu">{nav}</nav><a class="btn btn-p hd-cta" href="{WA_TRIAL}" target="_blank" rel="noopener">{BTN_WA_ICON}<span class="hd-cta-t">Gratis proef 24 uur</span></a>
 <button class="burger" aria-label="Menu" aria-expanded="false">☰</button></div></header>
 <main>
 {body}
 </main>
 <footer class="ft"><div class="wrap"><div class="cols">
-<div><a class="logo" href="/">{MARK_SVG}{esc(B)}</a><p style="margin-top:16px">IPTV-abonnement voor Nederland: {CH} zenders, {VOD} films en series en een gratis proef van 24&nbsp;uur via WhatsApp. Geen contract, geen verborgen kosten, geen automatische verlenging.</p>
+<div>{logo_html("lgf")}<p style="margin-top:16px">IPTV-abonnement voor Nederland: {CH} zenders, {VOD} films en series en een gratis proef van 24&nbsp;uur via WhatsApp. Geen contract, geen verborgen kosten, geen automatische verlenging.</p>
 <div class="btns"><a class="btn btn-ft" href="{WA_TRIAL}" target="_blank" rel="noopener">{BTN_WA_ICON}WhatsApp</a></div></div>
 <div><h3>De site</h3>{fnav}<a href="/apparaten/">Apparaten en IPTV box</a></div>
 <div><h3>Juridisch</h3>{flegal}</div>
