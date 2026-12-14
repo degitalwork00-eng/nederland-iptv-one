@@ -92,6 +92,12 @@ WA_INFO = wa("Hallo, ik heb een vraag over %s." % B)
 WA_LIST = wa("Hallo, kunnen jullie mij de volledige zenderlijst van %s sturen?" % B)
 WA_HELP = wa("Hallo, mijn IPTV werkt niet meer. Mijn apparaat en app: ")
 WA_ORDER = wa("Hallo, ik wil een abonnement bestellen bij %s. Mijn apparaat: " % B)
+# WhatsApp choice popup (owner, 2026-12-14): 4 options, each with its own prefilled Dutch message
+WAM_TRIAL = wa("Hallo, ik wil graag informatie over %s en de gratis proef van 24 uur. Mijn apparaat: " % B)
+WAM_ORDER = wa("Hallo, ik wil een abonnement bestellen of verlengen bij %s. Mijn apparaat: " % B)
+WAM_ACCESS = wa("Hallo, ik ben al klant van %s en heb hulp nodig met mijn toegang (verbindingsprobleem of codes kwijt). Mijn apparaat en app: " % B)
+WAM_REQ = wa("Hallo, ik ben al klant van %s en wil een film of serie aanvragen of een bug melden: " % B)
+WA_BARE = "https://wa.me/%s" % WA
 
 
 # Responsive images: same Unsplash photo at 480/800/1200 px (q=80); src stays the 1200 px URL as fallback.
@@ -505,6 +511,42 @@ td b{color:var(--txt)}
 .tbar .btn{width:100%;min-height:50px;border-radius:999px;font-size:1rem;gap:.5em}
 .ft{padding-bottom:calc(102px + env(safe-area-inset-bottom))}}
 @media(max-width:768px){.wa-f{display:none}}
+/* WhatsApp choice popup (owner, 2026-12-14): glass dialog, centred on desktop, bottom sheet on mobile */
+html.wam-on{overflow:hidden}
+html.wam-on .tbar,html.wam-on .wa-f{visibility:hidden}
+.wam{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px}
+.wam[hidden]{display:none}
+.wam-bd{position:absolute;inset:0;background:rgba(6,5,4,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:wamf .22s ease both}
+.wam-p{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain;padding:22px 22px 20px;border-radius:20px;color:var(--txt);
+background:linear-gradient(160deg,rgba(255,244,232,.07),transparent 38%),linear-gradient(180deg,rgba(30,24,20,.86),rgba(16,13,11,.92));
+border:1px solid rgba(255,214,184,.3);border-top-color:rgba(255,240,226,.6);border-bottom-color:rgba(var(--or-rgb),.28);
+-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+box-shadow:0 30px 80px -24px rgba(0,0,0,.9),0 0 60px -18px rgba(var(--or-rgb),.45),inset 0 1px 0 rgba(255,246,236,.45),inset 0 18px 24px -22px rgba(255,236,218,.28);animation:wamz .26s cubic-bezier(.2,.8,.2,1) both}
+.wam-hd{display:flex;align-items:center;gap:12px;padding-right:44px}
+.wam-hd svg{width:40px;height:40px;flex:none;border-radius:23%;box-shadow:0 0 12px rgba(var(--or-rgb),.4)}
+.wam-b{display:block;font-family:var(--fh);font-stretch:75%;font-weight:900;font-size:1.08rem;letter-spacing:.02em;line-height:1.15}
+.wam-s{display:flex;align-items:center;gap:7px;margin-top:3px;font-size:.82rem;color:#d9d0c8}
+.wam-s i{width:8px;height:8px;border-radius:50%;background:#25D366;box-shadow:0 0 0 3px rgba(37,211,102,.22);flex:none}
+.wam-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.wam-x:hover{background:rgba(255,255,255,.14)}
+.wam-x:focus-visible,.wam-o:focus-visible{outline:2px solid var(--or-txt);outline-offset:2px}
+.wam h2{margin:20px 0 4px;font-size:1.55rem;line-height:1.1;color:#fff}
+.wam-sub{margin:0;color:#d9d0c8;font-size:.92rem;line-height:1.5}
+.wam-l{margin:18px 0 8px;color:var(--or-txt);font-size:.74rem;font-weight:800;letter-spacing:.16em}
+.wam-o{display:flex;align-items:center;gap:12px;padding:12px 12px;margin-top:8px;border-radius:14px;text-decoration:none;color:#fff;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);transition:border-color .15s,background .15s}
+.wam-o:hover{border-color:rgba(var(--or-rgb),.7);background:rgba(var(--or-rgb),.1);color:#fff}
+.wam-ic{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;background:rgba(var(--or-rgb),.14);border:1px solid rgba(var(--or-rgb),.38);color:var(--or-txt)}
+.wam-ic svg{width:20px;height:20px}
+.wam-t{flex:1;min-width:0;font-weight:700;font-size:.95rem;line-height:1.3}
+.wam-t small{display:block;margin-top:2px;font-weight:400;font-size:.8rem;color:#cfc6be}
+.wam-ar{flex:none;color:var(--or-txt);font-weight:800;font-size:1.1rem}
+@keyframes wamf{from{opacity:0}}
+@keyframes wamz{from{opacity:0;transform:translateY(10px) scale(.97)}}
+@keyframes wamu{from{transform:translateY(100%)}}
+@media(max-width:768px){.wam{align-items:flex-end;padding:0}
+.wam-p{max-width:none;border-radius:20px 20px 0 0;border-bottom:0;max-height:92vh;max-height:92dvh;padding:20px max(16px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));animation-name:wamu}}
+@media(max-width:360px){.wam h2{font-size:1.35rem}.wam-o{gap:10px;padding:11px 10px}.wam-ic{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){.wam-bd,.wam-p{animation:none}}
 @media(prefers-reduced-motion:reduce){.wa-f::before{animation:none}.tbar{transition:none;transform:none}}
 """
 
@@ -877,10 +919,58 @@ def page(path, title, desc, body, ld=(), og_img="home_hero"):
 </div></footer>
 <div class="tbar"><a class="btn btn-wa" href="{WA_TRIAL}" target="_blank" rel="noopener">{BTN_WA_ICON}24 uur gratis testen</a></div>
 <a class="wa-f" href="{WA_INFO}" target="_blank" rel="noopener" aria-label="Neem contact op met {esc(B)} via WhatsApp">{WA_SVG}</a>
-<script>{JS}{JS_WAF}{JS_COUNT if home else ""}{JS_SEL if 'class="plans' in body else ""}{JS_TOG if 'class="anchor tierb"' in body else ""}</script>
+{wam_html(path)}
+<script>{JS}{JS_WAF}{JS_WAM}{JS_COUNT if home else ""}{JS_SEL if 'class="plans' in body else ""}{JS_TOG if 'class="anchor tierb"' in body else ""}</script>
 </body>
 </html>'''
 
+
+# ---- WhatsApp choice popup (owner, 2026-12-14)
+WAM_ICONS = {
+    "info": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg>',
+    "order": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>',
+    "access": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M14 9l2 2"/></svg>',
+    "req": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></svg>',
+}
+WAM_OPTS = [("VOOR JE ABONNEMENT", [("info", "Informatie / Gratis proef 24 uur", "", WAM_TRIAL), ("order", "Bestellen / Verlengen", "", WAM_ORDER)]),
+            ("AL KLANT", [("access", "Hulp met mijn toegang", "Verbindingsprobleem, codes kwijt...", WAM_ACCESS), ("req", "Film/serie aanvragen of bug melden", "", WAM_REQ)])]
+LEGAL_PATHS = {u for u, _ in LEGAL}
+
+
+def wam_html(path):
+    rows = ""
+    for label, opts in WAM_OPTS:
+        rows += f'<p class="wam-l">{label}</p>'
+        for ic, t, sub, href in opts:
+            rows += (f'<a class="wam-o" href="{href}" target="_blank" rel="noopener"><span class="wam-ic">{WAM_ICONS[ic]}</span>'
+                     f'<span class="wam-t">{esc(t)}{"<small>" + esc(sub) + "</small>" if sub else ""}</span><span class="wam-ar" aria-hidden="true">→</span></a>')
+    auto = "0" if path in LEGAL_PATHS else "1"
+    return (f'<div class="wam" id="wam" hidden data-auto="{auto}"><div class="wam-bd"></div>'
+            f'<div class="wam-p" role="dialog" aria-modal="true" aria-labelledby="wam-t" aria-describedby="wam-d">'
+            f'<button class="wam-x" type="button" aria-label="Sluiten">×</button>'
+            f'<div class="wam-hd">{mark_svg("lgm")}<div><span class="wam-b">{esc(B)}</span><span class="wam-s"><i aria-hidden="true"></i>Support via WhatsApp 24/7</span></div></div>'
+            f'<h2 id="wam-t">Hoe kunnen we je helpen?</h2><p class="wam-sub" id="wam-d">Kies een optie om direct met de juiste service te chatten.</p>'
+            f'{rows}</div></div>')
+
+
+# links that open the popup instead of WhatsApp (pricing-card "Bestellen via WhatsApp" links are NOT in this list and stay direct)
+WAM_HREFS = [WA_TRIAL, WA_INFO, WA_BARE]
+JS_WAM = ("(function(){var m=document.getElementById('wam');if(!m)return;var H=" + json.dumps(WAM_HREFS) + ",ret=null,K='nlwam';"
+          "function ss(v){try{if(v)sessionStorage.setItem(K,'1');return sessionStorage.getItem(K)==='1'}catch(e){return false}}"
+          "function foc(){return [].slice.call(m.querySelectorAll('a[href],button')).filter(function(e){return e.offsetParent!==null})}"
+          "function open(from){if(!m.hidden)return;ret=from||document.activeElement;m.hidden=false;document.documentElement.classList.add('wam-on');var f=m.querySelector('.wam-o');f&&f.focus({preventScroll:true})}"
+          "function close(){if(m.hidden)return;m.hidden=true;document.documentElement.classList.remove('wam-on');ss(1);if(ret&&ret.focus)ret.focus({preventScroll:true});ret=null}"
+          "window.wamOpen=open;"
+          "document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest('a[href]');"
+          "if(!a||m.contains(a)||H.indexOf(a.getAttribute('href'))<0)return;e.preventDefault();open(a)});"
+          "m.querySelector('.wam-x').addEventListener('click',close);m.querySelector('.wam-bd').addEventListener('click',close);"
+          "[].forEach.call(m.querySelectorAll('.wam-o'),function(o){o.addEventListener('click',function(){setTimeout(close,0)})});"
+          "document.addEventListener('keydown',function(e){if(m.hidden)return;if(e.key==='Escape'){e.preventDefault();close();return}"
+          "if(e.key==='Tab'){var f=foc(),a=f[0],z=f[f.length-1];if(!m.contains(document.activeElement)){e.preventDefault();a.focus();return}"
+          "if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});"
+          "if(m.dataset.auto==='1'&&!ss()){var t=0;function chk(){if(t)return;var d=document.documentElement,mx=d.scrollHeight-innerHeight;"
+          "if(mx>0&&scrollY/mx>=.7){t=1;removeEventListener('scroll',chk);if(!ss()&&m.hidden){ss(1);open(null)}}}addEventListener('scroll',chk,{passive:true})}"
+          "})();")
 
 PAGES = []
 
