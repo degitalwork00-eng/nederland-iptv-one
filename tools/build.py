@@ -223,7 +223,7 @@ p+p{margin-top:.8em}
 .logo .l1{font-weight:900;font-size:1.25rem;letter-spacing:.05em;color:#fff}
 .logo .l2{font-weight:800;font-size:.9rem;letter-spacing:.58em;color:var(--or-txt)}
 .logo:hover{color:var(--txt)}
-.logo svg{width:40px;height:40px;flex:none}
+.logo svg{width:40px;height:40px;flex:none;border-radius:23%;box-shadow:0 0 14px rgba(var(--or-rgb),.42),0 0 3px rgba(var(--or-rgb),.35)}
 .logo{min-width:0}
 .nav{display:flex;gap:4px;align-items:center;margin-left:auto}
 .nav a{color:var(--mut);padding:10px 10px;font-weight:700;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;text-decoration:none}
@@ -538,11 +538,16 @@ WA_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 
 PLAY_PATH = "M25 18.6v26.8a2.2 2.2 0 0 0 3.3 1.9l21.4-13.4a2.2 2.2 0 0 0 0-3.8L28.3 16.7A2.2 2.2 0 0 0 25 18.6z"
 
 
+MARK_BODY = ('<defs><linearGradient id="{g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7D1F"/><stop offset="1" stop-color="#FF5F00"/></linearGradient>'
+             '<linearGradient id="{g}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#211a16"/><stop offset="1" stop-color="#0d0b0a"/></linearGradient></defs>'
+             '<rect x="2.25" y="2.25" width="59.5" height="59.5" rx="14.5" fill="url(#{g}d)" stroke="url(#{g})" stroke-width="4.5"/>'
+             '<path d="' + PLAY_PATH + '" fill="url(#{g})"/>')
+
+
 def mark_svg(gid):
-    # gid: unique gradient id per instance (header + footer share a page)
-    return ('<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="%s" x1="0" y1="0" x2="0" y2="1">'
-            '<stop offset="0" stop-color="#FF7D1F"/><stop offset="1" stop-color="#FF5F00"/></linearGradient></defs>'
-            '<rect width="64" height="64" rx="15" fill="url(#%s)"/><path d="%s" fill="#1a0b00"/></svg>' % (gid, gid, PLAY_PATH))
+    # App-icon mark (owner, 2026-12-14): dark fill, orange gradient border, orange gradient play triangle.
+    # gid: unique gradient id per instance (header + footer share a page). Static glow comes from CSS.
+    return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' + MARK_BODY.format(g=gid) + '</svg>'
 
 
 def logo_html(gid):
