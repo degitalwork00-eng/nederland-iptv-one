@@ -300,6 +300,14 @@ p+p{margin-top:.8em}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
 .card p{color:var(--mut)}
 .cat{border-top:4px solid var(--or)}
+/* /zenders/ category photos + channel chips (owner, 2026-12-14) */
+.cat-pic{display:flex;flex-direction:column;overflow:hidden}
+.cat-im{display:block;width:calc(100% + 56px);max-width:none;height:auto;aspect-ratio:3/2;object-fit:cover;margin:-28px -28px 22px;border-radius:calc(var(--r) - 2px) calc(var(--r) - 2px) 0 0}
+.sec.sec-chan{padding-top:0}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0}
+.chips li{padding:.55em 1.05em;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(var(--or-rgb),.38);color:#fff;font-weight:700;font-size:.95rem;line-height:1.2;white-space:nowrap}
+.chips-end{margin-top:22px;color:var(--mut)}
+.chips-end a{color:var(--or-txt);font-weight:700}
 a.card{color:var(--txt);text-decoration:none;position:relative;padding-right:46px;transition:border-color .15s,background .15s}
 a.card::after{content:"→";position:absolute;right:20px;top:22px;color:var(--or-txt);font-weight:800;font-size:1.2rem}
 a.card:hover{border-color:var(--or);background:var(--card2);color:var(--txt)}
@@ -1224,7 +1232,26 @@ cat = [("Nederlandse zenders", "Algemene en thematische zenders uit Nederland.")
        ("Kinderen", "Zenders voor kinderen en de hele familie."),
        ("Documentaires", "Natuur, geschiedenis en wetenschap."),
        ("Internationaal", "Zenders uit andere landen en in andere talen.")]
-cat_cards = "".join(f'<div class="card cat"><h3>{a}</h3><p>{b}</p></div>' for a, b in cat)
+# category images (owner, 2026-12-14): self-hosted 1200x800 WebP + 480/800 variants, alt texts as given by the owner
+CAT_IMG = {"Nederlandse zenders": ("nederlandse-zenders", "IPTV zenders Nederland: Nederlandse zenders kijken"),
+           "Sport": ("sport", "IPTV zenders sport: voetbal live kijken"),
+           "Films": ("films", "IPTV zenders films: films kijken in bioscoopsfeer"),
+           "Series": ("series", "IPTV zenders series: series kijken op de bank"),
+           "Nieuws": ("nieuws", "IPTV zenders nieuws: nieuws live volgen"),
+           "Kinderen": ("kinderen", "IPTV zenders kinderen: kinderzenders voor het hele gezin"),
+           "Documentaires": ("documentaires", "IPTV zenders documentaires: natuurdocumentaires kijken"),
+           "Internationaal": ("internationaal", "IPTV zenders internationaal: zenders uit andere landen")}
+SZ_CAT = "(max-width: 480px) calc(100vw - 46px), (max-width: 900px) calc(50vw - 32px), (max-width: 1200px) calc(25vw - 25px), 276px"   # /zenders/ category cards (g4, gap 16)
+def cat_img(name):
+    f, alt = CAT_IMG[name]
+    srcset = ", ".join(["/assets/%s-%d.webp %dw" % (f, w, w) for w in (480, 800)] + ["/assets/%s.webp 1200w" % f])
+    return ('<img class="cat-im" src="/assets/%s.webp" srcset="%s" sizes="%s" alt="%s" width="1200" height="800" loading="lazy" decoding="async">'
+            % (f, srcset, SZ_CAT, esc(alt)))
+cat_cards = "".join(f'<div class="card cat cat-pic">{cat_img(a)}<h3>{a}</h3><p>{b}</p></div>' for a, b in cat)
+# channel names (owner confirmed 2026-12-14: all Dutch + international channels included; names as text only, never logos)
+CHANNELS = ["NPO 1", "NPO 2", "NPO 3", "RTL 4", "RTL 5", "RTL 7", "RTL 8", "SBS6", "Net5", "Veronica",
+            "Ziggo Sport", "ESPN", "Eurosport", "Discovery Channel", "National Geographic", "BBC", "CNN"]
+chan_chips = "".join(f"<li>{esc(c)}</li>" for c in CHANNELS)
 zen_faq = [
     ("Hoeveel IPTV zenders krijg ik?",
      f"Het abonnement geeft toegang tot {CH} zenders en {VOD} films en series."),
@@ -1239,8 +1266,12 @@ zen_body = (
          f"{CH} zenders en {VOD} films en series, ingedeeld in duidelijke categorieën. Zo weet je wat je in 2027 kunt verwachten voordat je bestelt.",
          crumb="Zenders")
     + section(f'''<span class="kicker">Categorieën</span><h2>De IPTV zenders per categorie</h2>
-<p class="lead">We noemen hier geen losse zenders of competities zonder bevestiging. Wil je zeker weten dat jouw zender erbij zit, vraag het ons dan of test het tijdens de proef.</p>
+<p class="lead">Alle bekende Nederlandse zenders en duizenden internationale zenders, overzichtelijk ingedeeld per categorie. Wil je zeker weten dat jouw zender erbij zit, vraag het ons dan of test het tijdens de gratis proef van 24&nbsp;uur.</p>
 <div class="g4" style="margin-top:24px">{cat_cards}</div>''')
+    + f'''<section class="sec sec-chan"><div class="wrap"><span class="kicker">Zenders</span><h2>Nederlandse en internationale zenders</h2>
+<p class="lead">Alle bekende Nederlandse zenders zitten erbij, aangevuld met duizenden internationale zenders. Een greep uit het aanbod:</p>
+<ul class="chips" role="list">{chan_chips}</ul>
+<p class="chips-end">… en duizenden internationale zenders uit alle landen. <a href="{WA_LIST}" target="_blank" rel="noopener">Vraag de volledige zenderlijst op via WhatsApp</a>.</p></div></section>'''
     + split('''<span class="kicker">Films en series</span><h2>Films en series op aanvraag</h2>
 <p>Naast live zenders krijg je een bibliotheek met films en series die je kijkt wanneer jij wilt, op tv, smartphone, tablet of computer.</p>''',
             "living_lights", "Gezellige woonkamer bij avond met lichtslingers, televisie aan met een film met ondertiteling", alt=True)

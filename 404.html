@@ -140,6 +140,14 @@ p+p{margin-top:.8em}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
 .card p{color:var(--mut)}
 .cat{border-top:4px solid var(--or)}
+/* /zenders/ category photos + channel chips (owner, 2026-12-14) */
+.cat-pic{display:flex;flex-direction:column;overflow:hidden}
+.cat-im{display:block;width:calc(100% + 56px);max-width:none;height:auto;aspect-ratio:3/2;object-fit:cover;margin:-28px -28px 22px;border-radius:calc(var(--r) - 2px) calc(var(--r) - 2px) 0 0}
+.sec.sec-chan{padding-top:0}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0}
+.chips li{padding:.55em 1.05em;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(var(--or-rgb),.38);color:#fff;font-weight:700;font-size:.95rem;line-height:1.2;white-space:nowrap}
+.chips-end{margin-top:22px;color:var(--mut)}
+.chips-end a{color:var(--or-txt);font-weight:700}
 a.card{color:var(--txt);text-decoration:none;position:relative;padding-right:46px;transition:border-color .15s,background .15s}
 a.card::after{content:"→";position:absolute;right:20px;top:22px;color:var(--or-txt);font-weight:800;font-size:1.2rem}
 a.card:hover{border-color:var(--or);background:var(--card2);color:var(--txt)}
