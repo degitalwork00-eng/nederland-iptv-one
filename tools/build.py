@@ -535,7 +535,8 @@ JS = "(function(){var h=document.querySelector('.hd');function s(){h.classList.t
 WA_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2zm5.8 14.13c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82s.7-2 .95-2.27c.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.56.8 1.94.87 2.08.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>')
 
 # Logo (owner, 2026-12-14): minimal two-line logo. Mark = favicon: rounded orange-gradient tile with a dark play triangle.
-PLAY_PATH = "M25 18.6v26.8a2.2 2.2 0 0 0 3.3 1.9l21.4-13.4a2.2 2.2 0 0 0 0-3.8L28.3 16.7A2.2 2.2 0 0 0 25 18.6z"
+# play triangle centred optically: bounding box centre 1.5/64 right of the tile centre (owner, 2026-12-14)
+PLAY_PATH = "M20.6 18.6v26.8a2.2 2.2 0 0 0 3.3 1.9l21.4-13.4a2.2 2.2 0 0 0 0-3.8L23.9 16.7A2.2 2.2 0 0 0 20.6 18.6z"
 
 
 MARK_BODY = ('<defs><linearGradient id="{g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7D1F"/><stop offset="1" stop-color="#FF5F00"/></linearGradient>'
