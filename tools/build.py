@@ -96,7 +96,7 @@ WA_ORDER = wa("Hallo, ik wil een abonnement bestellen bij %s. Mijn apparaat: " %
 WAM_TRIAL = wa("Hallo, ik wil graag informatie over %s en de gratis proef van 24 uur. Mijn apparaat: " % B)
 WAM_ORDER = wa("Hallo, ik wil een abonnement bestellen of verlengen bij %s. Mijn apparaat: " % B)
 WAM_ACCESS = wa("Hallo, ik ben al klant van %s en heb hulp nodig met mijn toegang (verbindingsprobleem of codes kwijt). Mijn apparaat en app: " % B)
-WAM_REQ = wa("Hallo, ik ben al klant van %s en wil een film of serie aanvragen of een bug melden: " % B)
+WAM_BUG = wa("Hallo, ik ben al klant van %s en wil een bug melden: " % B)
 WA_BARE = "https://wa.me/%s" % WA
 
 
@@ -930,10 +930,10 @@ WAM_ICONS = {
     "info": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg>',
     "order": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>',
     "access": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M14 9l2 2"/></svg>',
-    "req": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></svg>',
+    "bug": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="8" height="12" rx="4"/><path d="M9.5 7.5 8 5M14.5 7.5 16 5M12 11v8M8 11H4M16 11h4M8 15.5l-3.5 1.5M16 15.5l3.5 1.5M8.5 9 5 7.5M15.5 9 19 7.5"/></svg>',
 }
 WAM_OPTS = [("VOOR JE ABONNEMENT", [("info", "Informatie / Gratis proef 24 uur", "", WAM_TRIAL), ("order", "Bestellen / Verlengen", "", WAM_ORDER)]),
-            ("AL KLANT", [("access", "Hulp met mijn toegang", "Verbindingsprobleem, codes kwijt...", WAM_ACCESS), ("req", "Film/serie aanvragen of bug melden", "", WAM_REQ)])]
+            ("AL KLANT", [("access", "Hulp met mijn toegang", "Verbindingsprobleem, codes kwijt...", WAM_ACCESS), ("bug", "Bug melden", "", WAM_BUG)])]
 LEGAL_PATHS = {u for u, _ in LEGAL}
 
 
