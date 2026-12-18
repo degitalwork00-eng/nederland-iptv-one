@@ -175,7 +175,10 @@ NAV = [
     ("/installatie/", "Installatie"),
     ("/proefabonnement/", "Proef"),
     ("/faq/", "FAQ"),
+    ("/blog/", "Blog"),
 ]
+# Keep the empty blog out of search and the sitemap until the first post.
+NOINDEX = {"/blog/"}
 # Header menu: "Beste IPTV" intentionally left out (owner, 2026-12-14); it stays in the footer (fnav uses NAV) and is reached via body links.
 NAV_HEADER = [(u, n) for u, n in NAV if u != "/beste-iptv-nederland/"]
 LEGAL = [
@@ -883,7 +886,7 @@ def page(path, title, desc, body, ld=(), og_img="home_hero"):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{BASE}{path}">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="{'noindex' if path in NOINDEX else 'index'},follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="{esc(B)}">
@@ -1650,6 +1653,18 @@ write("/faq/", page("/faq/",
       "Hoe werkt IPTV? Wat te doen als IPTV of IPTV Smarters Pro niet meer werkt, IPTV met VPN, en wanneer is IPTV legaal? Alle antwoorden.",
       faq_body, ld=[crumbs_ld("/faq/", "FAQ"), faq_ld(faq_main)], og_img="remote_film"))
 
+# ================================================================ BLOG
+blog_body = f'''<section class="sec"><div class="wrap">
+<nav class="crumb" aria-label="Kruimelpad"><a href="/">Home</a> › Blog</nav>
+<h1 style="font-size:clamp(2rem,5vw,3.4rem)">De blog van {esc(B)}</h1>
+<p class="lead" style="margin-top:12px">Praktische tips om IPTV in te stellen en tv te kijken op je televisie, telefoon of tablet.</p>
+<div class="card" style="margin-top:28px;max-width:760px;border-top:4px solid var(--or)">
+<p>De eerste artikelen verschijnen binnenkort. Bekijk alvast <a href="/tarieven/">onze tarieven</a> of <a href="/proefabonnement/">probeer IPTV 24 uur gratis</a>.</p>
+</div></div></section>'''
+write("/blog/", page("/blog/", f"Blog met IPTV-tips | {B}",
+      f"Op de blog van {B} vind je binnenkort tips over de installatie van IPTV en tv-kijken op verschillende apparaten.",
+      blog_body, ld=[crumbs_ld("/blog/", "Blog")]))
+
 # ================================================================ LEGAL (values from site-config.json only; missing = visible marker)
 TODO = '<span class="todo">[Nog aan te vullen door de eigenaar]</span>'
 
@@ -1710,6 +1725,8 @@ prio = {"/": "1.0", "/tarieven/": "0.9", "/beste-iptv-nederland/": "0.9", "/inst
         "/proefabonnement/": "0.8", "/iptv-totaal/": "0.8", "/apparaten/": "0.7", "/faq/": "0.7"}
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for pth in PAGES:
+    if pth in NOINDEX:
+        continue
     sm.append(f"<url><loc>{BASE}{pth}</loc><lastmod>{TODAY}</lastmod><priority>{prio.get(pth, '0.3')}</priority></url>")
 sm.append("</urlset>")
 open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm) + "\n")
