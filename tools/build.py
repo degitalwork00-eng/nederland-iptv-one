@@ -121,12 +121,11 @@ def img(pid, alt, cls="", eager=False, sizes=SZ_FULL):
 
 
 
-# Homepage hero background (owner, 2026-12-13): cinematic TV montage supplied by the owner, self-hosted WebP in 3 widths.
-HERO_HOME_IMG = "/assets/hero-cinematic-%d.webp"
-HERO_HOME_ALT = ("Filmische collage van tv-beelden: futuristische stad, juichend stadionpubliek, raceauto op een nat circuit, "
-                 "leeuwen op de savanne, een tenniswedstrijd en een getekende familie in het bos")
-HERO_HOME_MOBILE = "/assets/hero-cinematic-mobile-%d.webp"   # owner's 1080x1620 portrait version, phones/tablets <=768px (2026-12-13)
-HERO_HOME_OG = "/assets/og-hero-cinematic.jpg"   # 1200x630 JPEG crop of the same image (WhatsApp previews do not reliably show WebP)
+# Homepage hero background: Dutch canal-side living room, served in responsive WebP sizes.
+HERO_HOME_IMG = "/assets/hero-canal-evening-%d.webp"
+HERO_HOME_ALT = "Donkere woonkamer met televisie en uitzicht op Amsterdamse grachtenpanden bij avond"
+HERO_HOME_MOBILE = "/assets/hero-canal-evening-mobile-%d.webp"   # Portrait crop for phones and tablets (<=768px)
+HERO_HOME_OG = "/assets/og-hero-cinematic.jpg"   # Existing social-share JPEG; kept separate from the visible homepage hero.
 
 
 def hero_home_img():
