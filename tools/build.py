@@ -1658,6 +1658,7 @@ blog_body = f'''<section class="sec"><div class="wrap">
 <nav class="crumb" aria-label="Kruimelpad"><a href="/">Home</a> › Blog</nav>
 <h1 style="font-size:clamp(2rem,5vw,3.4rem)">De blog van {esc(B)}</h1>
 <p class="lead" style="margin-top:12px">Praktische tips om IPTV in te stellen en tv te kijken op je televisie, telefoon of tablet.</p>
+<img src="/blog/iptv-kijken-nederland.png" width="2172" height="724" fetchpriority="high" alt="Televisie en tablet met een zenderoverzicht, een IPTV-box en een afstandsbediening in een Amsterdamse woonkamer" style="display:block;width:100%;height:auto;border-radius:var(--r);margin-top:24px">
 <div class="card" style="margin-top:28px;max-width:760px;border-top:4px solid var(--or)">
 <h2 style="font-size:1.65rem"><a href="/blog/iptv-kastje/">IPTV-kastje kopen? Zo kies je de beste IPTV-box in 2027</a></h2>
 <p>Vergelijk Formuler, Google TV en Apple TV en ontdek wanneer je zonder kastje kunt kijken.</p>
@@ -1665,7 +1666,7 @@ blog_body = f'''<section class="sec"><div class="wrap">
 </div></div></section>'''
 write("/blog/", page("/blog/", f"Blog met IPTV-tips | {B}",
       f"Op de blog van {B} vind je tips over de installatie van IPTV en tv-kijken op verschillende apparaten.",
-      blog_body, ld=[crumbs_ld("/blog/", "Blog")]))
+      blog_body, og_img="/blog/iptv-kijken-nederland.png", ld=[crumbs_ld("/blog/", "Blog")]))
 
 post_path = "/blog/iptv-kastje/"
 with open(os.path.join(ROOT, "tools", "iptv-kastje.html"), encoding="utf-8") as src:
