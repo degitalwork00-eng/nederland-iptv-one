@@ -121,10 +121,10 @@ def img(pid, alt, cls="", eager=False, sizes=SZ_FULL):
 
 
 
-# Homepage hero background: Dutch canal-side living room, served in responsive WebP sizes.
-HERO_HOME_IMG = "/assets/hero-canal-evening-%d.webp"
-HERO_HOME_ALT = "Donkere woonkamer met televisie en uitzicht op Amsterdamse grachtenpanden bij avond"
-HERO_HOME_MOBILE = "/assets/hero-canal-evening-mobile-%d.webp"   # Portrait crop for phones and tablets (<=768px)
+# Homepage hero background: Illustrated IPTV player interface, served in responsive WebP sizes.
+HERO_HOME_IMG = "/assets/hero-iptv-interface-%d.webp"
+HERO_HOME_ALT = "Illustratie van een IPTV-speler met live sport, tv-kanalen en een elektronische programmagids"
+HERO_HOME_MOBILE = "/assets/hero-iptv-interface-mobile-%d.webp"   # Portrait crop for phones and tablets (<=768px)
 HERO_HOME_OG = "/assets/og-hero-cinematic.jpg"   # Existing social-share JPEG; kept separate from the visible homepage hero.
 
 
