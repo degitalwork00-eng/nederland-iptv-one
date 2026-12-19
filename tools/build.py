@@ -176,8 +176,7 @@ NAV = [
     ("/faq/", "FAQ"),
     ("/blog/", "Blog"),
 ]
-# Keep the empty blog out of search and the sitemap until the first post.
-NOINDEX = {"/blog/"}
+NOINDEX = set()
 # Header menu: "Beste IPTV" intentionally left out (owner, 2026-12-14); it stays in the footer (fnav uses NAV) and is reached via body links.
 NAV_HEADER = [(u, n) for u, n in NAV if u != "/beste-iptv-nederland/"]
 LEGAL = [
@@ -978,6 +977,8 @@ PAGES = []
 
 
 def write(path, html_text):
+    if path in ("/installatie/", "/apparaten/"):
+        html_text = html_text.replace("</main>", '<aside class="wrap card" style="margin:24px auto"><a href="/blog/iptv-kastje/" style="color:var(--or-txt)">IPTV-kastje aansluiten? Bekijk de koopgids en het stappenplan →</a></aside>\n</main>')
     d = os.path.join(ROOT, path.strip("/"))
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html_text)
@@ -1658,11 +1659,21 @@ blog_body = f'''<section class="sec"><div class="wrap">
 <h1 style="font-size:clamp(2rem,5vw,3.4rem)">De blog van {esc(B)}</h1>
 <p class="lead" style="margin-top:12px">Praktische tips om IPTV in te stellen en tv te kijken op je televisie, telefoon of tablet.</p>
 <div class="card" style="margin-top:28px;max-width:760px;border-top:4px solid var(--or)">
-<p>De eerste artikelen verschijnen binnenkort. Bekijk alvast <a href="/tarieven/">onze tarieven</a> of <a href="/proefabonnement/">probeer IPTV 24 uur gratis</a>.</p>
+<h2 style="font-size:1.65rem"><a href="/blog/iptv-kastje/">IPTV-kastje kopen? Zo kies je de beste IPTV-box in 2027</a></h2>
+<p>Vergelijk Formuler, Google TV en Apple TV en ontdek wanneer je zonder kastje kunt kijken.</p>
+<a style="color:var(--or-txt)" href="/blog/iptv-kastje/">Lees de koopgids →</a>
 </div></div></section>'''
 write("/blog/", page("/blog/", f"Blog met IPTV-tips | {B}",
-      f"Op de blog van {B} vind je binnenkort tips over de installatie van IPTV en tv-kijken op verschillende apparaten.",
+      f"Op de blog van {B} vind je tips over de installatie van IPTV en tv-kijken op verschillende apparaten.",
       blog_body, ld=[crumbs_ld("/blog/", "Blog")]))
+
+post_path = "/blog/iptv-kastje/"
+with open(os.path.join(ROOT, "tools", "iptv-kastje.html"), encoding="utf-8") as src:
+    post_body = src.read().replace("{{WA}}", WA).replace("Nederland IPTV One", esc(B))
+post_ld = json.loads(r'''[{"@context":"https://schema.org","@type":"Article","headline":"IPTV-kastje kopen? Zo kies je de beste IPTV-box in 2027","description":"Een IPTV-kastje kopen? Vergelijk de beste IPTV-boxen voor 2027, ontdek welke functies belangrijk zijn en lees hoe je IPTV met of zonder kastje kijkt.","datePublished":"2026-12-19","mainEntityOfPage":"https://nederlandiptvone.online/blog/iptv-kastje/","image":"https://nederlandiptvone.online/blog/iptv-kastje/aansluiten.svg","author":{"@type":"Organization","name":"Nederland IPTV One","url":"https://nederlandiptvone.online/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nederlandiptvone.online/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nederlandiptvone.online/blog/"},{"@type":"ListItem","position":3,"name":"IPTV-kastje","item":"https://nederlandiptvone.online/blog/iptv-kastje/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wat is het beste IPTV-kastje voor Nederland?","acceptedAnswer":{"@type":"Answer","text":"Dat hangt af van je kijkgedrag. Een Formuler-ontvanger kan interessant zijn voor live televisie, terwijl de Google TV Streamer en Apple TV 4K geschikt kunnen zijn voor verschillende streamingdiensten."}},{"@type":"Question","name":"Heb je een speciaal kastje nodig voor IPTV?","acceptedAnswer":{"@type":"Answer","text":"Nee. Wanneer je televisie een geschikte IPTV-app ondersteunt, kun je rechtstreeks via je Smart TV kijken."}},{"@type":"Question","name":"Kan ik een IPTV-kastje kopen bij MediaMarkt of bol?","acceptedAnswer":{"@type":"Answer","text":"Bij elektronicawinkels en webwinkels kun je zoeken naar mediaspelers en Android TV-boxen. Controleer de actuele beschikbaarheid, fabrikant, softwareondersteuning en compatibiliteit voordat je bestelt."}},{"@type":"Question","name":"Kan ik IPTV kijken zonder abonnement?","acceptedAnswer":{"@type":"Answer","text":"Je kunt zonder betaald televisieabonnement gebruikmaken van beschikbare gratis en legaal aangeboden streams. Voor betaalde televisiepakketten heb je de bijbehorende toegangsrechten nodig."}},{"@type":"Question","name":"Werkt een IPTV-box op iedere televisie?","acceptedAnswer":{"@type":"Answer","text":"De meeste moderne mediaspelers werken met televisies die over een geschikte HDMI-aansluiting beschikken. Controleer bij oudere televisies ook de ondersteunde beeldresoluties."}},{"@type":"Question","name":"Kan ik mijn IPTV-kastje via wifi gebruiken?","acceptedAnswer":{"@type":"Answer","text":"Ja, wanneer het apparaat wifi ondersteunt. Bij regelmatige onderbrekingen kun je testen of een ethernetverbinding betere resultaten geeft."}},{"@type":"Question","name":"Kan ik met één IPTV-kastje op meerdere televisies kijken?","acceptedAnswer":{"@type":"Answer","text":"Een kastje is doorgaans aangesloten op één televisie. Voor onafhankelijk kijken op meerdere schermen heb je meestal extra apparatuur of apps nodig. Ook je abonnement moet gelijktijdige streams toestaan."}},{"@type":"Question","name":"Kan ik programma’s opnemen met een IPTV-kastje?","acceptedAnswer":{"@type":"Answer","text":"Dat is mogelijk wanneer de ontvanger, applicatie en televisiedienst opname ondersteunen. Sommige apparaten vereisen hiervoor externe opslag."}},{"@type":"Question","name":"Wat is beter voor IPTV, een Smart TV of Android-box?","acceptedAnswer":{"@type":"Answer","text":"Een Smart TV is praktisch wanneer de gewenste app beschikbaar is. Een Android-box biedt extra mogelijkheden wanneer je televisie bepaalde applicaties of functies mist."}},{"@type":"Question","name":"Heeft een IPTV-kastje een schotel nodig?","acceptedAnswer":{"@type":"Answer","text":"Nee. IPTV gebruikt een internetverbinding voor de ontvangst van televisieprogramma’s. Voor deze ontvangsttechniek heb je geen satellietschotel nodig."}},{"@type":"Question","name":"Kan ik mijn bestaande IPTV-kastje blijven gebruiken bij een andere aanbieder?","acceptedAnswer":{"@type":"Answer","text":"Dat kan wanneer het apparaat niet aan één leverancier is gekoppeld en de nieuwe aanbieder dezelfde software of toegangsmethode ondersteunt."}},{"@type":"Question","name":"Verbetert een duurder IPTV-kastje de beeldkwaliteit?","acceptedAnswer":{"@type":"Answer","text":"Niet automatisch. Een krachtiger apparaat kan bepaalde videoformaten beter verwerken, maar de oorspronkelijke kwaliteit van de uitzending blijft bepalend."}}]}]'''.replace("https://nederlandiptvone.online", BASE).replace("Nederland IPTV One", B))
+post_html = page(post_path, "IPTV Kastje Kopen? Beste IPTV Boxen & Tips 2027", "Een IPTV-kastje kopen? Vergelijk de beste IPTV-boxen voor 2027, ontdek welke functies belangrijk zijn en lees hoe je IPTV met of zonder kastje kijkt.", post_body, ld=post_ld, og_img="/blog/iptv-kastje/aansluiten.svg")
+write(post_path, post_html.replace('property="og:type" content="website"', 'property="og:type" content="article"').replace("</head>", """<style>.wrap.guide{max-width:880px;line-height:1.75;overflow-wrap:anywhere}.guide h2{font-size:clamp(1.55rem,4vw,2.25rem);margin:2em 0 .6em;scroll-margin-top:110px}.guide h3{font-size:1.28rem;margin:1.5em 0 .5em}.guide p,.guide li{margin:.8em 0;color:var(--mut)}.guide a:not(.btn){color:var(--or-txt);text-decoration:underline}.guide ul,.guide ol{padding-left:1.4em;list-style:disc}.guide ol{list-style:decimal}.guide li::marker{color:var(--or)}.guide .card,.guide .scrollbox{margin:24px 0;border:1px solid var(--line);border-radius:16px;overflow:auto}.guide table{border-collapse:collapse;width:100%;font-size:.96rem}.guide td,.guide th{padding:13px;text-align:left;border-bottom:1px solid var(--line);min-width:132px;vertical-align:top;overflow-wrap:normal}.guide th{background:var(--card2);color:var(--or-txt)}.guide tr:nth-child(odd){background:var(--card)}.guide details{padding:16px 0;border-bottom:1px solid var(--line)}.guide summary{cursor:pointer;font-weight:700}.guide summary::marker{color:var(--or)}.guide .btn:not(.btn-p){border:1px solid var(--or);color:var(--txt);white-space:normal}</style></head>"""))
+
 
 # ================================================================ LEGAL (values from site-config.json only; missing = visible marker)
 TODO = '<span class="todo">[Nog aan te vullen door de eigenaar]</span>'
@@ -1720,7 +1731,7 @@ nf = page("/404", f"Pagina niet gevonden | {B}", "Pagina niet gevonden.",
 nf = nf.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex">')
 open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write(nf)
 
-prio = {"/": "1.0", "/tarieven/": "0.9", "/beste-iptv-nederland/": "0.9", "/installatie/": "0.8", "/zenders/": "0.8",
+prio = {"/blog/": "0.7", post_path: "0.7", "/": "1.0", "/tarieven/": "0.9", "/beste-iptv-nederland/": "0.9", "/installatie/": "0.8", "/zenders/": "0.8",
         "/proefabonnement/": "0.8", "/iptv-totaal/": "0.8", "/apparaten/": "0.7", "/faq/": "0.7"}
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for pth in PAGES:
