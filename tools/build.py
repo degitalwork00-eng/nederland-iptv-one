@@ -661,10 +661,17 @@ def price_card(p, best=False, badge=True):
 <a class="btn btn-p" href="{wa_plan(p)}" target="_blank" rel="noopener">{BTN_WA_ICON}Bestellen via WhatsApp</a>{pay}</div>'''
 
 
-def pricing(title="Onze IPTV abonnementen", intro=None, sid="prijzen", alt=False, pay_line=False, tiers=None, toggle=False):
+HERO_STREAMING_VISUAL = ('<img src="/assets/hero-streaming.svg" alt="" width="352" height="104" '
+                         'decoding="async" style="display:block;width:min(100%,264px);height:auto;margin:16px auto 0">')
+PRICING_PLANS_VISUAL = ('<img src="/assets/pricing-plans.svg" alt="" width="448" height="88" '
+                        'loading="lazy" decoding="async" style="display:block;width:min(100%,400px);height:auto;margin:20px auto 24px">')
+
+def pricing(title="Onze IPTV abonnementen", intro=None, sid="prijzen", alt=False, pay_line=False, tiers=None, toggle=False, visual=False):
     intro = intro or ("Twee pakketten: Premium in HD & Full HD en Diamond in 4K, elk in meerdere looptijden. Onder elke prijs zie je wat je per maand betaalt: "
                       "hoe langer de looptijd, hoe lager de prijs per maand.")
     out = [f'<section class="sec{" alt" if alt else ""} glow{" ptogged" if toggle else ""}" id="{sid}"><div class="wrap">{head("Prijzen", title, intro)}']
+    if visual:
+        out.append(PRICING_PLANS_VISUAL)
     for t in (tiers or TIERS):
         ps = plans(t)
         best = min(ps, key=lambda p: p["price"] / p["months"])
@@ -863,7 +870,7 @@ def hero(pid, alt, h1, lead, crumb=None, small=True, stats=False, ctas=True, fx=
         trust = '<p class="htrust">Zonder creditcard · Direct via WhatsApp · Support 24 uur per dag</p>'
         return (f'<section class="hero-home">{hero_home_img()}<div class="wrap">'
                 f'<div class="hpanel"><h1>{h1_html}</h1><p class="lead">{lead}</p>'
-                f'{"<div class=" + chr(34) + "btns" + chr(34) + ">" + bt_home + "</div>" if ctas else ""}{trust}</div>{board}</div></section>')
+                f'{"<div class=" + chr(34) + "btns" + chr(34) + ">" + bt_home + "</div>" if ctas else ""}{trust}{HERO_STREAMING_VISUAL}</div>{board}</div></section>')
     cr = f'<nav class="crumb" aria-label="Kruimelpad"><a href="/">Home</a> › {crumb}</nav>' if crumb else ""
     bt = f'''<div class="btns"><a class="btn btn-wa" href="{WA_TRIAL}" target="_blank" rel="noopener">24 uur gratis testen</a><a class="btn btn-s" href="{'#prijzen' if crumb == 'Tarieven' else '/tarieven/'}">Bekijk de prijzen</a></div>''' if ctas else ""
     return (f'<section class="hero-sub"><div class="wrap hsub"><div>{cr}<h1>{h1}</h1><p class="lead">{lead}</p>{bt}</div>'
@@ -1028,7 +1035,7 @@ home_body = (
     + steps(alt=True)
     + pricing("IPTV pakketten: kies je looptijd",
               f"IPTV kopen zonder verrassingen: Premium in vier looptijden, of Diamond in 4K, en altijd zonder contract. De voordeligste keuze is {months_label(L12['months'])} voor {money(L12['price'])}, dat is {money(L12['price'] / L12['months'])} per maand.",
-              pay_line=True, tiers=TIERS, toggle=True)
+              pay_line=True, tiers=TIERS, toggle=True, visual=True)
     + features([
         (f'''<span class="kicker">Alles in één</span><h2>Live tv, films en series in één abonnement</h2>
 <p>Zoek je <a href="/iptv-totaal/">IPTV totaal</a>, dus live tv, sport, films en series in één abonnement? Met {B} kijk je {CH} zenders en {VOD} films en series op aanvraag, op het moment dat het jou uitkomt.</p>
@@ -1214,7 +1221,7 @@ price_body = (
          "IPTV abonnement kopen: alle prijzen en looptijden",
          f"Wil je in 2027 een IPTV abonnement kopen zonder verrassingen? Twee pakketten, Premium en Diamond 4K, vanaf {money(MIN_PRICE)}. Je betaalt één keer, zonder contract en zonder automatische verlenging.",
          crumb="Tarieven")
-    + pricing("IPTV abonnement kopen: prijzen per looptijd", alt=True)
+    + pricing("IPTV abonnement kopen: prijzen per looptijd", alt=True, visual=True)
     + trust(alt=False)
     + f'''<section class="sec"><div class="wrap prose">
 <span class="kicker">Goedkoop</span><h2>Goedkope IPTV zonder verrassingen</h2>
