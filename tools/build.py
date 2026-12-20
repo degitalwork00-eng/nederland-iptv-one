@@ -945,7 +945,7 @@ def wam_html(path):
         for ic, t, sub, href in opts:
             rows += (f'<a class="wam-o" href="{href}" target="_blank" rel="noopener"><span class="wam-ic">{WAM_ICONS[ic]}</span>'
                      f'<span class="wam-t">{esc(t)}{"<small>" + esc(sub) + "</small>" if sub else ""}</span><span class="wam-ar" aria-hidden="true">→</span></a>')
-    auto = "0" if path in LEGAL_PATHS else "1"
+    auto = "1" if path == "/" else "0"   # auto-open only on the homepage (owner, 2026-12-20)
     return (f'<div class="wam" id="wam" hidden data-auto="{auto}"><div class="wam-bd"></div>'
             f'<div class="wam-p" role="dialog" aria-modal="true" aria-labelledby="wam-t" aria-describedby="wam-d">'
             f'<button class="wam-x" type="button" aria-label="Sluiten">×</button>'
