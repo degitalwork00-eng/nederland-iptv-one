@@ -10,6 +10,7 @@
 - Single source of truth: `site-config.json`. Generator: `tools/build.py`.
 - Every change goes into `site-config.json` and/or `tools/build.py`, then `python3 tools/build.py`, commit, push to `main`. Never hand-edit generated HTML.
 - Sitemap lastmod (owner, 2026-12-21): per page, NOT the build date. tools/build.py fingerprints each page's title + meta description + <main> and keeps {hash, date} in tools/lastmod.json (commit it with every build); a page's date only moves to today when its own content changes. Shared CSS/JS/header/footer/popup changes never touch the dates. Never go back to one date for all pages.
+- AGENTS.md (for Codex) points to this file and repeats the sitemap lastmod rule; keep both in sync. AGENTS.md is in .vercelignore (404 live).
 - After every push: wait ~60–90 s, check every page + sitemap.xml + robots.txt + favicon.ico + favicon.svg return 200 on `live_url`, confirm the change, use `?v=<commit>` cache-busting.
 
 ## Decisions by the owner
