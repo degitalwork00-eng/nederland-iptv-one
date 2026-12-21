@@ -7,6 +7,7 @@ Output: static HTML at the repo root (index.html + one folder per page).
 
 Live site: see "live_url" in site-config.json (Vercel, auto-deploys from main). Check it after every push.
 """
+import hashlib
 import json, os, re, html, urllib.parse, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1734,11 +1735,39 @@ open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write(nf)
 
 prio = {"/blog/": "0.7", post_path: "0.7", "/": "1.0", "/tarieven/": "0.9", "/beste-iptv-nederland/": "0.9", "/installatie/": "0.8", "/zenders/": "0.8",
         "/proefabonnement/": "0.8", "/iptv-totaal/": "0.8", "/apparaten/": "0.7", "/faq/": "0.7"}
+# Per-page lastmod (owner, 2026-12-21): a page's date only changes when ITS OWN content changes
+# (title + meta description + <main>, whitespace-normalised). Shared CSS/JS/header/footer/popup changes do not touch it.
+# State lives in tools/lastmod.json (committed, not published: tools/ is in .vercelignore).
+LASTMOD_FILE = os.path.join(ROOT, "tools", "lastmod.json")
+
+
+def content_fp(t):
+    ti = re.search(r"<title>(.*?)</title>", t, re.S)
+    de = re.search(r'<meta name="description" content="(.*?)"', t, re.S)
+    mn = re.search(r"<main[^>]*>(.*)</main>", t, re.S)
+    raw = " ".join([ti.group(1) if ti else "", de.group(1) if de else "", mn.group(1) if mn else t])
+    return hashlib.sha256(re.sub(r"\s+", " ", raw).strip().encode()).hexdigest()[:16]
+
+
+try:
+    LASTMOD = json.load(open(LASTMOD_FILE, encoding="utf-8"))
+except (OSError, ValueError):
+    LASTMOD = {}
+lm_changed = False
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for pth in PAGES:
     if pth in NOINDEX:
         continue
-    sm.append(f"<url><loc>{BASE}{pth}</loc><lastmod>{TODAY}</lastmod><priority>{prio.get(pth, '0.3')}</priority></url>")
+    fpath = os.path.join(ROOT, pth.strip("/"), "index.html") if pth != "/" else os.path.join(ROOT, "index.html")
+    fp = content_fp(open(fpath, encoding="utf-8").read())
+    rec = LASTMOD.get(pth)
+    if not rec or rec.get("hash") != fp:
+        LASTMOD[pth] = rec = {"hash": fp, "date": TODAY}
+        lm_changed = True
+    sm.append(f"<url><loc>{BASE}{pth}</loc><lastmod>{rec['date']}</lastmod><priority>{prio.get(pth, '0.3')}</priority></url>")
+if lm_changed:
+    json.dump(LASTMOD, open(LASTMOD_FILE, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    open(LASTMOD_FILE, "a", encoding="utf-8").write("\n")
 sm.append("</urlset>")
 open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm) + "\n")
 open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
