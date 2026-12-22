@@ -1660,6 +1660,10 @@ blog_body = f'''<section class="sec"><div class="wrap">
 <h1 style="font-size:clamp(2rem,5vw,3.4rem)">De blog van {esc(B)}</h1>
 <p class="lead" style="margin-top:12px">Praktische tips om IPTV in te stellen en tv te kijken op je televisie, telefoon of tablet.</p>
 <img src="/blog/iptv-kijken-nederland.png" width="2172" height="724" fetchpriority="high" alt="Televisie en tablet met een zenderoverzicht, een IPTV-box en een afstandsbediening in een Amsterdamse woonkamer" style="display:block;width:100%;height:auto;border-radius:var(--r);margin-top:24px">
+<div style="max-width:760px;margin-top:28px">
+<p>Op deze blog schrijven we over IPTV kijken in Nederland: van het kiezen van een geschikt apparaat tot het instellen van een IPTV-app op je televisie, telefoon of tablet. De artikelen zijn praktisch en stap voor stap uitgelegd, zonder onnodig technisch jargon.</p>
+<p>Zoek je direct een stappenplan? Bekijk dan de <a href="/installatie/">installatiehandleiding</a>, het overzicht van <a href="/apparaten/">geschikte apparaten</a> of de <a href="/faq/">veelgestelde vragen</a>. Nieuwe artikelen verschijnen op deze pagina zodra ze online staan.</p>
+</div>
 <div class="card" style="margin-top:28px;max-width:760px;border-top:4px solid var(--or)">
 <h2 style="font-size:1.65rem"><a href="/blog/iptv-kastje/">IPTV-kastje kopen? Zo kies je de beste IPTV-box in 2027</a></h2>
 <p>Vergelijk Formuler, Google TV en Apple TV en ontdek wanneer je zonder kastje kunt kijken.</p>
