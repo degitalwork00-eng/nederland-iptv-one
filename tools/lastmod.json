@@ -36,12 +36,12 @@
   "date": "2026-12-13"
  },
  "/blog/": {
-  "hash": "7ef4d4f70f1d034c",
-  "date": "2026-12-22"
+  "hash": "cee84a32b99b69e7",
+  "date": "2026-12-24"
  },
  "/blog/iptv-kastje/": {
-  "hash": "db294978040b47ec",
-  "date": "2026-12-19"
+  "hash": "3112721a93acc60f",
+  "date": "2026-12-24"
  },
  "/colofon/": {
   "hash": "73c433354bb0f355",
@@ -58,5 +58,9 @@
  "/restitutiebeleid/": {
   "hash": "a4fa304f48eee94e",
   "date": "2026-12-12"
+ },
+ "/blog/beste-iptv-app/": {
+  "hash": "b4d8e7e2f715008e",
+  "date": "2026-12-24"
  }
 }
